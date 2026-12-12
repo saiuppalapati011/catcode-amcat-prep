@@ -83,7 +83,28 @@ function missingToolError(name, installHint) {
   };
 }
 
-function executeCode({ language, code, testCases, customInput }) {
+function formatCompileError(comp) {
+  const parts = [];
+  if (comp.error) parts.push(`[Process Error: ${comp.error.code || comp.error.message}]`);
+  if (comp.stderr && comp.stderr.trim()) parts.push(comp.stderr.trim());
+  if (comp.stdout && comp.stdout.trim()) parts.push(comp.stdout.trim());
+  return parts.join('\n') || `Compiler exited with status ${comp.status}`;
+}
+
+function wrapWithDriver(language, code, driverCode) {
+  if (!driverCode || !driverCode.includes('{{USER_CODE}}')) return code;
+  if (language === 'c' || language === 'cpp') {
+    if (/\bint\s+main\s*\(/.test(code)) return code;
+  } else if (language === 'java') {
+    if (/public\s+static\s+void\s+main\s*\(/.test(code)) return code;
+  } else if (language === 'python') {
+    if (/if\s+__name__\s*==\s*['"]__main__['"]/.test(code)) return code;
+  }
+  return driverCode.replace('{{USER_CODE}}', code);
+}
+
+function executeCode({ language, code, driverCode, testCases, customInput }) {
+  const finalCode = wrapWithDriver(language, code || '', driverCode);
   const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'catcode-'));
   try {
     let runCmd = '';
@@ -95,16 +116,16 @@ function executeCode({ language, code, testCases, customInput }) {
       }
       const src = path.join(tmpDir, 'main.c');
       const bin = path.join(tmpDir, IS_WIN ? 'main.exe' : 'main');
-      fs.writeFileSync(src, code, 'utf8');
-      const comp = spawnSync(TOOLS.gcc, [src, '-O2', '-lm', '-o', bin], {
+      fs.writeFileSync(src, finalCode, 'utf8');
+      const comp = spawnSync(TOOLS.gcc, [src, '-O1', '-lm', '-o', bin], {
         cwd: tmpDir,
         encoding: 'utf8',
-        timeout: 8000,
+        timeout: 20000,
       });
       if (comp.status !== 0) {
         return {
           status: 'COMPILE_ERROR',
-          compileError: comp.stderr || comp.stdout || 'Compilation failed',
+          compileError: formatCompileError(comp),
           results: [],
         };
       }
@@ -115,16 +136,16 @@ function executeCode({ language, code, testCases, customInput }) {
       }
       const src = path.join(tmpDir, 'main.cpp');
       const bin = path.join(tmpDir, IS_WIN ? 'main.exe' : 'main');
-      fs.writeFileSync(src, code, 'utf8');
-      const comp = spawnSync(TOOLS.gpp, ['-std=c++17', src, '-O2', '-o', bin], {
+      fs.writeFileSync(src, finalCode, 'utf8');
+      const comp = spawnSync(TOOLS.gpp, ['-std=c++17', src, '-O1', '-o', bin], {
         cwd: tmpDir,
         encoding: 'utf8',
-        timeout: 8000,
+        timeout: 20000,
       });
       if (comp.status !== 0) {
         return {
           status: 'COMPILE_ERROR',
-          compileError: comp.stderr || comp.stdout || 'Compilation failed',
+          compileError: formatCompileError(comp),
           results: [],
         };
       }
@@ -133,30 +154,30 @@ function executeCode({ language, code, testCases, customInput }) {
       if (!TOOLS.javac || !TOOLS.java) {
         return missingToolError('Java JDK (javac/java)', 'Install OpenJDK (e.g., brew install openjdk on Mac or winget install EclipseAdoptium.Temurin.17.JDK on Windows).');
       }
-      const classMatch = code.match(/public\s+class\s+([A-Za-z_][A-Za-z0-9_]*)/);
+      const classMatch = finalCode.match(/public\s+class\s+([A-Za-z_][A-Za-z0-9_]*)/);
       const className = classMatch ? classMatch[1] : 'Main';
       const src = path.join(tmpDir, `${className}.java`);
-      fs.writeFileSync(src, code, 'utf8');
-      const comp = spawnSync(TOOLS.javac, [src], {
+      fs.writeFileSync(src, finalCode, 'utf8');
+      const comp = spawnSync(TOOLS.javac, ['-J-Xmx128m', src], {
         cwd: tmpDir,
         encoding: 'utf8',
-        timeout: 10000,
+        timeout: 20000,
       });
       if (comp.status !== 0) {
         return {
           status: 'COMPILE_ERROR',
-          compileError: comp.stderr || comp.stdout || 'Compilation failed',
+          compileError: formatCompileError(comp),
           results: [],
         };
       }
       runCmd = TOOLS.java;
-      runArgs = ['-cp', tmpDir, className];
+      runArgs = ['-Xmx64m', '-cp', tmpDir, className];
     } else if (language === 'python') {
       if (!TOOLS.python) {
         return missingToolError('Python 3', 'Install Python 3 from python.org (make sure to check "Add Python to PATH" on Windows).');
       }
       const src = path.join(tmpDir, 'main.py');
-      fs.writeFileSync(src, code, 'utf8');
+      fs.writeFileSync(src, finalCode, 'utf8');
       runCmd = TOOLS.python;
       runArgs = [src];
     } else {
@@ -188,7 +209,7 @@ function executeCode({ language, code, testCases, customInput }) {
         cwd: tmpDir,
         input: tc.input,
         encoding: 'utf8',
-        timeout: 3000,
+        timeout: 6000,
         maxBuffer: 1024 * 1024,
       });
       const elapsedMs = Math.max(

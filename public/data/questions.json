@@ -7325,7 +7325,7 @@
     "weight": "15%",
     "difficulty": "Easy",
     "frequency": "92% HIGH",
-    "description": "A cold storage company has N storage units for various products. Given N and N integer temperatures representing the storage requirements of each unit, find the number of products that must be preserved at negative temperatures (strictly less than 0).",
+    "description": "A cold storage company has N storage units for various products. Implement the function countNegativeTemp which takes the list of N integer temperatures and returns the number of products that must be preserved at negative temperatures (strictly less than 0).",
     "constraints": [
       "1 <= N <= 10^5",
       "-10^4 <= temp[i] <= 10^4"
@@ -7357,14 +7357,20 @@
     "examExplanation": {
       "complexity": "Time: O(N) · Space: O(1)",
       "pitfall": "Treating 0 as negative (using <= 0 instead of < 0).",
-      "approach": "Single pass counter incrementing whenever temp < 0.",
-      "referenceSolution": "int count = 0;\nfor (int x : temps) if (x < 0) count++;"
+      "approach": "Single pass counter returning the count of elements < 0.",
+      "referenceSolution": "int countNegativeTemp(vector<int>& arr) {\n    int count = 0;\n    for (int x : arr) if (x < 0) count++;\n    return count;\n}"
     },
     "starterCode": {
-      "c": "#include <stdio.h>\n\nint main() {\n    // Read input from stdin and print output\n    return 0;\n}\n",
-      "cpp": "#include <iostream>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // Read input from stdin and print output\n    return 0;\n}\n",
-      "java": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // Read input from stdin and print output\n    }\n}\n",
-      "python": "import sys\n\n# Read input from stdin and print output\n"
+      "c": "int countNegativeTemp(int n, int arr[]) {\n    // Write your code and return the result\n    return 0;\n}\n",
+      "cpp": "int countNegativeTemp(vector<int>& arr) {\n    // Write your code and return the result\n    return 0;\n}\n",
+      "java": "class Solution {\n    public int countNegativeTemp(int[] arr) {\n        // Write your code and return the result\n        return 0;\n    }\n}\n",
+      "python": "def countNegativeTemp(arr):\n    # Write your code and return the result\n    return 0\n"
+    },
+    "driverCode": {
+      "c": "#include <stdio.h>\n#include <stdlib.h>\n#include <math.h>\n{{USER_CODE}}\nint main() {\n    int n; if (scanf(\"%d\", &n) != 1) return 0;\n    int *arr = (int*)malloc((n + 1) * sizeof(int));\n    for (int i = 0; i < n; i++) scanf(\"%d\", &arr[i]);\n    printf(\"%d\", countNegativeTemp(n, arr));\n    free(arr);\n    return 0;\n}\n",
+      "cpp": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <unordered_map>\n#include <unordered_set>\n#include <cmath>\nusing namespace std;\n{{USER_CODE}}\nint main() {\n    int n; if (!(cin >> n)) return 0;\n    vector<int> arr(n);\n    for (int i = 0; i < n; i++) cin >> arr[i];\n    cout << countNegativeTemp(arr);\n    return 0;\n}\n",
+      "java": "import java.util.*;\n{{USER_CODE}}\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (!sc.hasNextInt()) return;\n        int n = sc.nextInt();\n        int[] arr = new int[n];\n        for (int i = 0; i < n; i++) arr[i] = sc.nextInt();\n        System.out.print(new Solution().countNegativeTemp(arr));\n    }\n}\n",
+      "python": "import sys\n{{USER_CODE}}\nif __name__ == '__main__':\n    data = list(map(int, sys.stdin.read().split()))\n    if data:\n        n = data[0]\n        print(countNegativeTemp(data[1:1+n]))\n"
     }
   },
   {
@@ -7379,7 +7385,7 @@
     "weight": "15%",
     "difficulty": "Easy",
     "frequency": "85% HIGH",
-    "description": "Given a list of N unique integers ranging from 0 to N-1, replace the value at each position so that if arr[i] = j, then result[j] = i. Print the resulting space-separated array.",
+    "description": "Given a list of N unique integers ranging from 0 to N-1, implement replaceWithIndex so that if arr[i] = j, then result[j] = i. Return the resulting array.",
     "constraints": [
       "1 <= N <= 10^5",
       "0 <= arr[i] < N, all unique"
@@ -7405,14 +7411,20 @@
     "examExplanation": {
       "complexity": "Time: O(N) · Space: O(N)",
       "pitfall": "Modifying arr in-place overwrites values needed later.",
-      "approach": "Use an auxiliary array res[arr[i]] = i.",
-      "referenceSolution": "vector<int> res(n);\nfor (int i = 0; i < n; i++) res[arr[i]] = i;"
+      "approach": "Use an auxiliary array res[arr[i]] = i and return res.",
+      "referenceSolution": "vector<int> replaceWithIndex(vector<int>& arr) {\n    vector<int> res(arr.size());\n    for (int i = 0; i < (int)arr.size(); i++) res[arr[i]] = i;\n    return res;\n}"
     },
     "starterCode": {
-      "c": "#include <stdio.h>\n\nint main() {\n    // Read input from stdin and print output\n    return 0;\n}\n",
-      "cpp": "#include <iostream>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // Read input from stdin and print output\n    return 0;\n}\n",
-      "java": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // Read input from stdin and print output\n    }\n}\n",
-      "python": "import sys\n\n# Read input from stdin and print output\n"
+      "c": "// Fill out[] and set *outLen to the number of elements\nvoid replaceWithIndex(int n, int arr[], int out[], int* outLen) {\n    *outLen = 0;\n    // Write your code here\n}\n",
+      "cpp": "vector<int> replaceWithIndex(vector<int>& arr) {\n    // Write your code and return the result vector\n    return {};\n}\n",
+      "java": "class Solution {\n    public int[] replaceWithIndex(int[] arr) {\n        // Write your code and return the result array\n        return new int[0];\n    }\n}\n",
+      "python": "def replaceWithIndex(arr):\n    # Write your code and return the result list\n    return []\n"
+    },
+    "driverCode": {
+      "c": "#include <stdio.h>\n#include <stdlib.h>\n{{USER_CODE}}\nint main() {\n    int n; if (scanf(\"%d\", &n) != 1) return 0;\n    int *arr = (int*)malloc((n + 1) * sizeof(int));\n    int *out = (int*)malloc((n + 1) * sizeof(int));\n    for (int i = 0; i < n; i++) scanf(\"%d\", &arr[i]);\n    int outLen = 0;\n    replaceWithIndex(n, arr, out, &outLen);\n    for (int i = 0; i < outLen; i++) printf(\"%s%d\", i ? \" \" : \"\", out[i]);\n    free(arr); free(out);\n    return 0;\n}\n",
+      "cpp": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <unordered_set>\nusing namespace std;\n{{USER_CODE}}\nint main() {\n    int n; if (!(cin >> n)) return 0;\n    vector<int> arr(n);\n    for (int i = 0; i < n; i++) cin >> arr[i];\n    vector<int> res = replaceWithIndex(arr);\n    for (size_t i = 0; i < res.size(); i++) cout << (i ? \" \" : \"\") << res[i];\n    return 0;\n}\n",
+      "java": "import java.util.*;\n{{USER_CODE}}\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (!sc.hasNextInt()) return;\n        int n = sc.nextInt();\n        int[] arr = new int[n];\n        for (int i = 0; i < n; i++) arr[i] = sc.nextInt();\n        int[] res = new Solution().replaceWithIndex(arr);\n        StringBuilder sb = new StringBuilder();\n        for (int i = 0; i < res.length; i++) {\n            if (i > 0) sb.append(\" \");\n            sb.append(res[i]);\n        }\n        System.out.print(sb.toString());\n    }\n}\n",
+      "python": "import sys\n{{USER_CODE}}\nif __name__ == '__main__':\n    data = list(map(int, sys.stdin.read().split()))\n    if data:\n        n = data[0]\n        res = replaceWithIndex(data[1:1+n])\n        print(' '.join(map(str, res)))\n"
     }
   },
   {
@@ -7427,7 +7439,7 @@
     "weight": "15%",
     "difficulty": "Easy",
     "frequency": "88% HIGH",
-    "description": "A company provides a cab service for N employees along a straight line (negative = left, positive = right). Given N, startRange, endRange, and N employee distances, print the distances of employees who live within [startRange, endRange] inclusive in order. If none qualify, print -1.",
+    "description": "A company provides a cab service for N employees along a straight line. Given employee distances and range [startRange, endRange], return a list of distances of employees who live within [startRange, endRange] inclusive in order. If none qualify, return [-1].",
     "constraints": [
       "1 <= N <= 10^5",
       "-10^6 <= startRange <= endRange <= 10^6"
@@ -7442,25 +7454,31 @@
       {
         "input": "3 10 20\n1 2 3\n",
         "output": "-1",
-        "explanation": "No employee in range.",
+        "explanation": "No employee in range -> [-1].",
         "hidden": true
       }
     ],
     "hints": [
       "Check startRange <= d && d <= endRange.",
-      "Track whether any element matched; if none, print -1."
+      "If the result list is empty, return [-1]."
     ],
     "examExplanation": {
-      "complexity": "Time: O(N) · Space: O(1)",
-      "pitfall": "Forgetting to print -1 when no employee falls in the range.",
-      "approach": "Linear scan checking inclusive bounds.",
-      "referenceSolution": "bool found = false;\nfor (int d : dist) if (d >= L && d <= R) { cout << d << \" \"; found = true; }\nif (!found) cout << -1;"
+      "complexity": "Time: O(N) · Space: O(N)",
+      "pitfall": "Forgetting to return [-1] when no employee falls in the range.",
+      "approach": "Linear scan collecting elements within [startRange, endRange].",
+      "referenceSolution": "vector<int> cabDistance(vector<int>& arr, int L, int R) {\n    vector<int> res;\n    for (int d : arr) if (d >= L && d <= R) res.push_back(d);\n    if (res.empty()) return {-1};\n    return res;\n}"
     },
     "starterCode": {
-      "c": "#include <stdio.h>\n\nint main() {\n    // Read input from stdin and print output\n    return 0;\n}\n",
-      "cpp": "#include <iostream>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // Read input from stdin and print output\n    return 0;\n}\n",
-      "java": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // Read input from stdin and print output\n    }\n}\n",
-      "python": "import sys\n\n# Read input from stdin and print output\n"
+      "c": "void cabDistance(int n, int startRange, int endRange, int arr[], int out[], int* outLen) {\n    *outLen = 0;\n    // Write your code here\n}\n",
+      "cpp": "vector<int> cabDistance(vector<int>& arr, int startRange, int endRange) {\n    // Write your code and return the result\n    return {};\n}\n",
+      "java": "class Solution {\n    public int[] cabDistance(int[] arr, int startRange, int endRange) {\n        // Write your code and return the result\n        return new int[0];\n    }\n}\n",
+      "python": "def cabDistance(arr, startRange, endRange):\n    # Write your code and return the result\n    return []\n"
+    },
+    "driverCode": {
+      "c": "#include <stdio.h>\n#include <stdlib.h>\n{{USER_CODE}}\nint main() {\n    int n, l, r; if (scanf(\"%d %d %d\", &n, &l, &r) != 3) return 0;\n    int *arr = (int*)malloc((n + 1) * sizeof(int));\n    int *out = (int*)malloc((n + 2) * sizeof(int));\n    for (int i = 0; i < n; i++) scanf(\"%d\", &arr[i]);\n    int outLen = 0;\n    cabDistance(n, l, r, arr, out, &outLen);\n    for (int i = 0; i < outLen; i++) printf(\"%s%d\", i ? \" \" : \"\", out[i]);\n    free(arr); free(out);\n    return 0;\n}\n",
+      "cpp": "#include <iostream>\n#include <vector>\nusing namespace std;\n{{USER_CODE}}\nint main() {\n    int n, l, r; if (!(cin >> n >> l >> r)) return 0;\n    vector<int> arr(n);\n    for (int i = 0; i < n; i++) cin >> arr[i];\n    vector<int> res = cabDistance(arr, l, r);\n    for (size_t i = 0; i < res.size(); i++) cout << (i ? \" \" : \"\") << res[i];\n    return 0;\n}\n",
+      "java": "import java.util.*;\n{{USER_CODE}}\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int n = sc.nextInt(), l = sc.nextInt(), r = sc.nextInt();\n        int[] arr = new int[n];\n        for (int i = 0; i < n; i++) arr[i] = sc.nextInt();\n        int[] res = new Solution().cabDistance(arr, l, r);\n        StringBuilder sb = new StringBuilder();\n        for (int i = 0; i < res.length; i++) { if (i > 0) sb.append(\" \"); sb.append(res[i]); }\n        System.out.print(sb.toString());\n    }\n}\n",
+      "python": "import sys\n{{USER_CODE}}\nif __name__ == '__main__':\n    data = list(map(int, sys.stdin.read().split()))\n    n, l, r = data[0], data[1], data[2]\n    print(' '.join(map(str, cabDistance(data[3:3+n], l, r))))\n"
     }
   },
   {
@@ -7475,10 +7493,10 @@
     "weight": "15%",
     "difficulty": "Medium",
     "frequency": "96% HIGH",
-    "description": "Eight houses (cells) are arranged in a line (1 = active, 0 = inactive). Each day, if both adjacent cells are active or both are inactive, the cell becomes inactive (0) the next day; otherwise it becomes active (1). Ends have one missing neighbor assumed always 0. Given 8 initial states and D days, output the 8 cell states after D days.",
+    "description": "Eight houses (cells) are arranged in a line (1 = active, 0 = inactive). Each day, if both adjacent cells are active or both are inactive, the cell becomes inactive (0) the next day; otherwise it becomes active (1). Ends have one missing neighbor assumed always 0. Implement cellCompete(states, days) and return the 8 cell states after D days.",
     "constraints": [
-      "Cells length = 8",
-      "0 <= D <= 10^9"
+      "states length = 8",
+      "0 <= days <= 10^9"
     ],
     "testCases": [
       {
@@ -7506,15 +7524,21 @@
     ],
     "examExplanation": {
       "complexity": "Time: O(1) with 14-day cycle · Space: O(1)",
-      "pitfall": "Updating cells in-place corrupts neighbor checks, or timing out when D = 10^9 without cycle detection.",
-      "approach": "Use cycle length 14 (for D > 0, simulate (D - 1) % 14 + 1 days) with a temp array.",
-      "referenceSolution": "int days = (D == 0) ? 0 : (D - 1) % 14 + 1;\nwhile (days--) {\n  vector<int> nxt(8, 0);\n  for (int i = 0; i < 8; i++) {\n    int l = (i == 0) ? 0 : c[i-1];\n    int r = (i == 7) ? 0 : c[i+1];\n    nxt[i] = (l == r) ? 0 : 1;\n  }\n  c = nxt;\n}"
+      "pitfall": "Updating cells in-place corrupts neighbor checks, or timing out when days = 10^9 without cycle detection.",
+      "approach": "Use cycle length 14 (for days > 0, simulate (days - 1) % 14 + 1 days) with a temp array and return the 8 states.",
+      "referenceSolution": "vector<int> cellCompete(vector<int> states, int days) {\n    int d = (days == 0) ? 0 : (days - 1) % 14 + 1;\n    while (d--) {\n        vector<int> nxt(8, 0);\n        for (int i = 0; i < 8; i++) {\n            int l = (i == 0) ? 0 : states[i - 1];\n            int r = (i == 7) ? 0 : states[i + 1];\n            nxt[i] = (l == r) ? 0 : 1;\n        }\n        states = nxt;\n    }\n    return states;\n}"
     },
     "starterCode": {
-      "c": "#include <stdio.h>\n\nint main() {\n    // Read input from stdin and print output\n    return 0;\n}\n",
-      "cpp": "#include <iostream>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // Read input from stdin and print output\n    return 0;\n}\n",
-      "java": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // Read input from stdin and print output\n    }\n}\n",
-      "python": "import sys\n\n# Read input from stdin and print output\n"
+      "c": "// Modify states[0..7] in-place or return a pointer to states\nint* cellCompete(int* states, int days) {\n    // Write your code here\n    return states;\n}\n",
+      "cpp": "vector<int> cellCompete(vector<int> states, int days) {\n    // Write your code and return the 8-element vector\n    return states;\n}\n",
+      "java": "class Solution {\n    public int[] cellCompete(int[] states, int days) {\n        // Write your code and return the 8-element array\n        return states;\n    }\n}\n",
+      "python": "def cellCompete(states, days):\n    # Write your code and return the 8-element list\n    return states\n"
+    },
+    "driverCode": {
+      "c": "#include <stdio.h>\n{{USER_CODE}}\nint main() {\n    int s[8], days;\n    for (int i = 0; i < 8; i++) if (scanf(\"%d\", &s[i]) != 1) return 0;\n    if (scanf(\"%d\", &days) != 1) return 0;\n    int* res = cellCompete(s, days);\n    for (int i = 0; i < 8; i++) printf(\"%s%d\", i ? \" \" : \"\", res[i]);\n    return 0;\n}\n",
+      "cpp": "#include <iostream>\n#include <vector>\nusing namespace std;\n{{USER_CODE}}\nint main() {\n    vector<int> s(8);\n    for (int i = 0; i < 8; i++) if (!(cin >> s[i])) return 0;\n    int days; cin >> days;\n    vector<int> res = cellCompete(s, days);\n    for (int i = 0; i < 8; i++) cout << (i ? \" \" : \"\") << res[i];\n    return 0;\n}\n",
+      "java": "import java.util.*;\n{{USER_CODE}}\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int[] s = new int[8];\n        for (int i = 0; i < 8; i++) s[i] = sc.nextInt();\n        int days = sc.nextInt();\n        int[] res = new Solution().cellCompete(s, days);\n        StringBuilder sb = new StringBuilder();\n        for (int i = 0; i < 8; i++) { if (i > 0) sb.append(\" \"); sb.append(res[i]); }\n        System.out.print(sb.toString());\n    }\n}\n",
+      "python": "import sys\n{{USER_CODE}}\nif __name__ == '__main__':\n    data = list(map(int, sys.stdin.read().split()))\n    if len(data) >= 9:\n        print(' '.join(map(str, cellCompete(data[:8], data[8]))))\n"
     }
   },
   {
@@ -7529,7 +7553,7 @@
     "weight": "15%",
     "difficulty": "Medium",
     "frequency": "84% HIGH",
-    "description": "In a state, N people add their town name as a prefix before their first name. Given N and N full strings, find the longest common prefix/substring representing the town name (case-sensitive). Print \"None\" if no common prefix exists.",
+    "description": "In a state, N people add their town name as a prefix before their first name. Implement findTownName(names) to return the longest common prefix representing the town name (case-sensitive), or \"None\" if no common prefix exists.",
     "constraints": [
       "1 <= N <= 1000",
       "1 <= length(s[i]) <= 200"
@@ -7549,19 +7573,25 @@
       }
     ],
     "hints": [
-      "Compare characters column by column across all N strings, or sort and compare first and last strings."
+      "Sort the array of names and compare only the first and last strings."
     ],
     "examExplanation": {
       "complexity": "Time: O(N * L) · Space: O(1)",
-      "pitfall": "Forgetting to handle N = 1 or empty common prefix.",
-      "approach": "Sort strings lexicographically and take the common prefix of s[0] and s[N-1].",
-      "referenceSolution": "sort(s.begin(), s.end());\nstring a = s[0], b = s.back();\nint i = 0;\nwhile (i < a.size() && i < b.size() && a[i] == b[i]) i++;"
+      "pitfall": "Forgetting to return \"None\" when the common prefix is empty.",
+      "approach": "Sort strings lexicographically and return the common prefix of s[0] and s[N-1], or \"None\".",
+      "referenceSolution": ""
     },
     "starterCode": {
-      "c": "#include <stdio.h>\n\nint main() {\n    // Read input from stdin and print output\n    return 0;\n}\n",
-      "cpp": "#include <iostream>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // Read input from stdin and print output\n    return 0;\n}\n",
-      "java": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // Read input from stdin and print output\n    }\n}\n",
-      "python": "import sys\n\n# Read input from stdin and print output\n"
+      "c": "// Return a static/heap string (or \"None\")\nconst char* findTownName(int n, char names[][205]) {\n    return \"None\";\n}\n",
+      "cpp": "string findTownName(vector<string>& names) {\n    // Return common prefix or \"None\"\n    return \"None\";\n}\n",
+      "java": "class Solution {\n    public String findTownName(String[] names) {\n        return \"None\";\n    }\n}\n",
+      "python": "def findTownName(names):\n    return \"None\"\n"
+    },
+    "driverCode": {
+      "c": "#include <stdio.h>\n#include <string.h>\n#include <stdlib.h>\n{{USER_CODE}}\nint main() {\n    int n; if (scanf(\"%d\", &n) != 1) return 0;\n    static char names[1005][205];\n    for (int i = 0; i < n; i++) scanf(\"%200s\", names[i]);\n    printf(\"%s\", findTownName(n, names));\n    return 0;\n}\n",
+      "cpp": "#include <iostream>\n#include <vector>\n#include <string>\n#include <algorithm>\nusing namespace std;\n{{USER_CODE}}\nint main() {\n    int n; if (!(cin >> n)) return 0;\n    vector<string> names(n);\n    for (int i = 0; i < n; i++) cin >> names[i];\n    cout << findTownName(names);\n    return 0;\n}\n",
+      "java": "import java.util.*;\n{{USER_CODE}}\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int n = sc.nextInt();\n        String[] names = new String[n];\n        for (int i = 0; i < n; i++) names[i] = sc.next();\n        System.out.print(new Solution().findTownName(names));\n    }\n}\n",
+      "python": "import sys\n{{USER_CODE}}\nif __name__ == '__main__':\n    tokens = sys.stdin.read().split()\n    if tokens:\n        n = int(tokens[0])\n        print(findTownName(tokens[1:1+n]))\n"
     }
   },
   {
@@ -7576,7 +7606,7 @@
     "weight": "15%",
     "difficulty": "Easy",
     "frequency": "89% HIGH",
-    "description": "A cloud system routes N memory requests alternately to Server 1 (1st, 3rd, 5th...) and Server 2 (2nd, 4th, 6th...). Positive integers represent allocation and negative integers represent deallocation. Find the net memory units allocated/deallocated by Server 1.",
+    "description": "A cloud system routes N memory requests alternately to Server 1 (1st, 3rd, 5th...) and Server 2 (2nd, 4th, 6th...). Implement server1Memory(req) to return the net memory units allocated/deallocated by Server 1.",
     "constraints": [
       "1 <= N <= 10^5",
       "-10^4 <= req[i] <= 10^4"
@@ -7601,14 +7631,20 @@
     "examExplanation": {
       "complexity": "Time: O(N) · Space: O(1)",
       "pitfall": "Using 1-based odd vs 0-based even index confusion.",
-      "approach": "Sum elements at i = 0, 2, 4, ...",
-      "referenceSolution": "long long sum = 0;\nfor (int i = 0; i < n; i += 2) sum += req[i];"
+      "approach": "Sum elements at i = 0, 2, 4, ... and return the total.",
+      "referenceSolution": ""
     },
     "starterCode": {
-      "c": "#include <stdio.h>\n\nint main() {\n    // Read input from stdin and print output\n    return 0;\n}\n",
-      "cpp": "#include <iostream>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // Read input from stdin and print output\n    return 0;\n}\n",
-      "java": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // Read input from stdin and print output\n    }\n}\n",
-      "python": "import sys\n\n# Read input from stdin and print output\n"
+      "c": "int server1Memory(int n, int arr[]) {\n    // Write your code and return the result\n    return 0;\n}\n",
+      "cpp": "int server1Memory(vector<int>& arr) {\n    // Write your code and return the result\n    return 0;\n}\n",
+      "java": "class Solution {\n    public int server1Memory(int[] arr) {\n        // Write your code and return the result\n        return 0;\n    }\n}\n",
+      "python": "def server1Memory(arr):\n    # Write your code and return the result\n    return 0\n"
+    },
+    "driverCode": {
+      "c": "#include <stdio.h>\n#include <stdlib.h>\n#include <math.h>\n{{USER_CODE}}\nint main() {\n    int n; if (scanf(\"%d\", &n) != 1) return 0;\n    int *arr = (int*)malloc((n + 1) * sizeof(int));\n    for (int i = 0; i < n; i++) scanf(\"%d\", &arr[i]);\n    printf(\"%d\", server1Memory(n, arr));\n    free(arr);\n    return 0;\n}\n",
+      "cpp": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <unordered_map>\n#include <unordered_set>\n#include <cmath>\nusing namespace std;\n{{USER_CODE}}\nint main() {\n    int n; if (!(cin >> n)) return 0;\n    vector<int> arr(n);\n    for (int i = 0; i < n; i++) cin >> arr[i];\n    cout << server1Memory(arr);\n    return 0;\n}\n",
+      "java": "import java.util.*;\n{{USER_CODE}}\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (!sc.hasNextInt()) return;\n        int n = sc.nextInt();\n        int[] arr = new int[n];\n        for (int i = 0; i < n; i++) arr[i] = sc.nextInt();\n        System.out.print(new Solution().server1Memory(arr));\n    }\n}\n",
+      "python": "import sys\n{{USER_CODE}}\nif __name__ == '__main__':\n    data = list(map(int, sys.stdin.read().split()))\n    if data:\n        n = data[0]\n        print(server1Memory(data[1:1+n]))\n"
     }
   },
   {
@@ -7623,40 +7659,45 @@
     "weight": "15%",
     "difficulty": "Medium",
     "frequency": "91% HIGH",
-    "description": "N computer systems are in a row. Given array state[i] (1 = ON, 0 = OFF) and dist[i] (distance of system i from the first system, sorted ascending), connect every OFF system to its nearest ON system. Find the minimum total cable length required.",
+    "description": "N computer systems are in a row. Given state[i] (1 = ON, 0 = OFF) and dist[i] (sorted ascending distances from system 0), implement minCableLength(state, dist) to return the minimum total cable length required to connect every OFF system to its nearest ON system.",
     "constraints": [
       "1 <= N <= 10^5",
-      "At least one system is ON",
-      "0 <= dist[0] <= dist[1] <= ..."
+      "At least one system is ON"
     ],
     "testCases": [
-      {
-        "input": "3\n1 0 0\n1 5 6\n",
-        "output": "5",
-        "explanation": "System 1 (OFF at 5) connects to System 0 (ON at 1, cost 4); System 2 (OFF at 6) connects to System 1? Wait: nearest ON is at 1 (cost 5) or if connected sequentially: check problem variant. Standard SHL: nearest ON system directly: min(|dist[i]-dist[j]|) for ON j = 4+5=9, or 5 if chained.",
-        "hidden": false
-      },
       {
         "input": "4\n1 0 0 1\n1 3 6 10\n",
         "output": "6",
         "explanation": "OFF at 3 -> ON at 1 (dist 2); OFF at 6 -> ON at 10 (dist 4). Total = 6.",
+        "hidden": false
+      },
+      {
+        "input": "3\n1 0 0\n1 5 6\n",
+        "output": "9",
+        "explanation": "OFF at 5 -> ON at 1 (4); OFF at 6 -> ON at 1 (5). Total = 9.",
         "hidden": true
       }
     ],
     "hints": [
-      "Two-pass scan: track nearest ON to the left in pass 1, nearest ON to the right in pass 2, take min."
+      "Two-pass scan: track nearest ON to the left in pass 1, nearest ON to the right in pass 2, take min for each OFF system."
     ],
     "examExplanation": {
       "complexity": "Time: O(N) · Space: O(N)",
       "pitfall": "Using O(N^2) nested loops can TLE on N = 10^5.",
       "approach": "Left-to-right and right-to-left nearest ON tracking (LeetCode 821 pattern).",
-      "referenceSolution": "vector<long long> best(n, 1e18);\nlong long lastOn = -1;\nfor (int i = 0; i < n; i++) { if (st[i]) lastOn = d[i]; else if (lastOn != -1) best[i] = min(best[i], d[i] - lastOn); }"
+      "referenceSolution": ""
     },
     "starterCode": {
-      "c": "#include <stdio.h>\n\nint main() {\n    // Read input from stdin and print output\n    return 0;\n}\n",
-      "cpp": "#include <iostream>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // Read input from stdin and print output\n    return 0;\n}\n",
-      "java": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // Read input from stdin and print output\n    }\n}\n",
-      "python": "import sys\n\n# Read input from stdin and print output\n"
+      "c": "long long minCableLength(int n, int state[], int dist[]) {\n    return 0;\n}\n",
+      "cpp": "long long minCableLength(vector<int>& state, vector<int>& dist) {\n    return 0;\n}\n",
+      "java": "class Solution {\n    public long minCableLength(int[] state, int[] dist) {\n        return 0;\n    }\n}\n",
+      "python": "def minCableLength(state, dist):\n    return 0\n"
+    },
+    "driverCode": {
+      "c": "#include <stdio.h>\n#include <stdlib.h>\n{{USER_CODE}}\nint main() {\n    int n; if (scanf(\"%d\", &n) != 1) return 0;\n    int *st = (int*)malloc(n * sizeof(int)), *d = (int*)malloc(n * sizeof(int));\n    for (int i = 0; i < n; i++) scanf(\"%d\", &st[i]);\n    for (int i = 0; i < n; i++) scanf(\"%d\", &d[i]);\n    printf(\"%lld\", minCableLength(n, st, d));\n    free(st); free(d);\n    return 0;\n}\n",
+      "cpp": "#include <iostream>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n{{USER_CODE}}\nint main() {\n    int n; if (!(cin >> n)) return 0;\n    vector<int> st(n), d(n);\n    for (int i = 0; i < n; i++) cin >> st[i];\n    for (int i = 0; i < n; i++) cin >> d[i];\n    cout << minCableLength(st, d);\n    return 0;\n}\n",
+      "java": "import java.util.*;\n{{USER_CODE}}\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int n = sc.nextInt();\n        int[] st = new int[n], d = new int[n];\n        for (int i = 0; i < n; i++) st[i] = sc.nextInt();\n        for (int i = 0; i < n; i++) d[i] = sc.nextInt();\n        System.out.print(new Solution().minCableLength(st, d));\n    }\n}\n",
+      "python": "import sys\n{{USER_CODE}}\nif __name__ == '__main__':\n    data = list(map(int, sys.stdin.read().split()))\n    n = data[0]\n    print(minCableLength(data[1:1+n], data[1+n:1+2*n]))\n"
     }
   },
   {
@@ -7671,7 +7712,7 @@
     "weight": "15%",
     "difficulty": "Easy",
     "frequency": "86% HIGH",
-    "description": "An e-commerce company has N product types and offers discount amount A. Each product has order count K (positive if in stock, negative if out of stock, where |K| is the number of orders). Discount is distributed if A is divisible by |K|. Count how many products receive the discount.",
+    "description": "An e-commerce company offers discount amount A across N product types. Each product has order count K (|K| orders). Implement countDiscountProducts(orders, A) to return how many products have A divisible by |K|.",
     "constraints": [
       "1 <= N <= 10^5",
       "1 <= A <= 10^6",
@@ -7698,13 +7739,19 @@
       "complexity": "Time: O(N) · Space: O(1)",
       "pitfall": "Not taking abs(K) or dividing by zero if K=0.",
       "approach": "Count elements where K != 0 and A % abs(K) == 0.",
-      "referenceSolution": "int cnt = 0;\nfor (int k : orders) if (k != 0 && A % abs(k) == 0) cnt++;"
+      "referenceSolution": ""
     },
     "starterCode": {
-      "c": "#include <stdio.h>\n\nint main() {\n    // Read input from stdin and print output\n    return 0;\n}\n",
-      "cpp": "#include <iostream>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // Read input from stdin and print output\n    return 0;\n}\n",
-      "java": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // Read input from stdin and print output\n    }\n}\n",
-      "python": "import sys\n\n# Read input from stdin and print output\n"
+      "c": "int countDiscountProducts(int n, int discountAmount, int arr[]) {\n    // Write your code and return the result\n    return 0;\n}\n",
+      "cpp": "int countDiscountProducts(vector<int>& arr, int discountAmount) {\n    // Write your code and return the result\n    return 0;\n}\n",
+      "java": "class Solution {\n    public int countDiscountProducts(int[] arr, int discountAmount) {\n        // Write your code and return the result\n        return 0;\n    }\n}\n",
+      "python": "def countDiscountProducts(arr, discountAmount):\n    # Write your code and return the result\n    return 0\n"
+    },
+    "driverCode": {
+      "c": "#include <stdio.h>\n#include <stdlib.h>\n#include <math.h>\n{{USER_CODE}}\nint main() {\n    int n, k; if (scanf(\"%d %d\", &n, &k) != 2) return 0;\n    int *arr = (int*)malloc((n + 1) * sizeof(int));\n    for (int i = 0; i < n; i++) scanf(\"%d\", &arr[i]);\n    printf(\"%d\", countDiscountProducts(n, k, arr));\n    free(arr);\n    return 0;\n}\n",
+      "cpp": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <unordered_map>\n#include <cmath>\nusing namespace std;\n{{USER_CODE}}\nint main() {\n    int n, k; if (!(cin >> n >> k)) return 0;\n    vector<int> arr(n);\n    for (int i = 0; i < n; i++) cin >> arr[i];\n    cout << countDiscountProducts(arr, k);\n    return 0;\n}\n",
+      "java": "import java.util.*;\n{{USER_CODE}}\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (!sc.hasNextInt()) return;\n        int n = sc.nextInt(), k = sc.nextInt();\n        int[] arr = new int[n];\n        for (int i = 0; i < n; i++) arr[i] = sc.nextInt();\n        System.out.print(new Solution().countDiscountProducts(arr, k));\n    }\n}\n",
+      "python": "import sys\n{{USER_CODE}}\nif __name__ == '__main__':\n    data = list(map(int, sys.stdin.read().split()))\n    if len(data) >= 2:\n        n, k = data[0], data[1]\n        print(countDiscountProducts(data[2:2+n], k))\n"
     }
   },
   {
@@ -7719,7 +7766,7 @@
     "weight": "15%",
     "difficulty": "Medium",
     "frequency": "88% HIGH",
-    "description": "An employee works on N projects, where project i has C[i] modules (1 module/week). Modules chosen on any two consecutive weeks must come from different projects. Find the maximum number of weeks the employee can work.",
+    "description": "An employee works on N projects, where project i has C[i] modules (1 module/week). Consecutive weeks must use different projects. Implement maxProjectWeeks(c) to return the maximum number of weeks the employee can work.",
     "constraints": [
       "1 <= N <= 10^5",
       "1 <= C[i] <= 10^9"
@@ -7745,19 +7792,25 @@
       }
     ],
     "hints": [
-      "Let total = sum(C) and mx = max(C). If mx > total - mx, answer is 2*(total - mx) + 1; else total."
+      "Let total = sum(C) and mx = max(C). If mx > total - mx, return 2*(total - mx) + 1; else return total."
     ],
     "examExplanation": {
       "complexity": "Time: O(N) · Space: O(1)",
       "pitfall": "Integer overflow if not using 64-bit integers (long long).",
       "approach": "Greedy max-element bound (LeetCode 1953).",
-      "referenceSolution": "long long sum = 0, mx = 0;\nfor (long long x : c) { sum += x; mx = max(mx, x); }\nlong long rest = sum - mx;\ncout << (mx > rest ? 2 * rest + 1 : sum);"
+      "referenceSolution": ""
     },
     "starterCode": {
-      "c": "#include <stdio.h>\n\nint main() {\n    // Read input from stdin and print output\n    return 0;\n}\n",
-      "cpp": "#include <iostream>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // Read input from stdin and print output\n    return 0;\n}\n",
-      "java": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // Read input from stdin and print output\n    }\n}\n",
-      "python": "import sys\n\n# Read input from stdin and print output\n"
+      "c": "int maxProjectWeeks(int n, int arr[]) {\n    // Write your code and return the result\n    return 0;\n}\n",
+      "cpp": "int maxProjectWeeks(vector<int>& arr) {\n    // Write your code and return the result\n    return 0;\n}\n",
+      "java": "class Solution {\n    public int maxProjectWeeks(int[] arr) {\n        // Write your code and return the result\n        return 0;\n    }\n}\n",
+      "python": "def maxProjectWeeks(arr):\n    # Write your code and return the result\n    return 0\n"
+    },
+    "driverCode": {
+      "c": "#include <stdio.h>\n#include <stdlib.h>\n#include <math.h>\n{{USER_CODE}}\nint main() {\n    int n; if (scanf(\"%d\", &n) != 1) return 0;\n    int *arr = (int*)malloc((n + 1) * sizeof(int));\n    for (int i = 0; i < n; i++) scanf(\"%d\", &arr[i]);\n    printf(\"%d\", maxProjectWeeks(n, arr));\n    free(arr);\n    return 0;\n}\n",
+      "cpp": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <unordered_map>\n#include <unordered_set>\n#include <cmath>\nusing namespace std;\n{{USER_CODE}}\nint main() {\n    int n; if (!(cin >> n)) return 0;\n    vector<int> arr(n);\n    for (int i = 0; i < n; i++) cin >> arr[i];\n    cout << maxProjectWeeks(arr);\n    return 0;\n}\n",
+      "java": "import java.util.*;\n{{USER_CODE}}\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (!sc.hasNextInt()) return;\n        int n = sc.nextInt();\n        int[] arr = new int[n];\n        for (int i = 0; i < n; i++) arr[i] = sc.nextInt();\n        System.out.print(new Solution().maxProjectWeeks(arr));\n    }\n}\n",
+      "python": "import sys\n{{USER_CODE}}\nif __name__ == '__main__':\n    data = list(map(int, sys.stdin.read().split()))\n    if data:\n        n = data[0]\n        print(maxProjectWeeks(data[1:1+n]))\n"
     }
   },
   {
@@ -7772,10 +7825,9 @@
     "weight": "15%",
     "difficulty": "Medium",
     "frequency": "95% HIGH",
-    "description": "A pizza shop receives N orders (positive = vegan, negative = meat). A display screen shows K consecutive orders at a time as a sliding window. For every window of size K, print the first negative (meat) order number, or 0 if there is no meat pizza in that window.",
+    "description": "Given N pizza orders (positive = vegan, negative = meat) and window size K, implement firstMeatInWindow(orders, k) to return a list containing the first negative (meat) order in every contiguous window of size K (or 0 if none).",
     "constraints": [
-      "1 <= K <= N <= 10^5",
-      "-10^4 <= order[i] <= 10^4"
+      "1 <= K <= N <= 10^5"
     ],
     "testCases": [
       {
@@ -7798,13 +7850,19 @@
       "complexity": "Time: O(N) · Space: O(K)",
       "pitfall": "O(N*K) brute force can TLE for large N and K.",
       "approach": "Sliding window with a deque storing indices of negative numbers.",
-      "referenceSolution": "deque<int> dq;\nfor (int i = 0; i < n; i++) {\n  if (a[i] < 0) dq.push_back(i);\n  if (!dq.empty() && dq.front() <= i - k) dq.pop_front();\n  if (i >= k - 1) cout << (dq.empty() ? 0 : a[dq.front()]) << \" \";\n}"
+      "referenceSolution": ""
     },
     "starterCode": {
-      "c": "#include <stdio.h>\n\nint main() {\n    // Read input from stdin and print output\n    return 0;\n}\n",
-      "cpp": "#include <iostream>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // Read input from stdin and print output\n    return 0;\n}\n",
-      "java": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // Read input from stdin and print output\n    }\n}\n",
-      "python": "import sys\n\n# Read input from stdin and print output\n"
+      "c": "void firstMeatInWindow(int n, int k, int arr[], int out[], int* outLen) {\n    *outLen = 0;\n    // Write your code here\n}\n",
+      "cpp": "vector<int> firstMeatInWindow(vector<int>& arr, int k) {\n    // Write your code and return the result\n    return {};\n}\n",
+      "java": "class Solution {\n    public int[] firstMeatInWindow(int[] arr, int k) {\n        // Write your code and return the result\n        return new int[0];\n    }\n}\n",
+      "python": "def firstMeatInWindow(arr, k):\n    # Write your code and return the result\n    return []\n"
+    },
+    "driverCode": {
+      "c": "#include <stdio.h>\n#include <stdlib.h>\n{{USER_CODE}}\nint main() {\n    int n, k; if (scanf(\"%d %d\", &n, &k) != 2) return 0;\n    int *arr = (int*)malloc((n + 1) * sizeof(int));\n    int *out = (int*)malloc((n + 1) * sizeof(int));\n    for (int i = 0; i < n; i++) scanf(\"%d\", &arr[i]);\n    int outLen = 0;\n    firstMeatInWindow(n, k, arr, out, &outLen);\n    for (int i = 0; i < outLen; i++) printf(\"%s%d\", i ? \" \" : \"\", out[i]);\n    free(arr); free(out);\n    return 0;\n}\n",
+      "cpp": "#include <iostream>\n#include <vector>\n#include <deque>\n#include <algorithm>\nusing namespace std;\n{{USER_CODE}}\nint main() {\n    int n, k; if (!(cin >> n >> k)) return 0;\n    vector<int> arr(n);\n    for (int i = 0; i < n; i++) cin >> arr[i];\n    vector<int> res = firstMeatInWindow(arr, k);\n    for (size_t i = 0; i < res.size(); i++) cout << (i ? \" \" : \"\") << res[i];\n    return 0;\n}\n",
+      "java": "import java.util.*;\n{{USER_CODE}}\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (!sc.hasNextInt()) return;\n        int n = sc.nextInt(), k = sc.nextInt();\n        int[] arr = new int[n];\n        for (int i = 0; i < n; i++) arr[i] = sc.nextInt();\n        int[] res = new Solution().firstMeatInWindow(arr, k);\n        StringBuilder sb = new StringBuilder();\n        for (int i = 0; i < res.length; i++) {\n            if (i > 0) sb.append(\" \");\n            sb.append(res[i]);\n        }\n        System.out.print(sb.toString());\n    }\n}\n",
+      "python": "import sys\n{{USER_CODE}}\nif __name__ == '__main__':\n    data = list(map(int, sys.stdin.read().split()))\n    if len(data) >= 2:\n        n, k = data[0], data[1]\n        res = firstMeatInWindow(data[2:2+n], k)\n        print(' '.join(map(str, res)))\n"
     }
   },
   {
@@ -7819,7 +7877,7 @@
     "weight": "15%",
     "difficulty": "Easy",
     "frequency": "87% HIGH",
-    "description": "Given N and a list of N integers, remove all duplicate numbers so that the list contains only distinct numbers in the exact order of their first appearance.",
+    "description": "Implement removeDuplicates(arr) to return a list containing only distinct numbers in the exact order of their first appearance.",
     "constraints": [
       "1 <= N <= 10^5"
     ],
@@ -7843,14 +7901,20 @@
     "examExplanation": {
       "complexity": "Time: O(N) · Space: O(N)",
       "pitfall": "Sorting the array first destroys the original order.",
-      "approach": "Insert into a set while iterating; print only if not yet in set.",
+      "approach": "Insert into a set while iterating; append only if not yet seen.",
       "referenceSolution": ""
     },
     "starterCode": {
-      "c": "#include <stdio.h>\n\nint main() {\n    // Read input from stdin and print output\n    return 0;\n}\n",
-      "cpp": "#include <iostream>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // Read input from stdin and print output\n    return 0;\n}\n",
-      "java": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // Read input from stdin and print output\n    }\n}\n",
-      "python": "import sys\n\n# Read input from stdin and print output\n"
+      "c": "// Fill out[] and set *outLen to the number of elements\nvoid removeDuplicates(int n, int arr[], int out[], int* outLen) {\n    *outLen = 0;\n    // Write your code here\n}\n",
+      "cpp": "vector<int> removeDuplicates(vector<int>& arr) {\n    // Write your code and return the result vector\n    return {};\n}\n",
+      "java": "class Solution {\n    public int[] removeDuplicates(int[] arr) {\n        // Write your code and return the result array\n        return new int[0];\n    }\n}\n",
+      "python": "def removeDuplicates(arr):\n    # Write your code and return the result list\n    return []\n"
+    },
+    "driverCode": {
+      "c": "#include <stdio.h>\n#include <stdlib.h>\n{{USER_CODE}}\nint main() {\n    int n; if (scanf(\"%d\", &n) != 1) return 0;\n    int *arr = (int*)malloc((n + 1) * sizeof(int));\n    int *out = (int*)malloc((n + 1) * sizeof(int));\n    for (int i = 0; i < n; i++) scanf(\"%d\", &arr[i]);\n    int outLen = 0;\n    removeDuplicates(n, arr, out, &outLen);\n    for (int i = 0; i < outLen; i++) printf(\"%s%d\", i ? \" \" : \"\", out[i]);\n    free(arr); free(out);\n    return 0;\n}\n",
+      "cpp": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <unordered_set>\nusing namespace std;\n{{USER_CODE}}\nint main() {\n    int n; if (!(cin >> n)) return 0;\n    vector<int> arr(n);\n    for (int i = 0; i < n; i++) cin >> arr[i];\n    vector<int> res = removeDuplicates(arr);\n    for (size_t i = 0; i < res.size(); i++) cout << (i ? \" \" : \"\") << res[i];\n    return 0;\n}\n",
+      "java": "import java.util.*;\n{{USER_CODE}}\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (!sc.hasNextInt()) return;\n        int n = sc.nextInt();\n        int[] arr = new int[n];\n        for (int i = 0; i < n; i++) arr[i] = sc.nextInt();\n        int[] res = new Solution().removeDuplicates(arr);\n        StringBuilder sb = new StringBuilder();\n        for (int i = 0; i < res.length; i++) {\n            if (i > 0) sb.append(\" \");\n            sb.append(res[i]);\n        }\n        System.out.print(sb.toString());\n    }\n}\n",
+      "python": "import sys\n{{USER_CODE}}\nif __name__ == '__main__':\n    data = list(map(int, sys.stdin.read().split()))\n    if data:\n        n = data[0]\n        res = removeDuplicates(data[1:1+n])\n        print(' '.join(map(str, res)))\n"
     }
   },
   {
@@ -7865,7 +7929,7 @@
     "weight": "15%",
     "difficulty": "Medium",
     "frequency": "89% HIGH",
-    "description": "Given N product prices and an integer K, find the number of unique pairs of product prices whose absolute difference equals K.",
+    "description": "Implement countKDiffPairs(prices, k) to return the number of unique pairs of product prices whose absolute difference equals K.",
     "constraints": [
       "1 <= N <= 10^5",
       "0 <= K <= 10^7"
@@ -7894,10 +7958,16 @@
       "referenceSolution": ""
     },
     "starterCode": {
-      "c": "#include <stdio.h>\n\nint main() {\n    // Read input from stdin and print output\n    return 0;\n}\n",
-      "cpp": "#include <iostream>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // Read input from stdin and print output\n    return 0;\n}\n",
-      "java": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // Read input from stdin and print output\n    }\n}\n",
-      "python": "import sys\n\n# Read input from stdin and print output\n"
+      "c": "int countKDiffPairs(int n, int k, int arr[]) {\n    // Write your code and return the result\n    return 0;\n}\n",
+      "cpp": "int countKDiffPairs(vector<int>& arr, int k) {\n    // Write your code and return the result\n    return 0;\n}\n",
+      "java": "class Solution {\n    public int countKDiffPairs(int[] arr, int k) {\n        // Write your code and return the result\n        return 0;\n    }\n}\n",
+      "python": "def countKDiffPairs(arr, k):\n    # Write your code and return the result\n    return 0\n"
+    },
+    "driverCode": {
+      "c": "#include <stdio.h>\n#include <stdlib.h>\n#include <math.h>\n{{USER_CODE}}\nint main() {\n    int n, k; if (scanf(\"%d %d\", &n, &k) != 2) return 0;\n    int *arr = (int*)malloc((n + 1) * sizeof(int));\n    for (int i = 0; i < n; i++) scanf(\"%d\", &arr[i]);\n    printf(\"%d\", countKDiffPairs(n, k, arr));\n    free(arr);\n    return 0;\n}\n",
+      "cpp": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <unordered_map>\n#include <cmath>\nusing namespace std;\n{{USER_CODE}}\nint main() {\n    int n, k; if (!(cin >> n >> k)) return 0;\n    vector<int> arr(n);\n    for (int i = 0; i < n; i++) cin >> arr[i];\n    cout << countKDiffPairs(arr, k);\n    return 0;\n}\n",
+      "java": "import java.util.*;\n{{USER_CODE}}\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (!sc.hasNextInt()) return;\n        int n = sc.nextInt(), k = sc.nextInt();\n        int[] arr = new int[n];\n        for (int i = 0; i < n; i++) arr[i] = sc.nextInt();\n        System.out.print(new Solution().countKDiffPairs(arr, k));\n    }\n}\n",
+      "python": "import sys\n{{USER_CODE}}\nif __name__ == '__main__':\n    data = list(map(int, sys.stdin.read().split()))\n    if len(data) >= 2:\n        n, k = data[0], data[1]\n        print(countKDiffPairs(data[2:2+n], k))\n"
     }
   },
   {
@@ -7912,7 +7982,7 @@
     "weight": "15%",
     "difficulty": "Easy",
     "frequency": "85% HIGH",
-    "description": "Given N integers, arrange the numbers so that all even numbers appear before all odd numbers, preserving relative order (or partition in-place; sample outputs preserve relative order).",
+    "description": "Implement evenBeforeOdd(arr) to return an array where all even numbers appear before all odd numbers, preserving relative order.",
     "constraints": [
       "1 <= N <= 10^5"
     ],
@@ -7931,19 +8001,25 @@
       }
     ],
     "hints": [
-      "Collect evens first, then odds (or use stable_partition)."
+      "Collect evens first, then odds."
     ],
     "examExplanation": {
       "complexity": "Time: O(N) · Space: O(N)",
       "pitfall": "Treating negative odd numbers with x % 2 == 1 (use x % 2 != 0).",
-      "approach": "Two-pass output or stable partition.",
+      "approach": "Two-pass collection or stable partition.",
       "referenceSolution": ""
     },
     "starterCode": {
-      "c": "#include <stdio.h>\n\nint main() {\n    // Read input from stdin and print output\n    return 0;\n}\n",
-      "cpp": "#include <iostream>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // Read input from stdin and print output\n    return 0;\n}\n",
-      "java": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // Read input from stdin and print output\n    }\n}\n",
-      "python": "import sys\n\n# Read input from stdin and print output\n"
+      "c": "// Fill out[] and set *outLen to the number of elements\nvoid evenBeforeOdd(int n, int arr[], int out[], int* outLen) {\n    *outLen = 0;\n    // Write your code here\n}\n",
+      "cpp": "vector<int> evenBeforeOdd(vector<int>& arr) {\n    // Write your code and return the result vector\n    return {};\n}\n",
+      "java": "class Solution {\n    public int[] evenBeforeOdd(int[] arr) {\n        // Write your code and return the result array\n        return new int[0];\n    }\n}\n",
+      "python": "def evenBeforeOdd(arr):\n    # Write your code and return the result list\n    return []\n"
+    },
+    "driverCode": {
+      "c": "#include <stdio.h>\n#include <stdlib.h>\n{{USER_CODE}}\nint main() {\n    int n; if (scanf(\"%d\", &n) != 1) return 0;\n    int *arr = (int*)malloc((n + 1) * sizeof(int));\n    int *out = (int*)malloc((n + 1) * sizeof(int));\n    for (int i = 0; i < n; i++) scanf(\"%d\", &arr[i]);\n    int outLen = 0;\n    evenBeforeOdd(n, arr, out, &outLen);\n    for (int i = 0; i < outLen; i++) printf(\"%s%d\", i ? \" \" : \"\", out[i]);\n    free(arr); free(out);\n    return 0;\n}\n",
+      "cpp": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <unordered_set>\nusing namespace std;\n{{USER_CODE}}\nint main() {\n    int n; if (!(cin >> n)) return 0;\n    vector<int> arr(n);\n    for (int i = 0; i < n; i++) cin >> arr[i];\n    vector<int> res = evenBeforeOdd(arr);\n    for (size_t i = 0; i < res.size(); i++) cout << (i ? \" \" : \"\") << res[i];\n    return 0;\n}\n",
+      "java": "import java.util.*;\n{{USER_CODE}}\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (!sc.hasNextInt()) return;\n        int n = sc.nextInt();\n        int[] arr = new int[n];\n        for (int i = 0; i < n; i++) arr[i] = sc.nextInt();\n        int[] res = new Solution().evenBeforeOdd(arr);\n        StringBuilder sb = new StringBuilder();\n        for (int i = 0; i < res.length; i++) {\n            if (i > 0) sb.append(\" \");\n            sb.append(res[i]);\n        }\n        System.out.print(sb.toString());\n    }\n}\n",
+      "python": "import sys\n{{USER_CODE}}\nif __name__ == '__main__':\n    data = list(map(int, sys.stdin.read().split()))\n    if data:\n        n = data[0]\n        res = evenBeforeOdd(data[1:1+n])\n        print(' '.join(map(str, res)))\n"
     }
   },
   {
@@ -7958,7 +8034,7 @@
     "weight": "15%",
     "difficulty": "Easy",
     "frequency": "90% HIGH",
-    "description": "Given N, K, and an array of N integers, sort the first K elements (indices 0 to K-1) in ascending order and the remaining elements (indices K to N-1) in descending order.",
+    "description": "Implement sortFirstKAscRestDesc(arr, k) to return the array with the first K elements (indices 0..K-1) sorted ascending and the remaining elements (indices K..N-1) sorted descending.",
     "constraints": [
       "0 <= K <= N <= 10^5"
     ],
@@ -7986,10 +8062,16 @@
       "referenceSolution": ""
     },
     "starterCode": {
-      "c": "#include <stdio.h>\n\nint main() {\n    // Read input from stdin and print output\n    return 0;\n}\n",
-      "cpp": "#include <iostream>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // Read input from stdin and print output\n    return 0;\n}\n",
-      "java": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // Read input from stdin and print output\n    }\n}\n",
-      "python": "import sys\n\n# Read input from stdin and print output\n"
+      "c": "void sortFirstKAscRestDesc(int n, int k, int arr[], int out[], int* outLen) {\n    *outLen = 0;\n    // Write your code here\n}\n",
+      "cpp": "vector<int> sortFirstKAscRestDesc(vector<int>& arr, int k) {\n    // Write your code and return the result\n    return {};\n}\n",
+      "java": "class Solution {\n    public int[] sortFirstKAscRestDesc(int[] arr, int k) {\n        // Write your code and return the result\n        return new int[0];\n    }\n}\n",
+      "python": "def sortFirstKAscRestDesc(arr, k):\n    # Write your code and return the result\n    return []\n"
+    },
+    "driverCode": {
+      "c": "#include <stdio.h>\n#include <stdlib.h>\n{{USER_CODE}}\nint main() {\n    int n, k; if (scanf(\"%d %d\", &n, &k) != 2) return 0;\n    int *arr = (int*)malloc((n + 1) * sizeof(int));\n    int *out = (int*)malloc((n + 1) * sizeof(int));\n    for (int i = 0; i < n; i++) scanf(\"%d\", &arr[i]);\n    int outLen = 0;\n    sortFirstKAscRestDesc(n, k, arr, out, &outLen);\n    for (int i = 0; i < outLen; i++) printf(\"%s%d\", i ? \" \" : \"\", out[i]);\n    free(arr); free(out);\n    return 0;\n}\n",
+      "cpp": "#include <iostream>\n#include <vector>\n#include <deque>\n#include <algorithm>\nusing namespace std;\n{{USER_CODE}}\nint main() {\n    int n, k; if (!(cin >> n >> k)) return 0;\n    vector<int> arr(n);\n    for (int i = 0; i < n; i++) cin >> arr[i];\n    vector<int> res = sortFirstKAscRestDesc(arr, k);\n    for (size_t i = 0; i < res.size(); i++) cout << (i ? \" \" : \"\") << res[i];\n    return 0;\n}\n",
+      "java": "import java.util.*;\n{{USER_CODE}}\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (!sc.hasNextInt()) return;\n        int n = sc.nextInt(), k = sc.nextInt();\n        int[] arr = new int[n];\n        for (int i = 0; i < n; i++) arr[i] = sc.nextInt();\n        int[] res = new Solution().sortFirstKAscRestDesc(arr, k);\n        StringBuilder sb = new StringBuilder();\n        for (int i = 0; i < res.length; i++) {\n            if (i > 0) sb.append(\" \");\n            sb.append(res[i]);\n        }\n        System.out.print(sb.toString());\n    }\n}\n",
+      "python": "import sys\n{{USER_CODE}}\nif __name__ == '__main__':\n    data = list(map(int, sys.stdin.read().split()))\n    if len(data) >= 2:\n        n, k = data[0], data[1]\n        res = sortFirstKAscRestDesc(data[2:2+n], k)\n        print(' '.join(map(str, res)))\n"
     }
   },
   {
@@ -8004,7 +8086,7 @@
     "weight": "15%",
     "difficulty": "Easy",
     "frequency": "91% HIGH",
-    "description": "A sent string S and a received string T (which is S shuffled/missing 1 character) are given. Find and print the single character present in S that is missing in T.",
+    "description": "A sent string S and a received string T (missing 1 character) are given. Implement findMissingChar(s, t) to return the single missing character.",
     "constraints": [
       "1 <= len(S) <= 10^5",
       "len(T) == len(S) - 1"
@@ -8033,10 +8115,16 @@
       "referenceSolution": ""
     },
     "starterCode": {
-      "c": "#include <stdio.h>\n\nint main() {\n    // Read input from stdin and print output\n    return 0;\n}\n",
-      "cpp": "#include <iostream>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // Read input from stdin and print output\n    return 0;\n}\n",
-      "java": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // Read input from stdin and print output\n    }\n}\n",
-      "python": "import sys\n\n# Read input from stdin and print output\n"
+      "c": "char findMissingChar(const char* s, const char* t) {\n    return '\\0';\n}\n",
+      "cpp": "char findMissingChar(string s, string t) {\n    return '\\0';\n}\n",
+      "java": "class Solution {\n    public char findMissingChar(String s, String t) {\n        return '\\0';\n    }\n}\n",
+      "python": "def findMissingChar(s, t):\n    return ''\n"
+    },
+    "driverCode": {
+      "c": "#include <stdio.h>\n{{USER_CODE}}\nint main() {\n    char s[100005], t[100005];\n    if (scanf(\"%100000s %100000s\", s, t) != 2) return 0;\n    printf(\"%c\", findMissingChar(s, t));\n    return 0;\n}\n",
+      "cpp": "#include <iostream>\n#include <string>\nusing namespace std;\n{{USER_CODE}}\nint main() {\n    string s, t; if (!(cin >> s >> t)) return 0;\n    cout << findMissingChar(s, t);\n    return 0;\n}\n",
+      "java": "import java.util.*;\n{{USER_CODE}}\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        System.out.print(new Solution().findMissingChar(sc.next(), sc.next()));\n    }\n}\n",
+      "python": "import sys\n{{USER_CODE}}\nif __name__ == '__main__':\n    s, t = sys.stdin.read().split()\n    print(findMissingChar(s, t))\n"
     }
   },
   {
@@ -8051,7 +8139,7 @@
     "weight": "15%",
     "difficulty": "Medium",
     "frequency": "93% HIGH",
-    "description": "Given N chemicals with energy values (which may be negative or positive), find the two chemicals whose product is maximum and print the SUM of their energies.",
+    "description": "Given N chemicals with energy values (negative or positive), implement maxEnergySum(energy) to return the SUM of the two chemicals whose product is maximum.",
     "constraints": [
       "2 <= N <= 10^5",
       "-10^4 <= energy[i] <= 10^4"
@@ -8076,14 +8164,20 @@
     "examExplanation": {
       "complexity": "Time: O(N) · Space: O(1)",
       "pitfall": "Ignoring the two smallest (most negative) numbers.",
-      "approach": "Track top 2 maximums and bottom 2 minimums; compare products.",
+      "approach": "Track top 2 maximums and bottom 2 minimums; return the sum of the winning pair.",
       "referenceSolution": ""
     },
     "starterCode": {
-      "c": "#include <stdio.h>\n\nint main() {\n    // Read input from stdin and print output\n    return 0;\n}\n",
-      "cpp": "#include <iostream>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // Read input from stdin and print output\n    return 0;\n}\n",
-      "java": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // Read input from stdin and print output\n    }\n}\n",
-      "python": "import sys\n\n# Read input from stdin and print output\n"
+      "c": "int maxEnergySum(int n, int arr[]) {\n    // Write your code and return the result\n    return 0;\n}\n",
+      "cpp": "int maxEnergySum(vector<int>& arr) {\n    // Write your code and return the result\n    return 0;\n}\n",
+      "java": "class Solution {\n    public int maxEnergySum(int[] arr) {\n        // Write your code and return the result\n        return 0;\n    }\n}\n",
+      "python": "def maxEnergySum(arr):\n    # Write your code and return the result\n    return 0\n"
+    },
+    "driverCode": {
+      "c": "#include <stdio.h>\n#include <stdlib.h>\n#include <math.h>\n{{USER_CODE}}\nint main() {\n    int n; if (scanf(\"%d\", &n) != 1) return 0;\n    int *arr = (int*)malloc((n + 1) * sizeof(int));\n    for (int i = 0; i < n; i++) scanf(\"%d\", &arr[i]);\n    printf(\"%d\", maxEnergySum(n, arr));\n    free(arr);\n    return 0;\n}\n",
+      "cpp": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <unordered_map>\n#include <unordered_set>\n#include <cmath>\nusing namespace std;\n{{USER_CODE}}\nint main() {\n    int n; if (!(cin >> n)) return 0;\n    vector<int> arr(n);\n    for (int i = 0; i < n; i++) cin >> arr[i];\n    cout << maxEnergySum(arr);\n    return 0;\n}\n",
+      "java": "import java.util.*;\n{{USER_CODE}}\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (!sc.hasNextInt()) return;\n        int n = sc.nextInt();\n        int[] arr = new int[n];\n        for (int i = 0; i < n; i++) arr[i] = sc.nextInt();\n        System.out.print(new Solution().maxEnergySum(arr));\n    }\n}\n",
+      "python": "import sys\n{{USER_CODE}}\nif __name__ == '__main__':\n    data = list(map(int, sys.stdin.read().split()))\n    if data:\n        n = data[0]\n        print(maxEnergySum(data[1:1+n]))\n"
     }
   },
   {
@@ -8098,7 +8192,7 @@
     "weight": "15%",
     "difficulty": "Easy",
     "frequency": "82% MED",
-    "description": "Given a data string S, count how many character positions remain identical after reversing the string (i.e., count indices i where S[i] == S[N - 1 - i]).",
+    "description": "Implement countUnchanged(s) to return how many character positions remain identical after reversing string S (count of indices i where S[i] == S[N - 1 - i]).",
     "constraints": [
       "1 <= len(S) <= 10^5"
     ],
@@ -8126,10 +8220,16 @@
       "referenceSolution": ""
     },
     "starterCode": {
-      "c": "#include <stdio.h>\n\nint main() {\n    // Read input from stdin and print output\n    return 0;\n}\n",
-      "cpp": "#include <iostream>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // Read input from stdin and print output\n    return 0;\n}\n",
-      "java": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // Read input from stdin and print output\n    }\n}\n",
-      "python": "import sys\n\n# Read input from stdin and print output\n"
+      "c": "int countUnchanged(const char* s) {\n    // Write your code and return the result\n    return 0;\n}\n",
+      "cpp": "int countUnchanged(string s) {\n    // Write your code and return the result\n    return 0;\n}\n",
+      "java": "class Solution {\n    public int countUnchanged(String s) {\n        // Write your code and return the result\n        return 0;\n    }\n}\n",
+      "python": "def countUnchanged(s):\n    # Write your code and return the result\n    return 0\n"
+    },
+    "driverCode": {
+      "c": "#include <stdio.h>\n#include <string.h>\n{{USER_CODE}}\nint main() {\n    char s[100005];\n    if (scanf(\"%100000s\", s) != 1) return 0;\n    printf(\"%d\", countUnchanged(s));\n    return 0;\n}\n",
+      "cpp": "#include <iostream>\n#include <string>\nusing namespace std;\n{{USER_CODE}}\nint main() {\n    string s; if (!(cin >> s)) return 0;\n    cout << countUnchanged(s);\n    return 0;\n}\n",
+      "java": "import java.util.*;\n{{USER_CODE}}\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (!sc.hasNext()) return;\n        System.out.print(new Solution().countUnchanged(sc.next()));\n    }\n}\n",
+      "python": "import sys\n{{USER_CODE}}\nif __name__ == '__main__':\n    s = sys.stdin.read().strip()\n    if s:\n        print(countUnchanged(s))\n"
     }
   },
   {
@@ -8144,19 +8244,19 @@
     "weight": "15%",
     "difficulty": "Easy",
     "frequency": "80% MED",
-    "description": "Laptop products have IDs in (a, e, i, o, u, A, E, I, O, U). Given N product ID characters, count how many belong to desktop products (all non-vowel English letters).",
+    "description": "Laptop products have IDs in (a, e, i, o, u, A, E, I, O, U). Implement countDesktopProducts(ids) to return how many product IDs belong to desktop products (non-vowels).",
     "constraints": [
       "1 <= N <= 10^5"
     ],
     "testCases": [
       {
-        "input": "6\na v i k e l\n",
+        "input": "avikel\n",
         "output": "3",
         "explanation": "v, k, l are desktop products.",
         "hidden": false
       },
       {
-        "input": "4\nA E I O\n",
+        "input": "AEIO\n",
         "output": "0",
         "explanation": "All are laptop products.",
         "hidden": true
@@ -8168,14 +8268,20 @@
     "examExplanation": {
       "complexity": "Time: O(N) · Space: O(1)",
       "pitfall": "Forgetting uppercase vowels A, E, I, O, U.",
-      "approach": "Filter characters not in \"aeiouAEIOU\".",
+      "approach": "Count characters not in \"aeiouAEIOU\".",
       "referenceSolution": ""
     },
     "starterCode": {
-      "c": "#include <stdio.h>\n\nint main() {\n    // Read input from stdin and print output\n    return 0;\n}\n",
-      "cpp": "#include <iostream>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // Read input from stdin and print output\n    return 0;\n}\n",
-      "java": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // Read input from stdin and print output\n    }\n}\n",
-      "python": "import sys\n\n# Read input from stdin and print output\n"
+      "c": "int countDesktopProducts(const char* s) {\n    // Write your code and return the result\n    return 0;\n}\n",
+      "cpp": "int countDesktopProducts(string s) {\n    // Write your code and return the result\n    return 0;\n}\n",
+      "java": "class Solution {\n    public int countDesktopProducts(String s) {\n        // Write your code and return the result\n        return 0;\n    }\n}\n",
+      "python": "def countDesktopProducts(s):\n    # Write your code and return the result\n    return 0\n"
+    },
+    "driverCode": {
+      "c": "#include <stdio.h>\n#include <string.h>\n{{USER_CODE}}\nint main() {\n    char s[100005];\n    if (scanf(\"%100000s\", s) != 1) return 0;\n    printf(\"%d\", countDesktopProducts(s));\n    return 0;\n}\n",
+      "cpp": "#include <iostream>\n#include <string>\nusing namespace std;\n{{USER_CODE}}\nint main() {\n    string s; if (!(cin >> s)) return 0;\n    cout << countDesktopProducts(s);\n    return 0;\n}\n",
+      "java": "import java.util.*;\n{{USER_CODE}}\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (!sc.hasNext()) return;\n        System.out.print(new Solution().countDesktopProducts(sc.next()));\n    }\n}\n",
+      "python": "import sys\n{{USER_CODE}}\nif __name__ == '__main__':\n    s = sys.stdin.read().strip()\n    if s:\n        print(countDesktopProducts(s))\n"
     }
   },
   {
@@ -8190,7 +8296,7 @@
     "weight": "15%",
     "difficulty": "Medium",
     "frequency": "84% HIGH",
-    "description": "Given two lists of positive integers of lengths N and M, count the number of elements that are not common to both lists (elements appearing in list 1 but not list 2, plus elements in list 2 but not list 1, counting distinct or per-list occurrences).",
+    "description": "Implement countNonCommon(list1, list2) to return the count of distinct elements that are not common to both lists (symmetric difference size).",
     "constraints": [
       "1 <= N, M <= 10^5"
     ],
@@ -8218,10 +8324,16 @@
       "referenceSolution": ""
     },
     "starterCode": {
-      "c": "#include <stdio.h>\n\nint main() {\n    // Read input from stdin and print output\n    return 0;\n}\n",
-      "cpp": "#include <iostream>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // Read input from stdin and print output\n    return 0;\n}\n",
-      "java": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // Read input from stdin and print output\n    }\n}\n",
-      "python": "import sys\n\n# Read input from stdin and print output\n"
+      "c": "int countNonCommon(int n, int a[], int m, int b[]) {\n    return 0;\n}\n",
+      "cpp": "int countNonCommon(vector<int>& a, vector<int>& b) {\n    return 0;\n}\n",
+      "java": "class Solution {\n    public int countNonCommon(int[] a, int[] b) {\n        return 0;\n    }\n}\n",
+      "python": "def countNonCommon(a, b):\n    return 0\n"
+    },
+    "driverCode": {
+      "c": "#include <stdio.h>\n#include <stdlib.h>\n{{USER_CODE}}\nint main() {\n    int n, m; if (scanf(\"%d %d\", &n, &m) != 2) return 0;\n    int *a = (int*)malloc(n * sizeof(int)), *b = (int*)malloc(m * sizeof(int));\n    for (int i = 0; i < n; i++) scanf(\"%d\", &a[i]);\n    for (int i = 0; i < m; i++) scanf(\"%d\", &b[i]);\n    printf(\"%d\", countNonCommon(n, a, m, b));\n    free(a); free(b);\n    return 0;\n}\n",
+      "cpp": "#include <iostream>\n#include <vector>\n#include <unordered_set>\nusing namespace std;\n{{USER_CODE}}\nint main() {\n    int n, m; if (!(cin >> n >> m)) return 0;\n    vector<int> a(n), b(m);\n    for (int i = 0; i < n; i++) cin >> a[i];\n    for (int i = 0; i < m; i++) cin >> b[i];\n    cout << countNonCommon(a, b);\n    return 0;\n}\n",
+      "java": "import java.util.*;\n{{USER_CODE}}\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int n = sc.nextInt(), m = sc.nextInt();\n        int[] a = new int[n], b = new int[m];\n        for (int i = 0; i < n; i++) a[i] = sc.nextInt();\n        for (int i = 0; i < m; i++) b[i] = sc.nextInt();\n        System.out.print(new Solution().countNonCommon(a, b));\n    }\n}\n",
+      "python": "import sys\n{{USER_CODE}}\nif __name__ == '__main__':\n    data = list(map(int, sys.stdin.read().split()))\n    n, m = data[0], data[1]\n    print(countNonCommon(data[2:2+n], data[2+n:2+n+m]))\n"
     }
   },
   {
@@ -8231,101 +8343,12 @@
     "type": "Automata Code",
     "stage": null,
     "stageTitle": "Automata Code",
-    "title": "Max Applications Executed (Resource Allocation)",
-    "topic": "Output-Based",
-    "weight": "15%",
-    "difficulty": "Hard",
-    "frequency": "87% HIGH",
-    "description": "Given N application requests, each with (startTime, endTime, resourceID), only one application can use a given resource at a time. Find the maximum number of non-overlapping applications that can be executed across all resources.",
-    "constraints": [
-      "1 <= N <= 10^5",
-      "startTime < endTime"
-    ],
-    "testCases": [
-      {
-        "input": "4\n1000 1030 1\n1015 1045 1\n1030 1100 1\n1000 1020 2\n",
-        "output": "3",
-        "explanation": "Resource 1 runs (1000-1030) and (1030-1100); Resource 2 runs (1000-1020).",
-        "hidden": false
-      },
-      {
-        "input": "3\n900 1000 1\n930 1030 1\n1000 1100 1\n",
-        "output": "2",
-        "explanation": "Standard activity selection.",
-        "hidden": true
-      }
-    ],
-    "hints": [
-      "Group intervals by resourceID, sort each group by endTime, and greedily pick non-overlapping intervals."
-    ],
-    "examExplanation": {
-      "complexity": "Time: O(N log N) · Space: O(N)",
-      "pitfall": "Sorting by startTime instead of endTime.",
-      "approach": "Per-resource Activity Selection greedy algorithm (LeetCode 435).",
-      "referenceSolution": ""
-    },
-    "starterCode": {
-      "c": "#include <stdio.h>\n\nint main() {\n    // Read input from stdin and print output\n    return 0;\n}\n",
-      "cpp": "#include <iostream>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // Read input from stdin and print output\n    return 0;\n}\n",
-      "java": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // Read input from stdin and print output\n    }\n}\n",
-      "python": "import sys\n\n# Read input from stdin and print output\n"
-    }
-  },
-  {
-    "id": "adv-21",
-    "num": 171,
-    "mode": "advanced",
-    "type": "Automata Code",
-    "stage": null,
-    "stageTitle": "Automata Code",
-    "title": "Head Office Complaint Rest Time",
-    "topic": "Output-Based",
-    "weight": "15%",
-    "difficulty": "Hard",
-    "frequency": "85% HIGH",
-    "description": "A city has N zones (1 to N) and M bidirectional roads [A, B, time C]. Head office is at zone 1. For Q complaints, each with target zone X and time limit K, compute the maximum rest time = K - 2 * shortestDist(1, X) (or 0 if K is insufficient).",
-    "constraints": [
-      "1 <= N <= 10^4",
-      "1 <= M <= 5*10^4",
-      "1 <= Q <= 10^4"
-    ],
-    "testCases": [
-      {
-        "input": "4 4\n1 2 5\n2 3 3\n1 3 10\n3 4 2\n2\n3 20\n4 15\n",
-        "output": "4\n0",
-        "explanation": "Shortest 1->3 is 8 (round-trip 16, rest 20-16=4). Shortest 1->4 is 10 (round-trip 20 > 15, rest 0).",
-        "hidden": false
-      }
-    ],
-    "hints": [
-      "Run Dijkstra once from zone 1 to precompute shortest distances to all zones, then answer each query in O(1)."
-    ],
-    "examExplanation": {
-      "complexity": "Time: O((N+M) log N + Q) · Space: O(N+M)",
-      "pitfall": "Running Dijkstra inside the Q loop instead of once from source 1.",
-      "approach": "Single-source Dijkstra from zone 1 (LeetCode 743 pattern).",
-      "referenceSolution": ""
-    },
-    "starterCode": {
-      "c": "#include <stdio.h>\n\nint main() {\n    // Read input from stdin and print output\n    return 0;\n}\n",
-      "cpp": "#include <iostream>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // Read input from stdin and print output\n    return 0;\n}\n",
-      "java": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // Read input from stdin and print output\n    }\n}\n",
-      "python": "import sys\n\n# Read input from stdin and print output\n"
-    }
-  },
-  {
-    "id": "adv-22",
-    "num": 172,
-    "mode": "advanced",
-    "type": "Automata Code",
-    "stage": null,
-    "stageTitle": "Automata Code",
     "title": "Spiral Traversal of Matrix (Researched SHL)",
     "topic": "Arrays & Strings",
     "weight": "15%",
     "difficulty": "Hard",
     "frequency": "91% HIGH",
-    "description": "Given an R × C matrix, print all its elements in clockwise spiral order starting from the top-left corner.",
+    "description": "Implement spiralOrder(matrix) to return all elements of an R × C matrix in clockwise spiral order starting from the top-left corner.",
     "constraints": [
       "1 <= R, C <= 100"
     ],
@@ -8347,21 +8370,27 @@
       "Maintain top, bottom, left, right boundaries and shrink them after each edge pass."
     ],
     "examExplanation": {
-      "complexity": "Time: O(R * C) · Space: O(1)",
+      "complexity": "Time: O(R * C) · Space: O(R * C)",
       "pitfall": "Printing duplicate row/column when top == bottom or left == right.",
       "approach": "Check top <= bottom and left <= right before the bottom and left sweeps.",
       "referenceSolution": ""
     },
     "starterCode": {
-      "c": "#include <stdio.h>\n\nint main() {\n    // Read input from stdin and print output\n    return 0;\n}\n",
-      "cpp": "#include <iostream>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // Read input from stdin and print output\n    return 0;\n}\n",
-      "java": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // Read input from stdin and print output\n    }\n}\n",
-      "python": "import sys\n\n# Read input from stdin and print output\n"
+      "c": "void spiralOrder(int r, int c, int mat[100][100], int out[], int* outLen) {\n    *outLen = 0;\n}\n",
+      "cpp": "vector<int> spiralOrder(vector<vector<int>>& mat) {\n    return {};\n}\n",
+      "java": "class Solution {\n    public List<Integer> spiralOrder(int[][] mat) {\n        return new ArrayList<>();\n    }\n}\n",
+      "python": "def spiralOrder(mat):\n    return []\n"
+    },
+    "driverCode": {
+      "c": "#include <stdio.h>\n{{USER_CODE}}\nint main() {\n    int r, c; if (scanf(\"%d %d\", &r, &c) != 2) return 0;\n    static int mat[100][100], out[10005];\n    for (int i = 0; i < r; i++) for (int j = 0; j < c; j++) scanf(\"%d\", &mat[i][j]);\n    int len = 0;\n    spiralOrder(r, c, mat, out, &len);\n    for (int i = 0; i < len; i++) printf(\"%s%d\", i ? \" \" : \"\", out[i]);\n    return 0;\n}\n",
+      "cpp": "#include <iostream>\n#include <vector>\nusing namespace std;\n{{USER_CODE}}\nint main() {\n    int r, c; if (!(cin >> r >> c)) return 0;\n    vector<vector<int>> mat(r, vector<int>(c));\n    for (int i = 0; i < r; i++) for (int j = 0; j < c; j++) cin >> mat[i][j];\n    vector<int> res = spiralOrder(mat);\n    for (size_t i = 0; i < res.size(); i++) cout << (i ? \" \" : \"\") << res[i];\n    return 0;\n}\n",
+      "java": "import java.util.*;\n{{USER_CODE}}\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int r = sc.nextInt(), c = sc.nextInt();\n        int[][] mat = new int[r][c];\n        for (int i = 0; i < r; i++) for (int j = 0; j < c; j++) mat[i][j] = sc.nextInt();\n        List<Integer> res = new Solution().spiralOrder(mat);\n        StringBuilder sb = new StringBuilder();\n        for (int i = 0; i < res.size(); i++) { if (i > 0) sb.append(\" \"); sb.append(res.get(i)); }\n        System.out.print(sb.toString());\n    }\n}\n",
+      "python": "import sys\n{{USER_CODE}}\nif __name__ == '__main__':\n    data = list(map(int, sys.stdin.read().split()))\n    r, c = data[0], data[1]\n    mat = [data[2 + i*c : 2 + (i+1)*c] for i in range(r)]\n    print(' '.join(map(str, spiralOrder(mat))))\n"
     }
   },
   {
-    "id": "adv-23",
-    "num": 173,
+    "id": "adv-21",
+    "num": 171,
     "mode": "advanced",
     "type": "Automata Code",
     "stage": null,
@@ -8371,9 +8400,9 @@
     "weight": "15%",
     "difficulty": "Medium",
     "frequency": "86% HIGH",
-    "description": "Given an R × C matrix where each row and each column is sorted in ascending order, and a target integer K, print 1 if K is present in the matrix, else print 0.",
+    "description": "Given an R × C matrix sorted row-wise and column-wise in ascending order and a target K, implement searchMatrix(mat, target) to return 1 if K is present, else 0.",
     "constraints": [
-      "1 <= R, C <= 1000"
+      "1 <= R, C <= 100"
     ],
     "testCases": [
       {
@@ -8399,15 +8428,21 @@
       "referenceSolution": ""
     },
     "starterCode": {
-      "c": "#include <stdio.h>\n\nint main() {\n    // Read input from stdin and print output\n    return 0;\n}\n",
-      "cpp": "#include <iostream>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // Read input from stdin and print output\n    return 0;\n}\n",
-      "java": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // Read input from stdin and print output\n    }\n}\n",
-      "python": "import sys\n\n# Read input from stdin and print output\n"
+      "c": "int searchMatrix(int r, int c, int mat[100][100], int target) {\n    return 0;\n}\n",
+      "cpp": "int searchMatrix(vector<vector<int>>& mat, int target) {\n    return 0;\n}\n",
+      "java": "class Solution {\n    public int searchMatrix(int[][] mat, int target) {\n        return 0;\n    }\n}\n",
+      "python": "def searchMatrix(mat, target):\n    return 0\n"
+    },
+    "driverCode": {
+      "c": "#include <stdio.h>\n{{USER_CODE}}\nint main() {\n    int r, c, k; if (scanf(\"%d %d %d\", &r, &c, &k) != 3) return 0;\n    static int mat[100][100];\n    for (int i = 0; i < r; i++) for (int j = 0; j < c; j++) scanf(\"%d\", &mat[i][j]);\n    printf(\"%d\", searchMatrix(r, c, mat, k));\n    return 0;\n}\n",
+      "cpp": "#include <iostream>\n#include <vector>\nusing namespace std;\n{{USER_CODE}}\nint main() {\n    int r, c, k; if (!(cin >> r >> c >> k)) return 0;\n    vector<vector<int>> mat(r, vector<int>(c));\n    for (int i = 0; i < r; i++) for (int j = 0; j < c; j++) cin >> mat[i][j];\n    cout << searchMatrix(mat, k);\n    return 0;\n}\n",
+      "java": "import java.util.*;\n{{USER_CODE}}\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int r = sc.nextInt(), c = sc.nextInt(), k = sc.nextInt();\n        int[][] mat = new int[r][c];\n        for (int i = 0; i < r; i++) for (int j = 0; j < c; j++) mat[i][j] = sc.nextInt();\n        System.out.print(new Solution().searchMatrix(mat, k));\n    }\n}\n",
+      "python": "import sys\n{{USER_CODE}}\nif __name__ == '__main__':\n    data = list(map(int, sys.stdin.read().split()))\n    r, c, k = data[0], data[1], data[2]\n    mat = [data[3 + i*c : 3 + (i+1)*c] for i in range(r)]\n    print(searchMatrix(mat, k))\n"
     }
   },
   {
-    "id": "adv-24",
-    "num": 174,
+    "id": "adv-22",
+    "num": 172,
     "mode": "advanced",
     "type": "Automata Fix",
     "stage": null,
@@ -8417,7 +8452,7 @@
     "weight": "15%",
     "difficulty": "Easy",
     "frequency": "90% HIGH",
-    "description": "Automata Fix: Read N and N integers into arr. Output the count of elements in arr that are strictly greater than the element to their immediate left (skipping index 0). Below starter code has a subtle bug — fix it!",
+    "description": "Automata Fix: Implement/fix countLargerRights so it returns the count of elements in arr that are strictly greater than the element to their immediate left (skipping index 0). Below starter code has a subtle bug — fix it!",
     "constraints": [
       "1 <= N <= 10^5"
     ],
@@ -8446,15 +8481,21 @@
       "referenceSolution": ""
     },
     "starterCode": {
-      "c": "#include <stdio.h>\n\nint countLargerRights(int len, int arr[]) {\n    int count = 0;\n    // BUG: starts at 0 and accesses arr[-1]!\n    for (int i = 0; i < len; i++) {\n        if (arr[i] >= arr[i - 1]) count++;\n    }\n    return count;\n}\n\nint main() {\n    int n; scanf(\"%d\", &n);\n    int arr[100005];\n    for (int i = 0; i < n; i++) scanf(\"%d\", &arr[i]);\n    printf(\"%d\", countLargerRights(n, arr));\n    return 0;\n}\n",
-      "cpp": "#include <iostream>\n#include <vector>\nusing namespace std;\n\nint countLargerRights(int len, const vector<int>& arr) {\n    int count = 0;\n    // BUG: fix loop start and operator\n    for (int i = 0; i < len; i++) {\n        if (arr[i] >= arr[i - 1]) count++;\n    }\n    return count;\n}\n\nint main() {\n    int n; cin >> n;\n    vector<int> arr(n);\n    for (int i = 0; i < n; i++) cin >> arr[i];\n    cout << countLargerRights(n, arr);\n    return 0;\n}\n",
-      "java": "import java.util.*;\n\npublic class Main {\n    static int countLargerRights(int len, int[] arr) {\n        int count = 0;\n        // BUG: fix loop start and operator\n        for (int i = 0; i < len; i++) {\n            if (arr[i] >= arr[i - 1]) count++;\n        }\n        return count;\n    }\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int n = sc.nextInt();\n        int[] arr = new int[n];\n        for (int i = 0; i < n; i++) arr[i] = sc.nextInt();\n        System.out.print(countLargerRights(n, arr));\n    }\n}\n",
-      "python": "def countLargerRights(arr):\n    count = 0\n    # BUG: fix range start and operator\n    for i in range(0, len(arr)):\n        if arr[i] >= arr[i - 1]:\n            count += 1\n    return count\n\nn = int(input())\narr = list(map(int, input().split()))\nprint(countLargerRights(arr))\n"
+      "c": "int countLargerRights(int len, int arr[]) {\n    int count = 0;\n    // BUG: starts at 0 and uses >= instead of >\n    for (int i = 0; i < len; i++) {\n        if (arr[i] >= arr[i - 1]) count++;\n    }\n    return count;\n}\n",
+      "cpp": "int countLargerRights(vector<int>& arr) {\n    int count = 0;\n    // BUG: fix loop start and operator\n    for (int i = 0; i < (int)arr.size(); i++) {\n        if (arr[i] >= arr[i - 1]) count++;\n    }\n    return count;\n}\n",
+      "java": "class Solution {\n    public int countLargerRights(int[] arr) {\n        int count = 0;\n        // BUG: fix loop start and operator\n        for (int i = 0; i < arr.length; i++) {\n            if (arr[i] >= arr[i - 1]) count++;\n        }\n        return count;\n    }\n}\n",
+      "python": "def countLargerRights(arr):\n    count = 0\n    # BUG: fix range start and operator\n    for i in range(0, len(arr)):\n        if arr[i] >= arr[i - 1]:\n            count += 1\n    return count\n"
+    },
+    "driverCode": {
+      "c": "#include <stdio.h>\n#include <stdlib.h>\n#include <math.h>\n{{USER_CODE}}\nint main() {\n    int n; if (scanf(\"%d\", &n) != 1) return 0;\n    int *arr = (int*)malloc((n + 1) * sizeof(int));\n    for (int i = 0; i < n; i++) scanf(\"%d\", &arr[i]);\n    printf(\"%d\", countLargerRights(n, arr));\n    free(arr);\n    return 0;\n}\n",
+      "cpp": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <unordered_map>\n#include <unordered_set>\n#include <cmath>\nusing namespace std;\n{{USER_CODE}}\nint main() {\n    int n; if (!(cin >> n)) return 0;\n    vector<int> arr(n);\n    for (int i = 0; i < n; i++) cin >> arr[i];\n    cout << countLargerRights(arr);\n    return 0;\n}\n",
+      "java": "import java.util.*;\n{{USER_CODE}}\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (!sc.hasNextInt()) return;\n        int n = sc.nextInt();\n        int[] arr = new int[n];\n        for (int i = 0; i < n; i++) arr[i] = sc.nextInt();\n        System.out.print(new Solution().countLargerRights(arr));\n    }\n}\n",
+      "python": "import sys\n{{USER_CODE}}\nif __name__ == '__main__':\n    data = list(map(int, sys.stdin.read().split()))\n    if data:\n        n = data[0]\n        print(countLargerRights(data[1:1+n]))\n"
     }
   },
   {
-    "id": "adv-25",
-    "num": 175,
+    "id": "adv-23",
+    "num": 173,
     "mode": "advanced",
     "type": "Automata Fix",
     "stage": null,
@@ -8464,7 +8505,7 @@
     "weight": "15%",
     "difficulty": "Medium",
     "frequency": "94% HIGH",
-    "description": "Automata Fix: Given three 2D points (x1, y1), (x2, y2), (x3, y3), implement/fix isTriangle so it returns 1 if the 3 points form a valid non-degenerate triangle, and 0 if they are collinear.",
+    "description": "Automata Fix: Implement/fix isTriangle(x1, y1, x2, y2, x3, y3) so it returns 1 if the 3 points form a valid non-degenerate triangle, and 0 if they are collinear.",
     "constraints": [
       "-10^4 <= x, y <= 10^4"
     ],
@@ -8483,19 +8524,25 @@
       }
     ],
     "hints": [
-      "Avoid floating-point rounding issues with distances! Use cross product: (x2-x1)*(y3-y1) != (y2-y1)*(x3-x1)."
+      "Use cross product: (x2-x1)*(y3-y1) != (y2-y1)*(x3-x1)."
     ],
     "examExplanation": {
       "complexity": "Time: O(1) · Space: O(1)",
       "pitfall": "Floating-point precision errors when comparing a + b > c with doubles.",
-      "approach": "Check 2 * Area = (x2-x1)*(y3-y1) - (y2-y1)*(x3-x1) != 0.",
+      "approach": "Return 1 if (x2-x1)*(y3-y1) - (y2-y1)*(x3-x1) != 0, else 0.",
       "referenceSolution": ""
     },
     "starterCode": {
-      "c": "#include <stdio.h>\n\nint isTriangle(long long x1, long long y1, long long x2, long long y2, long long x3, long long y3) {\n    // BUG: currently always returns 0. Fix using collinearity check!\n    return 0;\n}\n\nint main() {\n    long long x1,y1,x2,y2,x3,y3;\n    scanf(\"%lld %lld %lld %lld %lld %lld\", &x1,&y1,&x2,&y2,&x3,&y3);\n    printf(\"%d\", isTriangle(x1,y1,x2,y2,x3,y3));\n    return 0;\n}\n",
-      "cpp": "#include <iostream>\nusing namespace std;\n\nint isTriangle(long long x1, long long y1, long long x2, long long y2, long long x3, long long y3) {\n    // BUG: fix collinearity check\n    return 0;\n}\n\nint main() {\n    long long x1,y1,x2,y2,x3,y3;\n    cin >> x1 >> y1 >> x2 >> y2 >> x3 >> y3;\n    cout << isTriangle(x1,y1,x2,y2,x3,y3);\n    return 0;\n}\n",
-      "java": "import java.util.*;\n\npublic class Main {\n    static int isTriangle(long x1, long y1, long x2, long y2, long x3, long y3) {\n        // BUG: fix collinearity check\n        return 0;\n    }\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        System.out.print(isTriangle(sc.nextLong(), sc.nextLong(), sc.nextLong(), sc.nextLong(), sc.nextLong(), sc.nextLong()));\n    }\n}\n",
-      "python": "def isTriangle(x1, y1, x2, y2, x3, y3):\n    # BUG: fix collinearity check\n    return 0\n\nx1, y1, x2, y2, x3, y3 = map(int, input().split())\nprint(isTriangle(x1, y1, x2, y2, x3, y3))\n"
+      "c": "int isTriangle(long long x1, long long y1, long long x2, long long y2, long long x3, long long y3) {\n    // BUG: currently always returns 0. Fix using collinearity check!\n    return 0;\n}\n",
+      "cpp": "int isTriangle(long long x1, long long y1, long long x2, long long y2, long long x3, long long y3) {\n    // BUG: fix collinearity check\n    return 0;\n}\n",
+      "java": "class Solution {\n    public int isTriangle(long x1, long y1, long x2, long y2, long x3, long y3) {\n        // BUG: fix collinearity check\n        return 0;\n    }\n}\n",
+      "python": "def isTriangle(x1, y1, x2, y2, x3, y3):\n    # BUG: fix collinearity check\n    return 0\n"
+    },
+    "driverCode": {
+      "c": "#include <stdio.h>\n{{USER_CODE}}\nint main() {\n    long long x1,y1,x2,y2,x3,y3;\n    if (scanf(\"%lld %lld %lld %lld %lld %lld\", &x1,&y1,&x2,&y2,&x3,&y3) != 6) return 0;\n    printf(\"%d\", isTriangle(x1,y1,x2,y2,x3,y3));\n    return 0;\n}\n",
+      "cpp": "#include <iostream>\nusing namespace std;\n{{USER_CODE}}\nint main() {\n    long long x1,y1,x2,y2,x3,y3;\n    if (!(cin >> x1 >> y1 >> x2 >> y2 >> x3 >> y3)) return 0;\n    cout << isTriangle(x1,y1,x2,y2,x3,y3);\n    return 0;\n}\n",
+      "java": "import java.util.*;\n{{USER_CODE}}\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        System.out.print(new Solution().isTriangle(sc.nextLong(), sc.nextLong(), sc.nextLong(), sc.nextLong(), sc.nextLong(), sc.nextLong()));\n    }\n}\n",
+      "python": "import sys\n{{USER_CODE}}\nif __name__ == '__main__':\n    x1, y1, x2, y2, x3, y3 = map(int, sys.stdin.read().split())\n    print(isTriangle(x1, y1, x2, y2, x3, y3))\n"
     }
   }
 ]

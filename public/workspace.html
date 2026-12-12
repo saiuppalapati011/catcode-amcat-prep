@@ -575,17 +575,24 @@
 
     async function executeSolution(isSubmit) {
       if (!currentProb) return;
+      document.getElementById('drawer-body').hidden = false;
+      document.getElementById('drawer-chevron').textContent = 'expand_more';
+      selectConsoleTab('results', document.querySelector('.console-tab'));
       const cases = isSubmit
         ? currentProb.testCases
         : (currentProb.testCases || []).filter(t => !t.hidden);
+      const driverCode = currentProb.driverCode ? currentProb.driverCode[currentLang] : null;
 
-      await callExecute({ language: currentLang, code: getCode(), testCases: cases }, isSubmit);
+      await callExecute({ language: currentLang, code: getCode(), driverCode, testCases: cases }, isSubmit);
     }
 
     async function runCustomInput() {
       const customInput = document.getElementById('custom-stdin').value;
+      document.getElementById('drawer-body').hidden = false;
+      document.getElementById('drawer-chevron').textContent = 'expand_more';
       selectConsoleTab('results', document.querySelector('.console-tab'));
-      await callExecute({ language: currentLang, code: getCode(), customInput }, false, true);
+      const driverCode = currentProb && currentProb.driverCode ? currentProb.driverCode[currentLang] : null;
+      await callExecute({ language: currentLang, code: getCode(), driverCode, customInput }, false, true);
     }
 
     async function callExecute(payload, isSubmit, isCustom = false) {
