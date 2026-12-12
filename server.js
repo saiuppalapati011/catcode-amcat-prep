@@ -2,10 +2,14 @@ const http = require('http');
 const fs = require('fs');
 const path = require('path');
 const os = require('os');
+const crypto = require('crypto');
 const { spawnSync } = require('child_process');
 
 const PORT = process.env.PORT || 3456;
 const PUBLIC_DIR = path.join(__dirname, 'public');
+const DATA_DIR = path.join(__dirname, 'data');
+const USERS_FILE = path.join(DATA_DIR, 'users.json');
+const SESSIONS_FILE = path.join(DATA_DIR, 'sessions.json');
 const IS_WIN = process.platform === 'win32';
 
 const MIME_TYPES = {
@@ -267,44 +271,224 @@ function executeCode({ language, code, testCases, customInput }) {
   }
 }
 
-const server = http.createServer((req, res) => {
+function readJsonFile(file, fallback) {
+  try {
+    if (fs.existsSync(file)) return JSON.parse(fs.readFileSync(file, 'utf8'));
+  } catch {}
+  return fallback;
+}
+
+function writeJsonFile(file, data) {
+  fs.mkdirSync(DATA_DIR, { recursive: true });
+  fs.writeFileSync(file, JSON.stringify(data, null, 2), 'utf8');
+}
+
+function hashPassword(password, salt = crypto.randomBytes(16).toString('hex')) {
+  const derived = crypto.scryptSync(password, salt, 64).toString('hex');
+  return `${salt}:${derived}`;
+}
+
+function verifyPassword(password, stored) {
+  const [salt, expectedHex] = String(stored || '').split(':');
+  if (!salt || !expectedHex) return false;
+  const derived = crypto.scryptSync(password, salt, 64);
+  const expected = Buffer.from(expectedHex, 'hex');
+  return derived.length === expected.length && crypto.timingSafeEqual(derived, expected);
+}
+
+function parseCookies(req) {
+  const header = req.headers.cookie || '';
+  const out = {};
+  header.split(';').forEach((part) => {
+    const idx = part.indexOf('=');
+    if (idx > 0) {
+      out[part.slice(0, idx).trim()] = decodeURIComponent(part.slice(idx + 1).trim());
+    }
+  });
+  return out;
+}
+
+function getSessionUser(req) {
+  const token = parseCookies(req).catcode_session;
+  if (!token) return null;
+  const sessions = readJsonFile(SESSIONS_FILE, {});
+  const username = sessions[token];
+  if (!username) return null;
+  const users = readJsonFile(USERS_FILE, {});
+  if (!users[username]) return null;
+  return { token, username, user: users[username] };
+}
+
+function readJsonBody(req) {
+  return new Promise((resolve, reject) => {
+    let body = '';
+    req.on('data', (chunk) => {
+      body += chunk;
+      if (body.length > 512 * 1024) req.destroy();
+    });
+    req.on('end', () => {
+      try {
+        resolve(JSON.parse(body || '{}'));
+      } catch (e) {
+        reject(e);
+      }
+    });
+  });
+}
+
+function sendJson(res, statusCode, data, extraHeaders = {}) {
+  res.writeHead(statusCode, { 'Content-Type': 'application/json; charset=utf-8', ...extraHeaders });
+  res.end(JSON.stringify(data));
+}
+
+const server = http.createServer(async (req, res) => {
   const urlPath = (req.url || '/').split('?')[0];
 
   if (req.method === 'GET' && urlPath === '/api/health') {
-    res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
-    res.end(
-      JSON.stringify({
-        platform: process.platform,
-        tools: {
-          c: Boolean(TOOLS.gcc),
-          cpp: Boolean(TOOLS.gpp),
-          java: Boolean(TOOLS.javac && TOOLS.java),
-          python: Boolean(TOOLS.python),
-        },
-      })
+    sendJson(res, 200, {
+      platform: process.platform,
+      tools: {
+        c: Boolean(TOOLS.gcc),
+        cpp: Boolean(TOOLS.gpp),
+        java: Boolean(TOOLS.javac && TOOLS.java),
+        python: Boolean(TOOLS.python),
+      },
+    });
+    return;
+  }
+
+  if (req.method === 'GET' && urlPath === '/api/auth/me') {
+    const sess = getSessionUser(req);
+    if (!sess) {
+      sendJson(res, 200, { authenticated: false });
+      return;
+    }
+    sendJson(res, 200, {
+      authenticated: true,
+      username: sess.username,
+      progress: sess.user.progress,
+    });
+    return;
+  }
+
+  if (req.method === 'POST' && urlPath === '/api/auth/register') {
+    try {
+      const { username, password } = await readJsonBody(req);
+      const cleanUser = String(username || '').trim().toLowerCase();
+      if (!/^[a-z0-9_]{3,24}$/.test(cleanUser)) {
+        sendJson(res, 400, { error: 'Username must be 3-24 characters (letters, numbers, underscore).' });
+        return;
+      }
+      if (String(password || '').length < 4) {
+        sendJson(res, 400, { error: 'Password must be at least 4 characters.' });
+        return;
+      }
+      const users = readJsonFile(USERS_FILE, {});
+      if (users[cleanUser]) {
+        sendJson(res, 409, { error: 'Username already exists. Please sign in instead.' });
+        return;
+      }
+      const initialProgress = {
+        solvedIds: [],
+        solvedMcqs: [],
+        submissions: {},
+        streakDays: 1,
+        lastActiveDate: new Date().toISOString().slice(0, 10),
+        mode: 'beginner',
+      };
+      users[cleanUser] = {
+        passwordHash: hashPassword(String(password)),
+        createdAt: new Date().toISOString(),
+        progress: initialProgress,
+      };
+      writeJsonFile(USERS_FILE, users);
+
+      const token = crypto.randomBytes(32).toString('hex');
+      const sessions = readJsonFile(SESSIONS_FILE, {});
+      sessions[token] = cleanUser;
+      writeJsonFile(SESSIONS_FILE, sessions);
+
+      sendJson(
+        res,
+        201,
+        { authenticated: true, username: cleanUser, progress: initialProgress },
+        { 'Set-Cookie': `catcode_session=${token}; HttpOnly; Path=/; SameSite=Lax; Max-Age=2592000` }
+      );
+    } catch (err) {
+      sendJson(res, 400, { error: err.message });
+    }
+    return;
+  }
+
+  if (req.method === 'POST' && urlPath === '/api/auth/login') {
+    try {
+      const { username, password } = await readJsonBody(req);
+      const cleanUser = String(username || '').trim().toLowerCase();
+      const users = readJsonFile(USERS_FILE, {});
+      const user = users[cleanUser];
+      if (!user || !verifyPassword(String(password || ''), user.passwordHash)) {
+        sendJson(res, 401, { error: 'Invalid username or password.' });
+        return;
+      }
+      const token = crypto.randomBytes(32).toString('hex');
+      const sessions = readJsonFile(SESSIONS_FILE, {});
+      sessions[token] = cleanUser;
+      writeJsonFile(SESSIONS_FILE, sessions);
+
+      sendJson(
+        res,
+        200,
+        { authenticated: true, username: cleanUser, progress: user.progress },
+        { 'Set-Cookie': `catcode_session=${token}; HttpOnly; Path=/; SameSite=Lax; Max-Age=2592000` }
+      );
+    } catch (err) {
+      sendJson(res, 400, { error: err.message });
+    }
+    return;
+  }
+
+  if (req.method === 'POST' && urlPath === '/api/auth/logout') {
+    const token = parseCookies(req).catcode_session;
+    if (token) {
+      const sessions = readJsonFile(SESSIONS_FILE, {});
+      delete sessions[token];
+      writeJsonFile(SESSIONS_FILE, sessions);
+    }
+    sendJson(
+      res,
+      200,
+      { authenticated: false },
+      { 'Set-Cookie': 'catcode_session=; HttpOnly; Path=/; SameSite=Lax; Max-Age=0' }
     );
     return;
   }
 
+  if (req.method === 'POST' && urlPath === '/api/progress') {
+    const sess = getSessionUser(req);
+    if (!sess) {
+      sendJson(res, 401, { error: 'Not authenticated' });
+      return;
+    }
+    try {
+      const progress = await readJsonBody(req);
+      const users = readJsonFile(USERS_FILE, {});
+      users[sess.username].progress = progress;
+      writeJsonFile(USERS_FILE, users);
+      sendJson(res, 200, { saved: true });
+    } catch (err) {
+      sendJson(res, 400, { error: err.message });
+    }
+    return;
+  }
+
   if (req.method === 'POST' && urlPath === '/api/execute') {
-    let body = '';
-    req.on('data', (chunk) => {
-      body += chunk;
-      if (body.length > 512 * 1024) {
-        req.destroy();
-      }
-    });
-    req.on('end', () => {
-      try {
-        const payload = JSON.parse(body || '{}');
-        const result = executeCode(payload);
-        res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
-        res.end(JSON.stringify(result));
-      } catch (err) {
-        res.writeHead(400, { 'Content-Type': 'application/json; charset=utf-8' });
-        res.end(JSON.stringify({ status: 'ERROR', compileError: err.message, results: [] }));
-      }
-    });
+    try {
+      const payload = await readJsonBody(req);
+      const result = executeCode(payload);
+      sendJson(res, 200, result);
+    } catch (err) {
+      sendJson(res, 400, { status: 'ERROR', compileError: err.message, results: [] });
+    }
     return;
   }
 

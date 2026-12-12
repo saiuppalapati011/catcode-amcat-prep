@@ -74,6 +74,7 @@
         <span class="cat-shadow-sm bg-lavender text-on-lavender border-2 border-outline rounded-sm px-gutter-sm py-gutter-xs font-label text-label-sm">
           <span id="hdr-rank">Sleepy Kitten</span>
         </span>
+        <span id="hdr-auth-slot"></span>
       </div>
     </div>
   </header>
@@ -692,6 +693,7 @@
 
     async function init() {
       initMonaco();
+      await CatStore.syncAuth();
       const res = await fetch('/data/questions.json');
       allQuestions = await res.json();
       CatStore.updateHeaderBadges(allQuestions.length);

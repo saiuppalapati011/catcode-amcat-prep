@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CatCode — Sign In / Create Account</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="/js/tailwind-config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=JetBrains+Mono:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    .cat-shadow { box-shadow: 4px 4px 0px #2B2D42; }
+    .cat-shadow-sm { box-shadow: 2px 2px 0px #2B2D42; }
+    .cat-btn { box-shadow: 4px 4px 0px #2B2D42; transition: transform 100ms ease-out, box-shadow 100ms ease-out; }
+    .cat-btn:hover:not(:disabled) { transform: translate(2px, 2px); box-shadow: 2px 2px 0px #2B2D42; }
+    .cat-btn:active:not(:disabled) { transform: translate(4px, 4px); box-shadow: 0px 0px 0px #2B2D42; }
+    @keyframes catBlink { 0%, 90%, 100% { transform: scaleY(1); } 95% { transform: scaleY(0.1); } }
+    .anim-blink { animation: catBlink 3.4s infinite; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body min-h-screen flex flex-col items-center justify-center p-gutter-md">
+
+  <main class="w-full max-w-md flex flex-col gap-gutter-lg">
+    <!-- Brand Header -->
+    <a href="/index.html" class="flex items-center justify-center gap-gutter-sm">
+      <div class="w-12 h-12 bg-butter-yellow border-2 border-outline rounded cat-shadow-sm flex items-center justify-center">
+        <svg width="34" height="34" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <rect x="6" y="8" width="4" height="6" fill="#2B2D42"></rect>
+          <rect x="22" y="8" width="4" height="6" fill="#2B2D42"></rect>
+          <rect x="6" y="12" width="20" height="14" fill="#FFD6BA" stroke="#2B2D42" stroke-width="2"></rect>
+          <rect x="10" y="16" width="3" height="4" fill="#2B2D42" class="anim-blink" style="transform-box: fill-box; transform-origin: center;"></rect>
+          <rect x="19" y="16" width="3" height="4" fill="#2B2D42" class="anim-blink" style="transform-box: fill-box; transform-origin: center;"></rect>
+          <rect x="14" y="20" width="4" height="2" fill="#FFC8DD"></rect>
+        </svg>
+      </div>
+      <span class="font-display text-display-lg-mobile text-on-surface">CatCode</span>
+    </a>
+
+    <!-- Auth Card -->
+    <section class="cat-shadow bg-surface-container border-2 border-outline rounded-md overflow-hidden">
+      <div class="grid grid-cols-2 border-b-2 border-outline bg-surface-muted">
+        <button type="button" id="tab-login" onclick="switchAuthTab('login')" class="py-gutter-sm font-label text-label-lg bg-butter-yellow text-on-butter-yellow border-r-2 border-outline cursor-pointer">Sign In</button>
+        <button type="button" id="tab-register" onclick="switchAuthTab('register')" class="py-gutter-sm font-label text-label-lg bg-surface-muted text-on-surface-muted cursor-pointer">Create Account</button>
+      </div>
+
+      <form id="auth-form" onsubmit="handleSubmit(event)" class="p-gutter-lg flex flex-col gap-gutter-md">
+        <p id="auth-subtitle" class="font-body text-body-md text-on-surface-muted">
+          Sign in to save your AMCAT progress, streaks, and submissions locally on this machine.
+        </p>
+
+        <div id="auth-error" hidden class="bg-pastel-coral border-2 border-outline rounded-sm p-gutter-sm font-body text-body-md font-semibold text-on-pastel-coral"></div>
+
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm">Username</span>
+          <input id="inp-user" type="text" required minlength="3" maxlength="24" autocomplete="username" placeholder="e.g. code_tabby" class="bg-surface border-2 border-outline rounded-sm px-gutter-sm py-gutter-sm font-body text-body-md focus:ring-0 focus:border-outline">
+        </label>
+
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm">Password</span>
+          <input id="inp-pass" type="password" required minlength="4" autocomplete="current-password" placeholder="At least 4 characters" class="bg-surface border-2 border-outline rounded-sm px-gutter-sm py-gutter-sm font-body text-body-md focus:ring-0 focus:border-outline">
+        </label>
+
+        <button type="submit" id="auth-submit-btn" class="cat-btn bg-pastel-mint text-on-pastel-mint border-2 border-outline rounded py-gutter-sm font-label text-label-lg cursor-pointer">
+          Sign In
+        </button>
+
+        <div class="border-t border-outline-subtle pt-gutter-sm flex items-center justify-between gap-gutter-sm">
+          <span class="font-body text-body-md text-on-surface-muted">Just browsing?</span>
+          <a href="/index.html" class="cat-btn bg-peach text-on-peach border-2 border-outline rounded-sm px-gutter-md py-gutter-xs font-label text-label-sm">Continue as Guest</a>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <script>
+    let mode = 'login';
+
+    function switchAuthTab(next) {
+      mode = next;
+      const tLogin = document.getElementById('tab-login');
+      const tReg = document.getElementById('tab-register');
+      const btn = document.getElementById('auth-submit-btn');
+      const sub = document.getElementById('auth-subtitle');
+      document.getElementById('auth-error').hidden = true;
+
+      if (mode === 'login') {
+        tLogin.className = 'py-gutter-sm font-label text-label-lg bg-butter-yellow text-on-butter-yellow border-r-2 border-outline cursor-pointer';
+        tReg.className = 'py-gutter-sm font-label text-label-lg bg-surface-muted text-on-surface-muted cursor-pointer';
+        btn.textContent = 'Sign In';
+        sub.textContent = 'Sign in to save your AMCAT progress, streaks, and submissions locally on this machine.';
+      } else {
+        tReg.className = 'py-gutter-sm font-label text-label-lg bg-lavender text-on-lavender cursor-pointer';
+        tLogin.className = 'py-gutter-sm font-label text-label-lg bg-surface-muted text-on-surface-muted border-r-2 border-outline cursor-pointer';
+        btn.textContent = 'Create Account';
+        sub.textContent = 'Create a local CatCode account (3-24 chars: letters, numbers, underscore).';
+      }
+    }
+
+    async function handleSubmit(e) {
+      e.preventDefault();
+      const errBox = document.getElementById('auth-error');
+      errBox.hidden = true;
+      const username = document.getElementById('inp-user').value.trim();
+      const password = document.getElementById('inp-pass').value;
+      const endpoint = mode === 'login' ? '/api/auth/login' : '/api/auth/register';
+
+      try {
+        const res = await fetch(endpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ username, password }),
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          errBox.textContent = data.error || 'Authentication failed.';
+          errBox.hidden = false;
+          return;
+        }
+        if (data.progress) {
+          localStorage.setItem('catcode_progress_v1', JSON.stringify(data.progress));
+        }
+        window.location.href = '/index.html';
+      } catch (err) {
+        errBox.textContent = 'Network error: ' + err.message;
+        errBox.hidden = false;
+      }
+    }
+  </script>
+</body>
+</html>

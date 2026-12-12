@@ -1,6 +1,7 @@
-// Shared CatCode Progress & Theme Store (localStorage-backed)
+// Shared CatCode Progress & Auth Store (localStorage + server session sync)
 window.CatStore = (() => {
   const KEY = 'catcode_progress_v1';
+  let currentUser = null;
 
   function load() {
     try {
@@ -21,6 +22,55 @@ window.CatStore = (() => {
     try {
       localStorage.setItem(KEY, JSON.stringify(state));
     } catch (e) {}
+    if (currentUser) {
+      fetch('/api/progress', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(state),
+      }).catch(() => {});
+    }
+  }
+
+  async function syncAuth() {
+    try {
+      const res = await fetch('/api/auth/me');
+      const data = await res.json();
+      if (data.authenticated) {
+        currentUser = data.username;
+        if (data.progress) {
+          localStorage.setItem(KEY, JSON.stringify(data.progress));
+        }
+      } else {
+        currentUser = null;
+      }
+    } catch (e) {
+      currentUser = null;
+    }
+    renderAuthPill();
+    return currentUser;
+  }
+
+  async function logout() {
+    await fetch('/api/auth/logout', { method: 'POST' });
+    currentUser = null;
+    window.location.href = '/login.html';
+  }
+
+  function renderAuthPill() {
+    const slot = document.getElementById('hdr-auth-slot');
+    if (!slot) return;
+    if (currentUser) {
+      slot.innerHTML = `
+        <span class="cat-shadow-sm bg-peach text-on-peach border-2 border-outline rounded-sm px-gutter-sm py-gutter-xs font-label text-label-sm inline-flex items-center gap-gutter-xs">
+          @${currentUser}
+          <button type="button" onclick="CatStore.logout()" class="underline ml-1 cursor-pointer font-bold">Logout</button>
+        </span>`;
+    } else {
+      slot.innerHTML = `
+        <a href="/login.html" class="cat-btn bg-butter-yellow text-on-butter-yellow border-2 border-outline rounded-sm px-gutter-sm py-gutter-xs font-label text-label-sm inline-flex items-center">
+          Sign In
+        </a>`;
+    }
   }
 
   function touchStreak(state) {
@@ -86,6 +136,8 @@ window.CatStore = (() => {
   return {
     load,
     save,
+    syncAuth,
+    logout,
     markSolved,
     markMcqSolved,
     addSubmission,
