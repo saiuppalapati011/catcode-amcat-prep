@@ -48,3 +48,11 @@ node server.js
 Then open **http://localhost:3456** in your browser.
 
 *(To use a different port, run `PORT=8080 node server.js` on Mac/Linux or `set PORT=8080 && node server.js` on Windows.)*
+
+---
+
+## Deploy Online for Free (Render)
+1. Sign in to [render.com](https://render.com) with GitHub.
+2. Click **New + → Blueprint** (or **Web Service**), select `saiuppalapati011/catcode-amcat-prep`.
+3. Render automatically detects `render.yaml` and `Dockerfile` (with Node.js + GCC, G++, Java, and Python 3) on the **Free** plan.
+4. Click **Apply / Deploy** — your live `https://...onrender.com` URL will be ready in ~2 minutes!
