@@ -1,0 +1,340 @@
+const http = require('http');
+const fs = require('fs');
+const path = require('path');
+const os = require('os');
+const { spawnSync } = require('child_process');
+
+const PORT = process.env.PORT || 3456;
+const PUBLIC_DIR = path.join(__dirname, 'public');
+const IS_WIN = process.platform === 'win32';
+
+const MIME_TYPES = {
+  '.html': 'text/html; charset=utf-8',
+  '.js': 'application/javascript; charset=utf-8',
+  '.css': 'text/css; charset=utf-8',
+  '.json': 'application/json; charset=utf-8',
+  '.svg': 'image/svg+xml',
+  '.png': 'image/png',
+  '.ico': 'image/x-icon',
+};
+
+function commandWorks(cmd, args = ['--version']) {
+  try {
+    const res = spawnSync(cmd, args, { encoding: 'utf8', timeout: 3000 });
+    return res.status === 0;
+  } catch {
+    return false;
+  }
+}
+
+function resolveTool(candidates, versionArgs = ['--version']) {
+  for (const cand of candidates) {
+    if (!cand) continue;
+    if (path.isAbsolute(cand) && !fs.existsSync(cand)) continue;
+    if (commandWorks(cand, versionArgs)) return cand;
+  }
+  return null;
+}
+
+const javaHome = process.env.JAVA_HOME;
+const exe = IS_WIN ? '.exe' : '';
+
+const TOOLS = {
+  gcc: resolveTool(['gcc', '/usr/bin/gcc', '/opt/homebrew/bin/gcc']),
+  gpp: resolveTool(['g++', '/usr/bin/g++', '/opt/homebrew/bin/g++']),
+  javac: resolveTool([
+    javaHome ? path.join(javaHome, 'bin', 'javac' + exe) : null,
+    '/opt/homebrew/opt/openjdk/bin/javac',
+    '/opt/homebrew/opt/openjdk@23/bin/javac',
+    'javac',
+  ], ['-version']),
+  java: resolveTool([
+    javaHome ? path.join(javaHome, 'bin', 'java' + exe) : null,
+    '/opt/homebrew/opt/openjdk/bin/java',
+    '/opt/homebrew/opt/openjdk@23/bin/java',
+    'java',
+  ], ['-version']),
+  python: resolveTool([
+    '/opt/homebrew/bin/python3',
+    '/usr/bin/python3',
+    'python3',
+    'python',
+  ]),
+};
+
+function normalizeOutput(str) {
+  return String(str || '')
+    .replace(/\r\n/g, '\n')
+    .split('\n')
+    .map((line) => line.trimEnd())
+    .join('\n')
+    .trim();
+}
+
+function missingToolError(name, installHint) {
+  return {
+    status: 'COMPILE_ERROR',
+    compileError: `${name} was not found on this machine.\n${installHint}`,
+    results: [],
+  };
+}
+
+function executeCode({ language, code, testCases, customInput }) {
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'catcode-'));
+  try {
+    let runCmd = '';
+    let runArgs = [];
+
+    if (language === 'c') {
+      if (!TOOLS.gcc) {
+        return missingToolError('GCC (gcc)', 'Install MinGW/MSYS2 on Windows, Xcode CLT on Mac, or build-essential on Linux.');
+      }
+      const src = path.join(tmpDir, 'main.c');
+      const bin = path.join(tmpDir, IS_WIN ? 'main.exe' : 'main');
+      fs.writeFileSync(src, code, 'utf8');
+      const comp = spawnSync(TOOLS.gcc, [src, '-O2', '-lm', '-o', bin], {
+        cwd: tmpDir,
+        encoding: 'utf8',
+        timeout: 8000,
+      });
+      if (comp.status !== 0) {
+        return {
+          status: 'COMPILE_ERROR',
+          compileError: comp.stderr || comp.stdout || 'Compilation failed',
+          results: [],
+        };
+      }
+      runCmd = bin;
+    } else if (language === 'cpp') {
+      if (!TOOLS.gpp) {
+        return missingToolError('G++ (g++)', 'Install MinGW/MSYS2 on Windows, Xcode CLT on Mac, or build-essential on Linux.');
+      }
+      const src = path.join(tmpDir, 'main.cpp');
+      const bin = path.join(tmpDir, IS_WIN ? 'main.exe' : 'main');
+      fs.writeFileSync(src, code, 'utf8');
+      const comp = spawnSync(TOOLS.gpp, ['-std=c++17', src, '-O2', '-o', bin], {
+        cwd: tmpDir,
+        encoding: 'utf8',
+        timeout: 8000,
+      });
+      if (comp.status !== 0) {
+        return {
+          status: 'COMPILE_ERROR',
+          compileError: comp.stderr || comp.stdout || 'Compilation failed',
+          results: [],
+        };
+      }
+      runCmd = bin;
+    } else if (language === 'java') {
+      if (!TOOLS.javac || !TOOLS.java) {
+        return missingToolError('Java JDK (javac/java)', 'Install OpenJDK (e.g., brew install openjdk on Mac or winget install EclipseAdoptium.Temurin.17.JDK on Windows).');
+      }
+      const classMatch = code.match(/public\s+class\s+([A-Za-z_][A-Za-z0-9_]*)/);
+      const className = classMatch ? classMatch[1] : 'Main';
+      const src = path.join(tmpDir, `${className}.java`);
+      fs.writeFileSync(src, code, 'utf8');
+      const comp = spawnSync(TOOLS.javac, [src], {
+        cwd: tmpDir,
+        encoding: 'utf8',
+        timeout: 10000,
+      });
+      if (comp.status !== 0) {
+        return {
+          status: 'COMPILE_ERROR',
+          compileError: comp.stderr || comp.stdout || 'Compilation failed',
+          results: [],
+        };
+      }
+      runCmd = TOOLS.java;
+      runArgs = ['-cp', tmpDir, className];
+    } else if (language === 'python') {
+      if (!TOOLS.python) {
+        return missingToolError('Python 3', 'Install Python 3 from python.org (make sure to check "Add Python to PATH" on Windows).');
+      }
+      const src = path.join(tmpDir, 'main.py');
+      fs.writeFileSync(src, code, 'utf8');
+      runCmd = TOOLS.python;
+      runArgs = [src];
+    } else {
+      return {
+        status: 'RUNTIME_ERROR',
+        compileError: `Unsupported language: ${language}`,
+        results: [],
+      };
+    }
+
+    const casesToRun =
+      typeof customInput === 'string'
+        ? [{ input: customInput, expected: null, isCustom: true, hidden: false }]
+        : (testCases || []).map((tc) => ({
+            input: tc.input ?? '',
+            expected: tc.output ?? '',
+            hidden: Boolean(tc.hidden),
+            explanation: tc.explanation || '',
+          }));
+
+    const results = [];
+    let allPassed = true;
+    let firstFailureStatus = null;
+
+    for (let i = 0; i < casesToRun.length; i++) {
+      const tc = casesToRun[i];
+      const start = process.hrtime.bigint();
+      const proc = spawnSync(runCmd, runArgs, {
+        cwd: tmpDir,
+        input: tc.input,
+        encoding: 'utf8',
+        timeout: 3000,
+        maxBuffer: 1024 * 1024,
+      });
+      const elapsedMs = Math.max(
+        1,
+        Math.round(Number(process.hrtime.bigint() - start) / 1e6)
+      );
+
+      if (proc.error && proc.error.code === 'ETIMEDOUT') {
+        allPassed = false;
+        firstFailureStatus = firstFailureStatus || 'TIME_LIMIT_EXCEEDED';
+        results.push({
+          caseNumber: i + 1,
+          hidden: tc.hidden,
+          isCustom: Boolean(tc.isCustom),
+          status: 'TIME_LIMIT_EXCEEDED',
+          passed: false,
+          runtimeMs: elapsedMs,
+          input: tc.hidden ? '[Hidden]' : tc.input,
+          expected: tc.hidden ? '[Hidden]' : tc.expected,
+          actual: '',
+          stderr: 'Execution timed out (> 3000 ms)',
+        });
+        continue;
+      }
+
+      if (proc.status !== 0) {
+        allPassed = false;
+        firstFailureStatus = firstFailureStatus || 'RUNTIME_ERROR';
+        results.push({
+          caseNumber: i + 1,
+          hidden: tc.hidden,
+          isCustom: Boolean(tc.isCustom),
+          status: 'RUNTIME_ERROR',
+          passed: false,
+          runtimeMs: elapsedMs,
+          input: tc.hidden ? '[Hidden]' : tc.input,
+          expected: tc.hidden ? '[Hidden]' : tc.expected,
+          actual: proc.stdout || '',
+          stderr: proc.stderr || `Process exited with code ${proc.status}`,
+        });
+        continue;
+      }
+
+      const actualNorm = normalizeOutput(proc.stdout);
+      const expectedNorm = tc.expected !== null ? normalizeOutput(tc.expected) : null;
+      const passed = tc.isCustom ? true : actualNorm === expectedNorm;
+
+      if (!passed) {
+        allPassed = false;
+        firstFailureStatus = firstFailureStatus || 'WRONG_ANSWER';
+      }
+
+      results.push({
+        caseNumber: i + 1,
+        hidden: tc.hidden,
+        isCustom: Boolean(tc.isCustom),
+        status: tc.isCustom ? 'CUSTOM_RUN' : passed ? 'PASSED' : 'WRONG_ANSWER',
+        passed,
+        runtimeMs: elapsedMs,
+        input: tc.hidden ? '[Hidden]' : tc.input,
+        expected: tc.hidden ? '[Hidden]' : tc.expected,
+        actual: tc.hidden && !passed ? '[Hidden]' : proc.stdout,
+        stderr: proc.stderr || '',
+      });
+    }
+
+    const overallStatus =
+      typeof customInput === 'string'
+        ? firstFailureStatus || 'CUSTOM_RUN'
+        : allPassed
+        ? 'ACCEPTED'
+        : firstFailureStatus || 'WRONG_ANSWER';
+
+    return {
+      status: overallStatus,
+      results,
+    };
+  } finally {
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  }
+}
+
+const server = http.createServer((req, res) => {
+  const urlPath = (req.url || '/').split('?')[0];
+
+  if (req.method === 'GET' && urlPath === '/api/health') {
+    res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
+    res.end(
+      JSON.stringify({
+        platform: process.platform,
+        tools: {
+          c: Boolean(TOOLS.gcc),
+          cpp: Boolean(TOOLS.gpp),
+          java: Boolean(TOOLS.javac && TOOLS.java),
+          python: Boolean(TOOLS.python),
+        },
+      })
+    );
+    return;
+  }
+
+  if (req.method === 'POST' && urlPath === '/api/execute') {
+    let body = '';
+    req.on('data', (chunk) => {
+      body += chunk;
+      if (body.length > 512 * 1024) {
+        req.destroy();
+      }
+    });
+    req.on('end', () => {
+      try {
+        const payload = JSON.parse(body || '{}');
+        const result = executeCode(payload);
+        res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
+        res.end(JSON.stringify(result));
+      } catch (err) {
+        res.writeHead(400, { 'Content-Type': 'application/json; charset=utf-8' });
+        res.end(JSON.stringify({ status: 'ERROR', compileError: err.message, results: [] }));
+      }
+    });
+    return;
+  }
+
+  let filePath = path.join(PUBLIC_DIR, urlPath === '/' ? 'index.html' : urlPath);
+  if (!filePath.startsWith(PUBLIC_DIR)) {
+    res.writeHead(403);
+    res.end('Forbidden');
+    return;
+  }
+
+  if (fs.existsSync(filePath) && fs.statSync(filePath).isDirectory()) {
+    filePath = path.join(filePath, 'index.html');
+  }
+
+  if (!fs.existsSync(filePath)) {
+    res.writeHead(404);
+    res.end('Not Found');
+    return;
+  }
+
+  const ext = path.extname(filePath);
+  res.writeHead(200, { 'Content-Type': MIME_TYPES[ext] || 'application/octet-stream' });
+  fs.createReadStream(filePath).pipe(res);
+});
+
+server.listen(PORT, () => {
+  console.log(`\n🐱 CatCode server running at http://localhost:${PORT}`);
+  console.log(`   Platform : ${process.platform}`);
+  console.log(`   C (gcc)  : ${TOOLS.gcc ? 'Ready' : 'Not found'}`);
+  console.log(`   C++ (g++): ${TOOLS.gpp ? 'Ready' : 'Not found'}`);
+  console.log(`   Java     : ${TOOLS.javac && TOOLS.java ? 'Ready' : 'Not found'}`);
+  console.log(`   Python 3 : ${TOOLS.python ? 'Ready' : 'Not found'}\n`);
+});

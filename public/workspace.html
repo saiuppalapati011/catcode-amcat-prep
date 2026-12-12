@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CatCode — Split-Pane Coding Workspace</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="/js/tailwind-config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=JetBrains+Mono:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    .cat-shadow { box-shadow: 4px 4px 0px #2B2D42; }
+    .cat-shadow-sm { box-shadow: 2px 2px 0px #2B2D42; }
+    .cat-btn {
+      box-shadow: 4px 4px 0px #2B2D42;
+      transition: transform 100ms ease-out, box-shadow 100ms ease-out;
+    }
+    .cat-btn:hover:not(:disabled) { transform: translate(2px, 2px); box-shadow: 2px 2px 0px #2B2D42; }
+    .cat-btn:active:not(:disabled) { transform: translate(4px, 4px); box-shadow: 0px 0px 0px #2B2D42; }
+    @keyframes catBlink { 0%, 90%, 100% { transform: scaleY(1); } 95% { transform: scaleY(0.1); } }
+    @keyframes catJump { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-8px); } }
+    @keyframes catDizzy { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg); } }
+    .anim-blink { animation: catBlink 3.4s infinite; }
+    .anim-jump { animation: catJump 450ms steps(3, end) infinite; }
+    .anim-dizzy { animation: catDizzy 300ms steps(2, end) infinite; }
+    @media (prefers-reduced-motion: reduce) {
+      .anim-blink, .anim-jump, .anim-dizzy { animation: none; }
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body min-h-screen flex flex-col">
+
+  <!-- Top Navigation Bar -->
+  <header class="sticky top-0 z-30 bg-surface-container border-b-2 border-outline">
+    <div class="max-w-7xl mx-auto px-gutter-md lg:px-gutter-lg py-gutter-sm flex flex-wrap items-center justify-between gap-gutter-md">
+      <div class="flex flex-wrap items-center gap-gutter-md">
+        <a href="/index.html" class="flex items-center gap-gutter-sm">
+          <div class="w-10 h-10 bg-butter-yellow border-2 border-outline rounded cat-shadow-sm flex items-center justify-center shrink-0">
+            <svg width="28" height="28" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+              <rect x="6" y="8" width="4" height="6" fill="#2B2D42"></rect>
+              <rect x="22" y="8" width="4" height="6" fill="#2B2D42"></rect>
+              <rect x="6" y="12" width="20" height="14" fill="#FFD6BA" stroke="#2B2D42" stroke-width="2"></rect>
+              <rect x="10" y="16" width="3" height="4" fill="#2B2D42" class="anim-blink" style="transform-box: fill-box; transform-origin: center;"></rect>
+              <rect x="19" y="16" width="3" height="4" fill="#2B2D42" class="anim-blink" style="transform-box: fill-box; transform-origin: center;"></rect>
+              <rect x="14" y="20" width="4" height="2" fill="#FFC8DD"></rect>
+            </svg>
+          </div>
+          <span class="font-headline text-headline-md text-on-surface-container">CatCode</span>
+        </a>
+
+        <div role="group" aria-label="Prep Mode" class="inline-flex bg-surface-muted border-2 border-outline rounded p-gutter-xs gap-gutter-xs cat-shadow-sm">
+          <a href="/index.html?mode=beginner" id="nav-pill-beg" class="px-gutter-sm py-gutter-xs rounded-sm border-2 border-transparent text-on-surface-muted font-label text-label-sm">Kitten Trail</a>
+          <a href="/index.html?mode=advanced" id="nav-pill-adv" class="px-gutter-sm py-gutter-xs rounded-sm border-2 border-outline bg-lavender text-on-lavender font-label text-label-sm">Boss Cat</a>
+        </div>
+      </div>
+
+      <nav aria-label="Primary Navigation" class="flex items-center gap-gutter-md">
+        <a href="/workspace.html" class="font-body text-body-md text-on-surface font-bold underline decoration-2 underline-offset-4">Problems</a>
+        <a href="/mcq.html" class="font-body text-body-md text-on-surface-muted hover:text-on-surface font-semibold">AMCAT MCQs</a>
+        <a href="/index.html#syllabus-tracker" class="font-body text-body-md text-on-surface-muted hover:text-on-surface font-semibold">Syllabus &amp; Progress</a>
+      </nav>
+
+      <div class="flex flex-wrap items-center gap-gutter-sm">
+        <span class="cat-shadow-sm bg-butter-yellow text-on-butter-yellow border-2 border-outline rounded-sm px-gutter-sm py-gutter-xs font-label text-label-sm tabular-nums inline-flex items-center gap-gutter-xs">
+          <span class="material-symbols-outlined text-body-md" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">local_fire_department</span>
+          <span id="hdr-streak">1D</span>
+          <span class="material-symbols-outlined text-body-md" aria-hidden="true">pets</span>
+        </span>
+        <span class="cat-shadow-sm bg-pastel-mint text-on-pastel-mint border-2 border-outline rounded-sm px-gutter-sm py-gutter-xs font-label text-label-sm tabular-nums">
+          <span id="hdr-solved">0 / 175</span>
+        </span>
+        <span class="cat-shadow-sm bg-lavender text-on-lavender border-2 border-outline rounded-sm px-gutter-sm py-gutter-xs font-label text-label-sm">
+          <span id="hdr-rank">Sleepy Kitten</span>
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Quick Problem Navigator Bar -->
+  <div class="bg-surface-muted border-b-2 border-outline px-gutter-md lg:px-gutter-lg py-gutter-xs">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-sm">
+        <button type="button" onclick="stepProblem(-1)" class="cat-shadow-sm bg-surface-container border-2 border-outline rounded-sm px-gutter-sm py-gutter-xs font-label text-label-sm cursor-pointer">&lt; Prev</button>
+        <select id="problem-select" onchange="loadProblemById(this.value)" aria-label="Select Problem" class="bg-surface-container border-2 border-outline rounded-sm px-gutter-sm py-gutter-xs font-body text-body-md max-w-xs sm:max-w-md truncate"></select>
+        <button type="button" onclick="stepProblem(1)" class="cat-shadow-sm bg-surface-container border-2 border-outline rounded-sm px-gutter-sm py-gutter-xs font-label text-label-sm cursor-pointer">Next &gt;</button>
+      </div>
+      <span id="prob-solved-badge" class="hidden bg-pastel-mint border-2 border-outline rounded-sm px-gutter-sm py-gutter-xs font-label text-label-sm">SOLVED</span>
+    </div>
+  </div>
+
+  <!-- Mobile Stacked Pane Switcher -->
+  <div class="lg:hidden bg-surface-muted border-b-2 border-outline px-gutter-md py-gutter-sm flex gap-gutter-sm">
+    <button type="button" id="mob-tab-problem" onclick="switchMobilePane('problem')" class="flex-1 py-gutter-xs px-gutter-sm bg-butter-yellow text-on-butter-yellow border-2 border-outline rounded-sm font-label text-label-sm cursor-pointer">Problem</button>
+    <button type="button" id="mob-tab-editor" onclick="switchMobilePane('editor')" class="flex-1 py-gutter-xs px-gutter-sm bg-surface-container text-on-surface-container border-2 border-outline rounded-sm font-label text-label-sm cursor-pointer">Code &amp; Console</button>
+  </div>
+
+  <!-- Split-Pane Workspace -->
+  <main id="workspace-split" class="flex-1 w-full max-w-7xl mx-auto px-gutter-md lg:px-gutter-lg py-gutter-md flex flex-col lg:flex-row gap-gutter-md lg:gap-0 items-stretch">
+
+    <!-- LEFT PANE: Tabbed Problem Description -->
+    <section id="pane-left" class="w-full lg:w-1/2 cat-shadow bg-surface-container border-2 border-outline rounded-md flex flex-col overflow-hidden">
+      <div role="tablist" aria-label="Problem sections" class="flex flex-wrap border-b-2 border-outline bg-surface-muted">
+        <button role="tab" aria-selected="true" onclick="selectLeftTab('desc', this)" class="left-tab px-gutter-md py-gutter-sm bg-butter-yellow text-on-butter-yellow border-r-2 border-outline font-label text-label-sm cursor-pointer">Description</button>
+        <button role="tab" aria-selected="false" onclick="selectLeftTab('hints', this)" class="left-tab px-gutter-md py-gutter-sm bg-surface-muted text-on-surface-muted border-r-2 border-outline font-label text-label-sm cursor-pointer">Hints</button>
+        <button role="tab" aria-selected="false" onclick="selectLeftTab('exam', this)" class="left-tab px-gutter-md py-gutter-sm bg-surface-muted text-on-surface-muted border-r-2 border-outline font-label text-label-sm cursor-pointer">Exam Explanation</button>
+        <button role="tab" aria-selected="false" onclick="selectLeftTab('subs', this)" class="left-tab px-gutter-md py-gutter-sm bg-surface-muted text-on-surface-muted border-r-2 border-outline font-label text-label-sm cursor-pointer">Submissions</button>
+      </div>
+
+      <!-- Description -->
+      <div id="left-panel-desc" class="p-gutter-lg flex flex-col gap-gutter-md overflow-y-auto">
+        <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+          <h1 id="prob-title" class="font-headline text-headline-md text-on-surface-container">Loading...</h1>
+          <div class="flex items-center gap-gutter-xs">
+            <span id="prob-diff" class="cat-shadow-sm bg-butter-yellow border-2 border-outline rounded-sm px-gutter-sm py-gutter-xs font-label text-label-sm">Medium</span>
+            <span id="prob-topic" class="cat-shadow-sm bg-lavender border-2 border-outline rounded-sm px-gutter-sm py-gutter-xs font-label text-label-sm">Topic</span>
+          </div>
+        </div>
+
+        <p id="prob-desc" class="font-body text-body-md text-on-surface-container max-w-prose text-pretty whitespace-pre-line"></p>
+
+        <div id="prob-samples" class="flex flex-col gap-gutter-sm"></div>
+
+        <div class="bg-surface-muted border-2 border-outline rounded p-gutter-md flex flex-col gap-gutter-xs">
+          <h2 class="font-label text-label-lg text-on-surface-container">Constraints</h2>
+          <ul id="prob-constraints" class="font-mono text-mono-sm text-on-surface-muted list-disc pl-gutter-md flex flex-col gap-gutter-xs"></ul>
+        </div>
+      </div>
+
+      <!-- Hints -->
+      <div id="left-panel-hints" hidden class="p-gutter-lg flex flex-col gap-gutter-md overflow-y-auto"></div>
+
+      <!-- Exam Explanation -->
+      <div id="left-panel-exam" hidden class="p-gutter-lg flex flex-col gap-gutter-md overflow-y-auto"></div>
+
+      <!-- Submissions -->
+      <div id="left-panel-subs" hidden class="p-gutter-lg flex flex-col gap-gutter-sm overflow-y-auto"></div>
+    </section>
+
+    <!-- Draggable Resizable Divider -->
+    <div id="split-divider" role="separator" aria-orientation="vertical" aria-label="Resize workspace panes" class="hidden lg:flex w-3 cursor-col-resize items-center justify-center group select-none">
+      <div class="w-1 h-12 bg-outline rounded-full group-hover:bg-butter-yellow border border-outline"></div>
+    </div>
+
+    <!-- RIGHT PANE: Code Editor + Test Console -->
+    <section id="pane-right" class="w-full lg:w-1/2 hidden lg:flex flex-col gap-gutter-md">
+
+      <div class="cat-shadow bg-editor-bg text-on-editor-bg border-2 border-outline rounded-md flex flex-col overflow-hidden flex-1">
+        <div class="bg-surface-muted text-on-surface border-b-2 border-outline px-gutter-md py-gutter-sm flex flex-wrap items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <select id="lang-select" onchange="changeLanguage(this.value)" aria-label="Programming Language" class="bg-surface-container text-on-surface-container border-2 border-outline rounded-sm px-gutter-sm py-gutter-xs font-label text-label-sm cursor-pointer">
+              <option value="c">C (GCC)</option>
+              <option value="cpp">C++ 17</option>
+              <option value="java">Java 17</option>
+              <option value="python">Python 3</option>
+            </select>
+
+            <button type="button" onclick="resetCode()" title="Reset starter code" class="cat-shadow-sm bg-surface-container text-on-surface-container border-2 border-outline rounded-sm p-gutter-xs inline-flex items-center justify-center cursor-pointer">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">refresh</span>
+            </button>
+
+            <button type="button" onclick="toggleFontSize()" class="cat-shadow-sm bg-surface-container text-on-surface-container border-2 border-outline rounded-sm px-gutter-sm py-gutter-xs font-mono text-mono-sm cursor-pointer">A+/A-</button>
+
+            <button type="button" id="btn-fullscreen" onclick="toggleFullscreen()" title="Toggle Fullscreen IDE (Esc to exit)" class="cat-shadow-sm bg-lavender text-on-lavender border-2 border-outline rounded-sm px-gutter-sm py-gutter-xs font-label text-label-sm inline-flex items-center gap-gutter-xs cursor-pointer">
+              <span id="fullscreen-icon" class="material-symbols-outlined text-body-md" aria-hidden="true">fullscreen</span>
+              <span id="fullscreen-label" class="hidden sm:inline">Fullscreen</span>
+            </button>
+          </div>
+
+          <div class="bg-pastel-coral text-on-pastel-coral border-2 border-outline rounded-sm px-gutter-sm py-gutter-xs font-label text-label-sm tabular-nums inline-flex items-center gap-gutter-xs">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">timer</span>
+            <span id="exam-timer">00:00</span>
+          </div>
+        </div>
+
+        <!-- VS Code Monaco Editor Container -->
+        <div id="monaco-container" class="flex-1 min-h-72 w-full" style="min-height: 360px;"></div>
+      </div>
+
+      <!-- Bottom Test & Output Drawer -->
+      <div class="cat-shadow bg-surface-container border-2 border-outline rounded-md overflow-hidden">
+        <div class="flex flex-wrap items-center justify-between border-b-2 border-outline bg-surface-muted px-gutter-sm">
+          <div role="tablist" aria-label="Console views" class="flex">
+            <button role="tab" aria-selected="true" onclick="selectConsoleTab('results', this)" class="console-tab px-gutter-md py-gutter-sm bg-pastel-mint text-on-pastel-mint border-r-2 border-outline font-label text-label-sm cursor-pointer">Test Results</button>
+            <button role="tab" aria-selected="false" onclick="selectConsoleTab('samples', this)" class="console-tab px-gutter-md py-gutter-sm bg-surface-muted text-on-surface-muted border-r-2 border-outline font-label text-label-sm cursor-pointer">Sample Cases</button>
+            <button role="tab" aria-selected="false" onclick="selectConsoleTab('custom', this)" class="console-tab px-gutter-md py-gutter-sm bg-surface-muted text-on-surface-muted border-r-2 border-outline font-label text-label-sm cursor-pointer">Custom Input</button>
+          </div>
+          <button type="button" onclick="toggleDrawer()" aria-label="Collapse or expand test drawer" class="p-gutter-xs text-on-surface cursor-pointer">
+            <span id="drawer-chevron" class="material-symbols-outlined text-title-md">expand_more</span>
+          </button>
+        </div>
+
+        <div id="drawer-body" class="p-gutter-md flex flex-col gap-gutter-md">
+          <div id="console-panel-results" class="flex flex-col gap-gutter-sm">
+            <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-gutter-md">
+              <div class="flex items-center gap-gutter-md">
+                <div id="result-cat-box" class="w-16 h-16 bg-butter-yellow border-2 border-outline rounded cat-shadow-sm flex items-center justify-center shrink-0">
+                  <svg id="result-cat-svg" width="48" height="48" viewBox="0 0 48 48" fill="none" class="anim-blink" style="transform-box: fill-box; transform-origin: center;" aria-hidden="true">
+                    <rect x="10" y="10" width="6" height="8" fill="#FFE699" stroke="#2B2D42" stroke-width="2"></rect>
+                    <rect x="32" y="10" width="6" height="8" fill="#FFE699" stroke="#2B2D42" stroke-width="2"></rect>
+                    <rect x="10" y="16" width="28" height="22" rx="2" fill="#FFE699" stroke="#2B2D42" stroke-width="2"></rect>
+                    <rect x="16" y="23" width="4" height="4" fill="#2B2D42"></rect>
+                    <rect x="28" y="23" width="4" height="4" fill="#2B2D42"></rect>
+                    <rect x="22" y="29" width="4" height="2" fill="#FFC8DD"></rect>
+                  </svg>
+                </div>
+                <div>
+                  <div id="result-status-title" class="font-headline text-headline-md text-on-surface-container">Ready to Run!</div>
+                  <div id="result-status-meta" class="font-mono text-mono-sm text-on-surface-muted tabular-nums">Click "Run Code" for visible cases or "Submit" for all visible + hidden cases.</div>
+                </div>
+              </div>
+              <div id="result-badges" class="flex flex-wrap gap-gutter-xs"></div>
+            </div>
+            <pre id="result-diff" hidden class="bg-editor-bg text-on-editor-bg border-2 border-outline rounded p-gutter-sm font-mono text-mono-sm overflow-x-auto max-h-40"></pre>
+          </div>
+
+          <div id="console-panel-samples" hidden class="flex flex-col gap-gutter-xs max-h-44 overflow-y-auto"></div>
+
+          <div id="console-panel-custom" hidden>
+            <textarea id="custom-stdin" rows="3" aria-label="Custom stdin input" class="w-full font-mono text-mono-sm bg-surface-muted border-2 border-outline rounded p-gutter-sm" placeholder="Enter custom stdin input..."></textarea>
+            <button type="button" onclick="runCustomInput()" class="mt-gutter-xs cat-btn bg-lavender text-on-lavender border-2 border-outline rounded px-gutter-md py-gutter-xs font-label text-label-sm cursor-pointer">Run With Custom Input</button>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-end gap-gutter-md pt-gutter-xs border-t border-outline-subtle">
+            <button type="button" id="btn-run" onclick="executeSolution(false)" class="cat-btn bg-butter-yellow text-on-butter-yellow border-2 border-outline rounded px-gutter-lg py-gutter-sm font-label text-label-lg cursor-pointer">Run Code</button>
+            <button type="button" id="btn-submit" onclick="executeSolution(true)" class="cat-btn bg-pastel-mint text-on-pastel-mint border-2 border-outline rounded px-gutter-lg py-gutter-sm font-label text-label-lg cursor-pointer">Submit Solution</button>
+          </div>
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/monaco-editor@0.52.2/min/vs/loader.js"></script>
+  <script src="/js/store.js"></script>
+  <script>
+    let allQuestions = [];
+    let currentProb = null;
+    let currentLang = 'c';
+    let largeFont = false;
+    let secondsElapsed = 0;
+    let monacoEditor = null;
+    let pendingCode = '';
+
+    setInterval(() => {
+      secondsElapsed++;
+      const m = String(Math.floor(secondsElapsed / 60)).padStart(2, '0');
+      const s = String(secondsElapsed % 60).padStart(2, '0');
+      document.getElementById('exam-timer').textContent = `${m}:${s}`;
+    }, 1000);
+
+    function getCode() {
+      return monacoEditor ? monacoEditor.getValue() : pendingCode;
+    }
+
+    function setCode(val) {
+      pendingCode = val || '';
+      if (monacoEditor) {
+        monacoEditor.setValue(pendingCode);
+      }
+    }
+
+    function initMonaco() {
+      require.config({ paths: { vs: 'https://cdn.jsdelivr.net/npm/monaco-editor@0.52.2/min/vs' } });
+      require(['vs/editor/editor.main'], () => {
+        monaco.editor.defineTheme('catcode-dark', {
+          base: 'vs-dark',
+          inherit: true,
+          rules: [
+            { token: 'keyword', foreground: 'FFC8DD', fontStyle: 'bold' },
+            { token: 'type', foreground: 'B8F2E6' },
+            { token: 'string', foreground: 'B8F2E6' },
+            { token: 'number', foreground: 'FFE699' },
+            { token: 'comment', foreground: '8E8FA8', fontStyle: 'italic' },
+            { token: 'identifier', foreground: 'F8F8F2' },
+            { token: 'delimiter', foreground: 'DCD6F7' },
+          ],
+          colors: {
+            'editor.background': '#1E2030',
+            'editor.foreground': '#F8F8F2',
+            'editorLineNumber.foreground': '#8E8FA8',
+            'editorLineNumber.activeForeground': '#FFE699',
+            'editorGutter.background': '#2B2D42',
+            'editorCursor.foreground': '#FFE699',
+            'editor.selectionBackground': '#43455B',
+            'editor.lineHighlightBackground': '#25273A',
+            'editorSuggestWidget.background': '#2B2D42',
+            'editorSuggestWidget.border': '#DCD6F7',
+            'editorSuggestWidget.selectedBackground': '#43455B',
+          },
+        });
+
+        const snippets = {
+          c: [
+            ['printf', 'printf("${1:%d}\\n", ${2:var});', 'Print formatted output'],
+            ['scanf', 'scanf("${1:%d}", &${2:var});', 'Read formatted input'],
+            ['for', 'for (int ${1:i} = 0; ${1:i} < ${2:n}; ${1:i}++) {\n\t$0\n}', 'For loop'],
+            ['while', 'while (${1:cond}) {\n\t$0\n}', 'While loop'],
+            ['if', 'if (${1:cond}) {\n\t$0\n}', 'If statement'],
+            ['strlen', 'strlen(${1:str})', 'String length (<string.h>)'],
+            ['malloc', '(${1:int}*)malloc(${2:n} * sizeof(${1:int}))', 'Dynamic allocation'],
+          ],
+          cpp: [
+            ['cout', 'cout << ${1:val} << "\\n";', 'Standard output'],
+            ['cin', 'cin >> ${1:var};', 'Standard input'],
+            ['vector', 'vector<${1:int}> ${2:arr}(${3:n});', 'std::vector'],
+            ['sort', 'sort(${1:arr}.begin(), ${1:arr}.end());', 'Sort range'],
+            ['for', 'for (int ${1:i} = 0; ${1:i} < ${2:n}; ${1:i}++) {\n\t$0\n}', 'For loop'],
+            ['unordered_map', 'unordered_map<${1:int}, ${2:int}> ${3:mp};', 'Hash map'],
+            ['push_back', 'push_back(${1:val})', 'Append to vector'],
+          ],
+          java: [
+            ['sout', 'System.out.println(${1:val});', 'Print line'],
+            ['Scanner', 'Scanner sc = new Scanner(System.in);', 'Stdin Scanner'],
+            ['nextInt', 'sc.nextInt()', 'Read integer'],
+            ['for', 'for (int ${1:i} = 0; ${1:i} < ${2:n}; ${1:i}++) {\n\t$0\n}', 'For loop'],
+            ['Arrays.sort', 'Arrays.sort(${1:arr});', 'Sort array'],
+            ['HashMap', 'HashMap<${1:Integer}, ${2:Integer}> ${3:map} = new HashMap<>();', 'HashMap'],
+          ],
+          python: [
+            ['print', 'print(${1:val})', 'Print output'],
+            ['input_list', 'list(map(int, input().split()))', 'Read space-separated ints'],
+            ['for', 'for ${1:i} in range(${2:n}):\n\t$0', 'For range loop'],
+            ['def', 'def ${1:func}(${2:args}):\n\t$0', 'Function definition'],
+            ['len', 'len(${1:seq})', 'Sequence length'],
+            ['sorted', 'sorted(${1:iterable})', 'Return sorted list'],
+          ],
+        };
+
+        Object.entries(snippets).forEach(([lang, items]) => {
+          monaco.languages.registerCompletionItemProvider(lang, {
+            provideCompletionItems: (model, position) => {
+              const word = model.getWordUntilPosition(position);
+              const range = {
+                startLineNumber: position.lineNumber,
+                endLineNumber: position.lineNumber,
+                startColumn: word.startColumn,
+                endColumn: word.endColumn,
+              };
+              return {
+                suggestions: items.map(([label, insertText, detail]) => ({
+                  label,
+                  kind: monaco.languages.CompletionItemKind.Snippet,
+                  insertText,
+                  insertTextRules: monaco.languages.CompletionItemInsertTextRule.InsertAsSnippet,
+                  detail,
+                  range,
+                })),
+              };
+            },
+          });
+        });
+
+        monacoEditor = monaco.editor.create(document.getElementById('monaco-container'), {
+          value: pendingCode,
+          language: currentLang,
+          theme: 'catcode-dark',
+          fontFamily: '"JetBrains Mono", monospace',
+          fontSize: 13,
+          lineNumbers: 'on',
+          automaticLayout: true,
+          autoClosingBrackets: 'always',
+          autoClosingQuotes: 'always',
+          autoSurround: 'languageDefined',
+          autoIndent: 'full',
+          bracketPairColorization: { enabled: true },
+          matchBrackets: 'always',
+          quickSuggestions: { other: true, comments: false, strings: false },
+          suggestOnTriggerCharacters: true,
+          parameterHints: { enabled: true },
+          tabSize: 4,
+          minimap: { enabled: false },
+          scrollBeyondLastLine: false,
+          padding: { top: 12, bottom: 12 },
+        });
+      });
+    }
+
+    function toggleFontSize() {
+      largeFont = !largeFont;
+      if (monacoEditor) {
+        monacoEditor.updateOptions({ fontSize: largeFont ? 15 : 13 });
+      }
+    }
+
+    function changeLanguage(lang) {
+      currentLang = lang;
+      if (monacoEditor) {
+        monaco.editor.setModelLanguage(monacoEditor.getModel(), lang);
+      }
+      if (currentProb) {
+        setCode((currentProb.starterCode && currentProb.starterCode[lang]) || '');
+      }
+    }
+
+    let isIdeFullscreen = false;
+    function toggleFullscreen() {
+      const paneRight = document.getElementById('pane-right');
+      const icon = document.getElementById('fullscreen-icon');
+      const label = document.getElementById('fullscreen-label');
+      isIdeFullscreen = !isIdeFullscreen;
+
+      if (isIdeFullscreen) {
+        paneRight.dataset.prevWidth = paneRight.style.width || '';
+        paneRight.style.width = '';
+        paneRight.className = 'fixed inset-0 z-50 w-screen h-screen bg-surface p-gutter-md flex flex-col gap-gutter-md overflow-hidden';
+        icon.textContent = 'fullscreen_exit';
+        label.textContent = 'Exit (Esc)';
+      } else {
+        paneRight.className = 'w-full lg:w-1/2 hidden lg:flex flex-col gap-gutter-md';
+        if (paneRight.dataset.prevWidth) paneRight.style.width = paneRight.dataset.prevWidth;
+        icon.textContent = 'fullscreen';
+        label.textContent = 'Fullscreen';
+      }
+      if (monacoEditor) {
+        monacoEditor.layout();
+        monacoEditor.focus();
+      }
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && isIdeFullscreen) {
+        toggleFullscreen();
+      }
+    });
+
+    function resetCode() {
+      if (currentProb) {
+        setCode((currentProb.starterCode && currentProb.starterCode[currentLang]) || '');
+      }
+    }
+
+    function selectLeftTab(tab, btn) {
+      document.querySelectorAll('.left-tab').forEach(b => {
+        b.setAttribute('aria-selected', 'false');
+        b.className = 'left-tab px-gutter-md py-gutter-sm bg-surface-muted text-on-surface-muted border-r-2 border-outline font-label text-label-sm cursor-pointer';
+      });
+      btn.setAttribute('aria-selected', 'true');
+      btn.className = 'left-tab px-gutter-md py-gutter-sm bg-butter-yellow text-on-butter-yellow border-r-2 border-outline font-label text-label-sm cursor-pointer';
+      ['desc', 'hints', 'exam', 'subs'].forEach(id => {
+        document.getElementById('left-panel-' + id).hidden = (id !== tab);
+      });
+    }
+
+    function selectConsoleTab(tab, btn) {
+      document.querySelectorAll('.console-tab').forEach(b => {
+        b.setAttribute('aria-selected', 'false');
+        b.className = 'console-tab px-gutter-md py-gutter-sm bg-surface-muted text-on-surface-muted border-r-2 border-outline font-label text-label-sm cursor-pointer';
+      });
+      btn.setAttribute('aria-selected', 'true');
+      btn.className = 'console-tab px-gutter-md py-gutter-sm bg-pastel-mint text-on-pastel-mint border-r-2 border-outline font-label text-label-sm cursor-pointer';
+      ['results', 'samples', 'custom'].forEach(id => {
+        document.getElementById('console-panel-' + id).hidden = (id !== tab);
+      });
+    }
+
+    function toggleDrawer() {
+      const body = document.getElementById('drawer-body');
+      const chev = document.getElementById('drawer-chevron');
+      body.hidden = !body.hidden;
+      chev.textContent = body.hidden ? 'expand_less' : 'expand_more';
+    }
+
+    function switchMobilePane(pane) {
+      const left = document.getElementById('pane-left');
+      const right = document.getElementById('pane-right');
+      const tProb = document.getElementById('mob-tab-problem');
+      const tEdit = document.getElementById('mob-tab-editor');
+      if (pane === 'problem') {
+        left.classList.remove('hidden');
+        right.classList.add('hidden');
+        tProb.classList.add('bg-butter-yellow'); tProb.classList.remove('bg-surface-container');
+        tEdit.classList.remove('bg-butter-yellow'); tEdit.classList.add('bg-surface-container');
+      } else {
+        left.classList.add('hidden');
+        right.classList.remove('hidden');
+        right.classList.add('flex');
+        tEdit.classList.add('bg-butter-yellow'); tEdit.classList.remove('bg-surface-container');
+        tProb.classList.remove('bg-butter-yellow'); tProb.classList.add('bg-surface-container');
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    function renderSubmissions() {
+      const subs = (CatStore.load().submissions || {})[currentProb.id] || [];
+      const container = document.getElementById('left-panel-subs');
+      if (!subs.length) {
+        container.innerHTML = '<h2 class="font-headline text-headline-md">Recent Submissions</h2><p class="font-body text-body-md text-on-surface-muted">No submissions yet for this problem. Click Submit Solution to test against all cases!</p>';
+        return;
+      }
+      container.innerHTML = '<h2 class="font-headline text-headline-md">Recent Submissions</h2>' + subs.map(s => `
+        <div class="border-2 border-outline rounded p-gutter-md ${s.status === 'ACCEPTED' ? 'bg-pastel-mint' : 'bg-pastel-coral'} flex justify-between items-center">
+          <span class="font-label text-label-sm">${s.status} · ${s.lang.toUpperCase()}</span>
+          <span class="font-mono text-mono-sm tabular-nums">${s.meta}</span>
+        </div>`).join('');
+    }
+
+    function loadProblemById(id) {
+      const prob = allQuestions.find(q => q.id === id) || allQuestions[0];
+      if (!prob) return;
+      currentProb = prob;
+      secondsElapsed = 0;
+
+      const url = new URL(window.location);
+      url.searchParams.set('id', prob.id);
+      window.history.replaceState({}, '', url);
+      document.getElementById('problem-select').value = prob.id;
+
+      // Mode pill
+      const pBeg = document.getElementById('nav-pill-beg');
+      const pAdv = document.getElementById('nav-pill-adv');
+      if (prob.mode === 'beginner') {
+        pBeg.className = 'px-gutter-sm py-gutter-xs rounded-sm border-2 border-outline bg-peach text-on-peach font-label text-label-sm';
+        pAdv.className = 'px-gutter-sm py-gutter-xs rounded-sm border-2 border-transparent text-on-surface-muted font-label text-label-sm';
+      } else {
+        pAdv.className = 'px-gutter-sm py-gutter-xs rounded-sm border-2 border-outline bg-lavender text-on-lavender font-label text-label-sm';
+        pBeg.className = 'px-gutter-sm py-gutter-xs rounded-sm border-2 border-transparent text-on-surface-muted font-label text-label-sm';
+      }
+
+      document.getElementById('prob-title').textContent = `#${prob.num} ${prob.title}`;
+      const diffEl = document.getElementById('prob-diff');
+      diffEl.textContent = prob.difficulty;
+      diffEl.className = `cat-shadow-sm ${prob.difficulty === 'Easy' ? 'bg-pastel-mint' : prob.difficulty === 'Medium' ? 'bg-butter-yellow' : 'bg-pastel-coral'} border-2 border-outline rounded-sm px-gutter-sm py-gutter-xs font-label text-label-sm`;
+      document.getElementById('prob-topic').textContent = `${prob.topic} · ${prob.weight}`;
+      document.getElementById('prob-desc').textContent = prob.description;
+
+      const isSolved = CatStore.load().solvedIds.includes(prob.id);
+      document.getElementById('prob-solved-badge').classList.toggle('hidden', !isSolved);
+
+      const visibleCases = (prob.testCases || []).filter(t => !t.hidden);
+      document.getElementById('prob-samples').innerHTML = visibleCases.map((tc, idx) => `
+        <div class="flex flex-col gap-gutter-xs">
+          <h2 class="font-label text-label-lg">Visible Sample Test Case ${idx + 1}</h2>
+          <div class="bg-peach border-2 border-outline rounded p-gutter-md flex flex-col gap-gutter-xs">
+            <div class="font-mono text-mono-sm"><strong>Input:</strong><pre class="whitespace-pre-wrap">${escapeHtml(tc.input)}</pre></div>
+            <div class="font-mono text-mono-sm"><strong>Expected Output:</strong><pre class="whitespace-pre-wrap">${escapeHtml(tc.output)}</pre></div>
+            ${tc.explanation ? `<div class="font-body text-body-md"><strong>Explanation:</strong> ${escapeHtml(tc.explanation)}</div>` : ''}
+          </div>
+        </div>`).join('');
+
+      document.getElementById('console-panel-samples').innerHTML = visibleCases.map((tc, idx) => `
+        <div class="font-mono text-mono-sm bg-surface-muted border-2 border-outline rounded p-gutter-sm">
+          <strong>Case ${idx + 1}:</strong> Input: <code>${escapeHtml(tc.input.replace(/\n/g, ' '))}</code> → Expected: <code>${escapeHtml(tc.output.replace(/\n/g, ' '))}</code>
+        </div>`).join('');
+
+      document.getElementById('prob-constraints').innerHTML = (prob.constraints || []).map(c => `<li>${escapeHtml(c)}</li>`).join('');
+
+      document.getElementById('left-panel-hints').innerHTML = '<h2 class="font-headline text-headline-md">Step-by-Step Hints</h2>' +
+        (prob.hints || []).map((h, i) => `<div class="${i % 2 === 0 ? 'bg-butter-yellow' : 'bg-pastel-mint'} border-2 border-outline rounded p-gutter-md font-body text-body-md"><strong>Hint ${i + 1}:</strong> ${escapeHtml(h)}</div>`).join('');
+
+      const exp = prob.examExplanation || {};
+      document.getElementById('left-panel-exam').innerHTML = `
+        <h2 class="font-headline text-headline-md">AMCAT Optimal Approach</h2>
+        <p class="font-body text-body-md"><strong>Complexity:</strong> <code class="font-mono">${escapeHtml(exp.complexity || '')}</code></p>
+        <p class="font-body text-body-md">${escapeHtml(exp.approach || '')}</p>
+        <div class="bg-pastel-coral border-2 border-outline rounded p-gutter-md font-body text-body-md"><strong>Common AMCAT Pitfall:</strong> ${escapeHtml(exp.pitfall || '')}</div>
+        ${exp.referenceSolution ? `<button type="button" onclick="document.getElementById('ref-sol').hidden = !document.getElementById('ref-sol').hidden" class="cat-btn self-start bg-lavender border-2 border-outline rounded px-gutter-md py-gutter-xs font-label text-label-sm cursor-pointer">Toggle Reference Snippet</button><pre id="ref-sol" hidden class="bg-editor-bg text-on-editor-bg border-2 border-outline rounded p-gutter-md font-mono text-mono-sm overflow-x-auto">${escapeHtml(exp.referenceSolution)}</pre>` : ''}
+      `;
+
+      renderSubmissions();
+      setCode((prob.starterCode && prob.starterCode[currentLang]) || '');
+    }
+
+    function stepProblem(delta) {
+      const idx = allQuestions.findIndex(q => q.id === currentProb.id);
+      if (idx === -1) return;
+      const next = allQuestions[(idx + delta + allQuestions.length) % allQuestions.length];
+      loadProblemById(next.id);
+    }
+
+    async function executeSolution(isSubmit) {
+      if (!currentProb) return;
+      const cases = isSubmit
+        ? currentProb.testCases
+        : (currentProb.testCases || []).filter(t => !t.hidden);
+
+      await callExecute({ language: currentLang, code: getCode(), testCases: cases }, isSubmit);
+    }
+
+    async function runCustomInput() {
+      const customInput = document.getElementById('custom-stdin').value;
+      selectConsoleTab('results', document.querySelector('.console-tab'));
+      await callExecute({ language: currentLang, code: getCode(), customInput }, false, true);
+    }
+
+    async function callExecute(payload, isSubmit, isCustom = false) {
+      const titleEl = document.getElementById('result-status-title');
+      const metaEl = document.getElementById('result-status-meta');
+      const badgesEl = document.getElementById('result-badges');
+      const diffEl = document.getElementById('result-diff');
+      const box = document.getElementById('result-cat-box');
+      const svg = document.getElementById('result-cat-svg');
+
+      titleEl.textContent = 'Running...';
+      metaEl.textContent = `Compiling & executing ${currentLang.toUpperCase()}...`;
+      badgesEl.innerHTML = '';
+      diffEl.hidden = true;
+
+      try {
+        const res = await fetch('/api/execute', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
+        });
+        const data = await res.json();
+
+        if (data.status === 'COMPILE_ERROR') {
+          box.className = 'w-16 h-16 bg-pastel-coral border-2 border-outline rounded cat-shadow-sm flex items-center justify-center shrink-0';
+          svg.setAttribute('class', 'anim-dizzy');
+          titleEl.textContent = 'Compilation Error';
+          metaEl.textContent = 'Fix syntax/type issues and try again.';
+          diffEl.textContent = data.compileError || 'Unknown compiler error';
+          diffEl.hidden = false;
+          if (isSubmit) CatStore.addSubmission(currentProb.id, { status: 'COMPILE_ERROR', lang: currentLang, meta: 'Compile Error' });
+          renderSubmissions();
+          return;
+        }
+
+        const results = data.results || [];
+        const passedCount = results.filter(r => r.passed).length;
+        const maxMs = Math.max(1, ...results.map(r => r.runtimeMs || 1));
+
+        badgesEl.innerHTML = results.map(r => `
+          <span class="${r.passed ? 'bg-pastel-mint' : 'bg-pastel-coral'} border-2 border-outline rounded-sm px-gutter-sm py-gutter-xs font-label text-label-sm">
+            ${r.hidden ? 'Hidden' : 'Case ' + r.caseNumber}: ${r.isCustom ? 'DONE' : r.passed ? 'PASS' : 'FAIL'}
+          </span>`).join('');
+
+        if (isCustom) {
+          box.className = 'w-16 h-16 bg-lavender border-2 border-outline rounded cat-shadow-sm flex items-center justify-center shrink-0';
+          svg.setAttribute('class', 'anim-blink');
+          titleEl.textContent = data.status === 'RUNTIME_ERROR' ? 'Runtime Error' : 'Custom Run Output';
+          metaEl.textContent = `Runtime: ${maxMs} ms`;
+          diffEl.textContent = results[0] ? (results[0].stderr || results[0].actual || '(empty output)') : '';
+          diffEl.hidden = false;
+          return;
+        }
+
+        if (data.status === 'ACCEPTED') {
+          box.className = 'w-16 h-16 bg-pastel-mint border-2 border-outline rounded cat-shadow-sm flex items-center justify-center shrink-0';
+          svg.setAttribute('class', 'anim-jump');
+          titleEl.textContent = isSubmit ? 'All Test Cases Passed!' : 'Sample Cases Passed!';
+          metaEl.textContent = `${passedCount} / ${results.length} Passed · Runtime: ${maxMs} ms`;
+          if (isSubmit) {
+            CatStore.markSolved(currentProb.id);
+            CatStore.addSubmission(currentProb.id, { status: 'ACCEPTED', lang: currentLang, meta: `${maxMs} ms · ${passedCount}/${results.length}` });
+            CatStore.updateHeaderBadges(allQuestions.length);
+            document.getElementById('prob-solved-badge').classList.remove('hidden');
+          }
+        } else {
+          box.className = 'w-16 h-16 bg-pastel-coral border-2 border-outline rounded cat-shadow-sm flex items-center justify-center shrink-0';
+          svg.setAttribute('class', 'anim-dizzy');
+          const firstFail = results.find(r => !r.passed);
+          titleEl.textContent = `${data.status.replace(/_/g, ' ')} on Case ${firstFail ? firstFail.caseNumber : 1}`;
+          metaEl.textContent = `${passedCount} / ${results.length} Passed · Runtime: ${maxMs} ms`;
+          if (firstFail) {
+            diffEl.textContent = firstFail.stderr
+              ? firstFail.stderr
+              : `Input:\n${firstFail.input}\nExpected:\n${firstFail.expected}\nActual:\n${firstFail.actual}`;
+            diffEl.hidden = false;
+          }
+          if (isSubmit) {
+            CatStore.addSubmission(currentProb.id, { status: data.status, lang: currentLang, meta: `${passedCount}/${results.length} Passed` });
+          }
+        }
+        renderSubmissions();
+      } catch (err) {
+        titleEl.textContent = 'Execution Error';
+        metaEl.textContent = err.message;
+      }
+    }
+
+    // Resizable split divider
+    const divider = document.getElementById('split-divider');
+    const leftPane = document.getElementById('pane-left');
+    const rightPane = document.getElementById('pane-right');
+    let isDragging = false;
+    if (divider) {
+      divider.addEventListener('mousedown', () => { isDragging = true; });
+      window.addEventListener('mousemove', (e) => {
+        if (!isDragging) return;
+        const container = document.getElementById('workspace-split').getBoundingClientRect();
+        const pct = Math.min(70, Math.max(30, ((e.clientX - container.left) / container.width) * 100));
+        leftPane.style.width = pct + '%';
+        rightPane.style.width = (100 - pct) + '%';
+      });
+      window.addEventListener('mouseup', () => { isDragging = false; });
+    }
+
+    async function init() {
+      initMonaco();
+      const res = await fetch('/data/questions.json');
+      allQuestions = await res.json();
+      CatStore.updateHeaderBadges(allQuestions.length);
+
+      const sel = document.getElementById('problem-select');
+      sel.innerHTML = allQuestions.map(q => `<option value="${q.id}">#${q.num} [${q.mode === 'beginner' ? 'Beginner' : q.type}] ${q.title}</option>`).join('');
+
+      const params = new URLSearchParams(window.location.search);
+      const id = params.get('id') || 'adv-4';
+      loadProblemById(id);
+    }
+    init();
+  </script>
+</body>
+</html>

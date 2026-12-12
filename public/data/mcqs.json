@@ -1,0 +1,752 @@
+[
+  {
+    "id": 1,
+    "topic": "C Basics",
+    "weight": "20% WEIGHT",
+    "prompt": "What is the size of int data type on a typical 32-bit system?",
+    "code": "",
+    "options": [
+      "1 byte",
+      "2 bytes",
+      "4 bytes",
+      "8 bytes"
+    ],
+    "correct": 2,
+    "explanation": "On a typical 32-bit system, int occupies 4 bytes (32 bits)."
+  },
+  {
+    "id": 2,
+    "topic": "C Basics",
+    "weight": "20% WEIGHT",
+    "prompt": "Which of the following is NOT a valid variable name in C?",
+    "code": "",
+    "options": [
+      "_variable",
+      "variable123",
+      "123variable",
+      "Variable_Name"
+    ],
+    "correct": 2,
+    "explanation": "Variable names in C cannot start with a digit (0-9)."
+  },
+  {
+    "id": 3,
+    "topic": "Output-Based",
+    "weight": "20% WEIGHT",
+    "prompt": "What will be the output of the following code?",
+    "code": "int x = 5;\nfloat y = 2.5;\nint z = x + y;\nprintf(\"%d\", z);",
+    "options": [
+      "7",
+      "7.5",
+      "5",
+      "2"
+    ],
+    "correct": 0,
+    "explanation": "Implicit promotion gives 5 + 2.5 = 7.5, which is truncated to int 7 when assigned to z."
+  },
+  {
+    "id": 4,
+    "topic": "C Basics",
+    "weight": "20% WEIGHT",
+    "prompt": "The maximum value that can be stored in an unsigned int (32-bit) is:",
+    "code": "",
+    "options": [
+      "2^31 - 1",
+      "2^32 - 1",
+      "2^31",
+      "2^32"
+    ],
+    "correct": 1,
+    "explanation": "An unsigned 32-bit integer ranges from 0 to 2^32 - 1."
+  },
+  {
+    "id": 5,
+    "topic": "Pointers",
+    "weight": "10% WEIGHT",
+    "prompt": "What is the difference between 'const int *p' and 'int * const p'?",
+    "code": "",
+    "options": [
+      "No difference",
+      "First is pointer to const int; second is const pointer to int",
+      "First allows pointer modification only; second allows value modification only (reversed)",
+      "First is for local scope; second is for global scope"
+    ],
+    "correct": 1,
+    "explanation": "const int *p points to a constant int (pointer can change, value cannot); int * const p is a constant pointer (value can change, pointer cannot)."
+  },
+  {
+    "id": 6,
+    "topic": "C Basics",
+    "weight": "20% WEIGHT",
+    "prompt": "Which of the following declares a constant variable?",
+    "code": "",
+    "options": [
+      "int const x = 5;",
+      "const int x = 5;",
+      "Both A and B",
+      "Neither A nor B"
+    ],
+    "correct": 2,
+    "explanation": "Both int const x = 5 and const int x = 5 are equivalent in C."
+  },
+  {
+    "id": 7,
+    "topic": "C Basics",
+    "weight": "20% WEIGHT",
+    "prompt": "What is the default value of a global integer variable?",
+    "code": "",
+    "options": [
+      "Garbage value",
+      "0",
+      "-1",
+      "Undefined"
+    ],
+    "correct": 1,
+    "explanation": "Global and static variables are zero-initialized by default in C."
+  },
+  {
+    "id": 8,
+    "topic": "C Basics",
+    "weight": "20% WEIGHT",
+    "prompt": "In type promotion, when int and float are mixed, the result is:",
+    "code": "",
+    "options": [
+      "int",
+      "float",
+      "double",
+      "Depends on compiler"
+    ],
+    "correct": 1,
+    "explanation": "int is promoted to float during usual arithmetic conversions."
+  },
+  {
+    "id": 9,
+    "topic": "Output-Based",
+    "weight": "20% WEIGHT",
+    "prompt": "What is the output of the following?",
+    "code": "int x = 5;\nint y = ++x + x++;\nprintf(\"%d %d\", x, y);",
+    "options": [
+      "6 12",
+      "7 12",
+      "7 13",
+      "6 11"
+    ],
+    "correct": 1,
+    "explanation": "Handbook answer: ++x makes x=6, then 6+6=12, then x++ makes x=7 (Note: in strict C, modifying x twice without sequence point is UB)."
+  },
+  {
+    "id": 10,
+    "topic": "C Basics",
+    "weight": "20% WEIGHT",
+    "prompt": "What is the result of 5 % 3?",
+    "code": "",
+    "options": [
+      "1",
+      "2",
+      "0",
+      "1.67"
+    ],
+    "correct": 1,
+    "explanation": "5 divided by 3 gives quotient 1 and remainder 2."
+  },
+  {
+    "id": 11,
+    "topic": "C Basics",
+    "weight": "20% WEIGHT",
+    "prompt": "Which operator has the highest precedence in C?",
+    "code": "",
+    "options": [
+      "* (multiplication)",
+      "+ (addition)",
+      "() (parentheses)",
+      "++ (increment)"
+    ],
+    "correct": 2,
+    "explanation": "Parentheses () have the highest precedence in C."
+  },
+  {
+    "id": 12,
+    "topic": "Output-Based",
+    "weight": "20% WEIGHT",
+    "prompt": "What is the output of (5 > 3) && (3 < 2)?",
+    "code": "",
+    "options": [
+      "true (1)",
+      "false (0)",
+      "3",
+      "5"
+    ],
+    "correct": 1,
+    "explanation": "First condition is true (1), second is false (0); 1 && 0 = 0 (false)."
+  },
+  {
+    "id": 13,
+    "topic": "C Basics",
+    "weight": "20% WEIGHT",
+    "prompt": "What is 5 << 2 (left shift by 2)?",
+    "code": "",
+    "options": [
+      "10",
+      "15",
+      "20",
+      "7"
+    ],
+    "correct": 2,
+    "explanation": "5 * 2^2 = 5 * 4 = 20."
+  },
+  {
+    "id": 14,
+    "topic": "C Basics",
+    "weight": "20% WEIGHT",
+    "prompt": "What is the value of 'x' after: x = 5; x += 3; x -= 2;?",
+    "code": "",
+    "options": [
+      "5",
+      "6",
+      "8",
+      "10"
+    ],
+    "correct": 1,
+    "explanation": "5 + 3 - 2 = 6."
+  },
+  {
+    "id": 15,
+    "topic": "C Basics",
+    "weight": "20% WEIGHT",
+    "prompt": "What is the output of (true || false) && (false || true)?",
+    "code": "",
+    "options": [
+      "true (1)",
+      "false (0)",
+      "undefined",
+      "Error"
+    ],
+    "correct": 0,
+    "explanation": "true && true evaluates to true (1)."
+  },
+  {
+    "id": 16,
+    "topic": "Control Flow",
+    "weight": "15% WEIGHT",
+    "prompt": "What is the output of the following loop?",
+    "code": "for (int i = 0; i < 5; i++)\n    printf(\"%d \", i);",
+    "options": [
+      "0 1 2 3 4",
+      "1 2 3 4 5",
+      "0 1 2 3 4 5",
+      "4 3 2 1 0"
+    ],
+    "correct": 0,
+    "explanation": "Loop runs for i = 0, 1, 2, 3, 4."
+  },
+  {
+    "id": 17,
+    "topic": "Control Flow",
+    "weight": "15% WEIGHT",
+    "prompt": "How many times does the following loop execute?",
+    "code": "for (int i = 1; i <= 10; i += 2)\n    printf(\"%d \", i);",
+    "options": [
+      "5 times",
+      "6 times",
+      "10 times",
+      "11 times"
+    ],
+    "correct": 0,
+    "explanation": "i takes values 1, 3, 5, 7, 9 — 5 iterations."
+  },
+  {
+    "id": 18,
+    "topic": "Control Flow",
+    "weight": "15% WEIGHT",
+    "prompt": "What is the output of the following?",
+    "code": "int x = 5;\nif (x > 3)\n    printf(\"Greater\");\nelse\n    printf(\"Lesser\");",
+    "options": [
+      "Greater",
+      "Lesser",
+      "No output",
+      "Error"
+    ],
+    "correct": 0,
+    "explanation": "5 > 3 is true, so \"Greater\" is printed."
+  },
+  {
+    "id": 19,
+    "topic": "Control Flow",
+    "weight": "15% WEIGHT",
+    "prompt": "Which loop will execute at least once?",
+    "code": "",
+    "options": [
+      "for loop",
+      "while loop",
+      "do-while loop",
+      "All loops execute at least once if condition is true"
+    ],
+    "correct": 2,
+    "explanation": "do-while checks its condition after executing the loop body."
+  },
+  {
+    "id": 20,
+    "topic": "Control Flow",
+    "weight": "15% WEIGHT",
+    "prompt": "What is the output of the following switch statement?",
+    "code": "int x = 2;\nswitch(x) {\n    case 1: printf(\"One \");\n    case 2: printf(\"Two \");\n    case 3: printf(\"Three\"); break;\n    default: printf(\"Other\");\n}",
+    "options": [
+      "Two",
+      "Two Three",
+      "Two Three Other",
+      "Error"
+    ],
+    "correct": 1,
+    "explanation": "Fall-through from case 2 executes case 3 until break."
+  },
+  {
+    "id": 21,
+    "topic": "Arrays & Strings",
+    "weight": "15% WEIGHT",
+    "prompt": "What is the index of the last element in an array of size 10?",
+    "code": "",
+    "options": [
+      "10",
+      "9",
+      "11",
+      "0"
+    ],
+    "correct": 1,
+    "explanation": "0-based indexing: valid indices are 0 to 9."
+  },
+  {
+    "id": 22,
+    "topic": "Arrays & Strings",
+    "weight": "15% WEIGHT",
+    "prompt": "What is the output of the following?",
+    "code": "int arr[] = {1, 2, 3, 4, 5};\nprintf(\"%d\", arr[2]);",
+    "options": [
+      "1",
+      "2",
+      "3",
+      "4"
+    ],
+    "correct": 2,
+    "explanation": "Index 2 is the 3rd element, which is 3."
+  },
+  {
+    "id": 23,
+    "topic": "Arrays & Strings",
+    "weight": "15% WEIGHT",
+    "prompt": "In C, how do you get the length of a string \"hello\"?",
+    "code": "",
+    "options": [
+      "length(\"hello\")",
+      "strlen(\"hello\")",
+      "size(\"hello\")",
+      "len(\"hello\")"
+    ],
+    "correct": 1,
+    "explanation": "strlen() from <string.h> returns the length excluding the null terminator."
+  },
+  {
+    "id": 24,
+    "topic": "Output-Based",
+    "weight": "20% WEIGHT",
+    "prompt": "What is the output of the following (assuming 4-byte int)?",
+    "code": "int arr[5];\nprintf(\"%d\", sizeof(arr));",
+    "options": [
+      "5",
+      "20",
+      "1",
+      "10"
+    ],
+    "correct": 1,
+    "explanation": "5 elements * 4 bytes per int = 20 bytes."
+  },
+  {
+    "id": 25,
+    "topic": "Arrays & Strings",
+    "weight": "15% WEIGHT",
+    "prompt": "What is the output of the following code?",
+    "code": "char str[] = \"hello\";\nprintf(\"%c\", str[1]);",
+    "options": [
+      "h",
+      "e",
+      "l",
+      "o"
+    ],
+    "correct": 1,
+    "explanation": "Index 0 is h, index 1 is e."
+  },
+  {
+    "id": 26,
+    "topic": "Arrays & Strings",
+    "weight": "15% WEIGHT",
+    "prompt": "What is wrong with the following code?",
+    "code": "int arr[3] = {1, 2, 3};\narr[5] = 10;",
+    "options": [
+      "Array size mismatch",
+      "Array is out of bounds",
+      "Syntax error",
+      "No error (arrays are dynamic)"
+    ],
+    "correct": 1,
+    "explanation": "Accessing index 5 on a 3-element array is out-of-bounds undefined behavior."
+  },
+  {
+    "id": 27,
+    "topic": "Arrays & Strings",
+    "weight": "15% WEIGHT",
+    "prompt": "How many characters can be stored in char str[10] as a C string?",
+    "code": "",
+    "options": [
+      "10",
+      "9",
+      "11",
+      "5"
+    ],
+    "correct": 1,
+    "explanation": "1 byte is reserved for the null terminator \\0, leaving 9 characters."
+  },
+  {
+    "id": 28,
+    "topic": "Arrays & Strings",
+    "weight": "15% WEIGHT",
+    "prompt": "What is the output of the following?",
+    "code": "char str[] = \"abc\";\nint len = strlen(str);\nprintf(\"%d\", len);",
+    "options": [
+      "3",
+      "4",
+      "0",
+      "undefined"
+    ],
+    "correct": 0,
+    "explanation": "strlen counts characters before \\0, which is 3."
+  },
+  {
+    "id": 29,
+    "topic": "Functions",
+    "weight": "10% WEIGHT",
+    "prompt": "What is the output of the following function?",
+    "code": "int factorial(int n) {\n    if (n == 0) return 1;\n    else return n * factorial(n - 1);\n}\nprintf(\"%d\", factorial(5));",
+    "options": [
+      "5",
+      "15",
+      "120",
+      "1"
+    ],
+    "correct": 2,
+    "explanation": "5! = 5 * 4 * 3 * 2 * 1 = 120."
+  },
+  {
+    "id": 30,
+    "topic": "Functions",
+    "weight": "10% WEIGHT",
+    "prompt": "What is the base case in recursion?",
+    "code": "",
+    "options": [
+      "The first function call",
+      "The condition that stops the recursion",
+      "The recursive function call",
+      "The return type"
+    ],
+    "correct": 1,
+    "explanation": "The base case terminates recursive calls to prevent infinite recursion."
+  },
+  {
+    "id": 31,
+    "topic": "Output-Based",
+    "weight": "20% WEIGHT",
+    "prompt": "What is the output of the following?",
+    "code": "void func(int x) {\n    if (x > 0) {\n        printf(\"%d \", x);\n        func(x - 1);\n    }\n}\nfunc(3);",
+    "options": [
+      "3 2 1",
+      "1 2 3",
+      "3 3 3",
+      "No output"
+    ],
+    "correct": 0,
+    "explanation": "Prints x before recursing: 3, then 2, then 1."
+  },
+  {
+    "id": 32,
+    "topic": "Functions",
+    "weight": "10% WEIGHT",
+    "prompt": "In func(10), if the function has local variable int x = 5, what is the scope of x?",
+    "code": "",
+    "options": [
+      "Global scope",
+      "Only within func() function",
+      "Throughout the program",
+      "In all function calls"
+    ],
+    "correct": 1,
+    "explanation": "Local variables are scoped strictly to the block/function they are declared in."
+  },
+  {
+    "id": 33,
+    "topic": "Functions",
+    "weight": "10% WEIGHT",
+    "prompt": "What is the difference between pass by value and pass by reference?",
+    "code": "",
+    "options": [
+      "Pass by value sends the value; pass by reference sends the memory address",
+      "Pass by value is slower",
+      "Pass by reference allows function to modify original variable",
+      "Both A and C"
+    ],
+    "correct": 3,
+    "explanation": "Pass by reference passes the address/alias, allowing the function to mutate the caller variable."
+  },
+  {
+    "id": 34,
+    "topic": "Pointers",
+    "weight": "10% WEIGHT",
+    "prompt": "What does the following declare?",
+    "code": "int *p;",
+    "options": [
+      "Integer variable p",
+      "Pointer to integer",
+      "Array of pointers",
+      "Function pointer"
+    ],
+    "correct": 1,
+    "explanation": "int *p declares p as a pointer to an int."
+  },
+  {
+    "id": 35,
+    "topic": "Pointers",
+    "weight": "10% WEIGHT",
+    "prompt": "What is the output of the following?",
+    "code": "int x = 5;\nint *p = &x;\nprintf(\"%d\", *p);",
+    "options": [
+      "Address of x",
+      "5",
+      "Garbage value",
+      "Error"
+    ],
+    "correct": 1,
+    "explanation": "*p dereferences pointer p to read the value stored in x (5)."
+  },
+  {
+    "id": 36,
+    "topic": "Pointers",
+    "weight": "10% WEIGHT",
+    "prompt": "After int arr[5]; int *p = arr;, what is p[2]?",
+    "code": "",
+    "options": [
+      "Address of arr[2]",
+      "Value at arr[2]",
+      "Same as *(p + 2)",
+      "Both B and C"
+    ],
+    "correct": 3,
+    "explanation": "Array subscripting p[2] is defined as *(p + 2), which is the value at arr[2]."
+  },
+  {
+    "id": 37,
+    "topic": "Output-Based",
+    "weight": "20% WEIGHT",
+    "prompt": "How do you check if a number is a palindrome?",
+    "code": "",
+    "options": [
+      "Reverse the number and compare with original",
+      "Check if all digits are same",
+      "Use modulus operator only",
+      "Check if divisible by 10"
+    ],
+    "correct": 0,
+    "explanation": "Reversing the digits and comparing with the original number checks for numeric palindrome."
+  },
+  {
+    "id": 38,
+    "topic": "Output-Based",
+    "weight": "20% WEIGHT",
+    "prompt": "What is the output of the following?",
+    "code": "int n = 153, temp = n, sum = 0, digit;\nwhile (temp > 0) {\n    digit = temp % 10;\n    sum += digit * digit * digit;\n    temp /= 10;\n}\nif (sum == n) printf(\"Armstrong\");\nelse printf(\"Not Armstrong\");",
+    "options": [
+      "Armstrong",
+      "Not Armstrong",
+      "Error",
+      "Prints digit value"
+    ],
+    "correct": 0,
+    "explanation": "1^3 + 5^3 + 3^3 = 1 + 125 + 27 = 153, so it prints Armstrong."
+  },
+  {
+    "id": 39,
+    "topic": "Output-Based",
+    "weight": "20% WEIGHT",
+    "prompt": "To find GCD of two numbers, which algorithm is most efficient?",
+    "code": "",
+    "options": [
+      "Brute force loop",
+      "Euclidean algorithm",
+      "Prime factorization",
+      "All are same"
+    ],
+    "correct": 1,
+    "explanation": "Euclidean algorithm runs in O(log(min(a, b))) time."
+  },
+  {
+    "id": 40,
+    "topic": "Arrays & Strings",
+    "weight": "15% WEIGHT",
+    "prompt": "What is the logic to reverse an array?",
+    "code": "",
+    "options": [
+      "Swap first with last, second with second-last, etc.",
+      "Create a new array in reverse order",
+      "Use recursion",
+      "Both A and B work"
+    ],
+    "correct": 3,
+    "explanation": "Both in-place two-pointer swapping and auxiliary reverse copying work."
+  },
+  {
+    "id": 41,
+    "topic": "Output-Based",
+    "weight": "20% WEIGHT",
+    "prompt": "How to check if a number n is prime efficiently?",
+    "code": "",
+    "options": [
+      "Check divisibility from 2 to n-1",
+      "Check divisibility from 2 to sqrt(n)",
+      "Check if odd",
+      "Use bitwise operations"
+    ],
+    "correct": 1,
+    "explanation": "Any composite factor > sqrt(n) pairs with a factor <= sqrt(n)."
+  },
+  {
+    "id": 42,
+    "topic": "Output-Based",
+    "weight": "20% WEIGHT",
+    "prompt": "What is the output of the following code?",
+    "code": "for (int i = 1; i <= 3; i++) {\n    for (int j = 1; j <= 3; j++) {\n        printf(\"%d \", i * j);\n    }\n    printf(\"\\n\");\n}",
+    "options": [
+      "1 2 3 4 5 6 7 8 9",
+      "1 2 3 / 2 4 6 / 3 6 9",
+      "1 1 1 / 2 2 2 / 3 3 3",
+      "Error"
+    ],
+    "correct": 1,
+    "explanation": "Prints a 3x3 multiplication table across 3 lines."
+  },
+  {
+    "id": 43,
+    "topic": "Output-Based",
+    "weight": "20% WEIGHT",
+    "prompt": "To find the sum of digits of a number, what is the approach?",
+    "code": "",
+    "options": [
+      "Convert to string and sum each character (minus 0)",
+      "Repeatedly divide by 10, take modulus, add remainder",
+      "Use bitwise operations",
+      "Both A and B"
+    ],
+    "correct": 3,
+    "explanation": "Both string digit conversion and % 10 / 10 loop work."
+  },
+  {
+    "id": 44,
+    "topic": "Arrays & Strings",
+    "weight": "15% WEIGHT",
+    "prompt": "How to remove duplicate characters from a string?",
+    "code": "",
+    "options": [
+      "Use a set/frequency array to track seen characters",
+      "Compare each character with all others",
+      "Sort and remove adjacent duplicates",
+      "All approaches work"
+    ],
+    "correct": 3,
+    "explanation": "All three approaches work depending on whether order must be preserved."
+  },
+  {
+    "id": 45,
+    "topic": "Control Flow",
+    "weight": "15% WEIGHT",
+    "prompt": "What is the output of the following?",
+    "code": "int count = 0;\nfor (int i = 1; i <= 10; i++) {\n    if (i % 2 == 0) count++;\n}\nprintf(\"%d\", count);",
+    "options": [
+      "5",
+      "10",
+      "0",
+      "6"
+    ],
+    "correct": 0,
+    "explanation": "Even numbers from 1 to 10 are 2, 4, 6, 8, 10 (5 total)."
+  },
+  {
+    "id": 46,
+    "topic": "Arrays & Strings",
+    "weight": "15% WEIGHT",
+    "prompt": "To find the maximum element in an array:",
+    "code": "",
+    "options": [
+      "Compare each element with all others",
+      "Keep track of max while iterating once",
+      "Sort and return last element",
+      "Use built-in max function"
+    ],
+    "correct": 1,
+    "explanation": "Single linear pass is optimal at O(n) time and O(1) space."
+  },
+  {
+    "id": 47,
+    "topic": "Output-Based",
+    "weight": "20% WEIGHT",
+    "prompt": "What is the output?",
+    "code": "char ch = 'A';\nprintf(\"%d\", ch);",
+    "options": [
+      "A",
+      "65",
+      "1",
+      "Error"
+    ],
+    "correct": 1,
+    "explanation": "%d prints the ASCII integer value of 'A', which is 65."
+  },
+  {
+    "id": 48,
+    "topic": "Control Flow",
+    "weight": "15% WEIGHT",
+    "prompt": "How many times is the loop executed?",
+    "code": "int i = 0;\nwhile (i < 100) {\n    printf(\"%d \", i);\n    i += 10;\n}",
+    "options": [
+      "10 times",
+      "9 times",
+      "100 times",
+      "11 times"
+    ],
+    "correct": 0,
+    "explanation": "i takes 0, 10, 20, ..., 90 — 10 iterations."
+  },
+  {
+    "id": 49,
+    "topic": "Control Flow",
+    "weight": "15% WEIGHT",
+    "prompt": "What does the following code do?",
+    "code": "int n = 5;\nfor (int i = 1; i <= n; i++) {\n    for (int j = 1; j <= i; j++) printf(\"* \");\n    printf(\"\\n\");\n}",
+    "options": [
+      "Prints a right triangle pattern",
+      "Prints a square",
+      "Prints a pyramid",
+      "Prints a line"
+    ],
+    "correct": 0,
+    "explanation": "Prints 1, 2, 3, 4, 5 stars on consecutive lines forming a right triangle."
+  },
+  {
+    "id": 50,
+    "topic": "Control Flow",
+    "weight": "15% WEIGHT",
+    "prompt": "What is the purpose of the break statement in a loop?",
+    "code": "",
+    "options": [
+      "Skip to next iteration",
+      "Exit the loop immediately",
+      "Pause the loop",
+      "Restart the loop"
+    ],
+    "correct": 1,
+    "explanation": "break immediately terminates the innermost enclosing loop or switch."
+  }
+]

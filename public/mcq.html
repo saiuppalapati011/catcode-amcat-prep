@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CatCode — AMCAT 50 MCQs</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="/js/tailwind-config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=JetBrains+Mono:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    .cat-shadow { box-shadow: 4px 4px 0px #2B2D42; }
+    .cat-shadow-sm { box-shadow: 2px 2px 0px #2B2D42; }
+    .cat-btn {
+      box-shadow: 4px 4px 0px #2B2D42;
+      transition: transform 100ms ease-out, box-shadow 100ms ease-out;
+    }
+    .cat-btn:hover:not(:disabled) { transform: translate(2px, 2px); box-shadow: 2px 2px 0px #2B2D42; }
+    .cat-btn:active:not(:disabled) { transform: translate(4px, 4px); box-shadow: 0px 0px 0px #2B2D42; }
+    @keyframes catBlink { 0%, 90%, 100% { transform: scaleY(1); } 95% { transform: scaleY(0.1); } }
+    .anim-blink { animation: catBlink 3.4s infinite; }
+    @media (prefers-reduced-motion: reduce) { .anim-blink { animation: none; } }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body min-h-screen flex flex-col">
+
+  <!-- Top Navigation Bar -->
+  <header class="sticky top-0 z-30 bg-surface-container border-b-2 border-outline">
+    <div class="max-w-7xl mx-auto px-gutter-md lg:px-gutter-lg py-gutter-sm flex flex-wrap items-center justify-between gap-gutter-md">
+      <div class="flex flex-wrap items-center gap-gutter-md">
+        <a href="/index.html" class="flex items-center gap-gutter-sm">
+          <div class="w-10 h-10 bg-butter-yellow border-2 border-outline rounded cat-shadow-sm flex items-center justify-center shrink-0">
+            <svg width="28" height="28" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+              <rect x="6" y="8" width="4" height="6" fill="#2B2D42"></rect>
+              <rect x="22" y="8" width="4" height="6" fill="#2B2D42"></rect>
+              <rect x="6" y="12" width="20" height="14" fill="#FFD6BA" stroke="#2B2D42" stroke-width="2"></rect>
+              <rect x="10" y="16" width="3" height="4" fill="#2B2D42" class="anim-blink" style="transform-box: fill-box; transform-origin: center;"></rect>
+              <rect x="19" y="16" width="3" height="4" fill="#2B2D42" class="anim-blink" style="transform-box: fill-box; transform-origin: center;"></rect>
+              <rect x="14" y="20" width="4" height="2" fill="#FFC8DD"></rect>
+            </svg>
+          </div>
+          <span class="font-headline text-headline-md text-on-surface-container">CatCode</span>
+        </a>
+
+        <div role="group" aria-label="Prep Mode" class="inline-flex bg-surface-muted border-2 border-outline rounded p-gutter-xs gap-gutter-xs cat-shadow-sm">
+          <a href="/index.html?mode=beginner" class="px-gutter-sm py-gutter-xs rounded-sm border-2 border-transparent text-on-surface-muted font-label text-label-sm">Kitten Trail</a>
+          <a href="/index.html?mode=advanced" class="px-gutter-sm py-gutter-xs rounded-sm border-2 border-outline bg-lavender text-on-lavender font-label text-label-sm">Boss Cat</a>
+        </div>
+      </div>
+
+      <nav aria-label="Primary Navigation" class="flex items-center gap-gutter-md">
+        <a href="/workspace.html?id=adv-4" class="font-body text-body-md text-on-surface-muted hover:text-on-surface font-semibold">Problems</a>
+        <a href="/mcq.html" class="font-body text-body-md text-on-surface font-bold underline decoration-2 underline-offset-4">AMCAT MCQs</a>
+        <a href="/index.html#syllabus-tracker" class="font-body text-body-md text-on-surface-muted hover:text-on-surface font-semibold">Syllabus &amp; Progress</a>
+      </nav>
+
+      <div class="flex flex-wrap items-center gap-gutter-sm">
+        <span class="cat-shadow-sm bg-butter-yellow text-on-butter-yellow border-2 border-outline rounded-sm px-gutter-sm py-gutter-xs font-label text-label-sm tabular-nums inline-flex items-center gap-gutter-xs">
+          <span class="material-symbols-outlined text-body-md" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">local_fire_department</span>
+          <span id="hdr-streak">1D</span>
+          <span class="material-symbols-outlined text-body-md" aria-hidden="true">pets</span>
+        </span>
+        <span class="cat-shadow-sm bg-pastel-mint text-on-pastel-mint border-2 border-outline rounded-sm px-gutter-sm py-gutter-xs font-label text-label-sm tabular-nums">
+          <span id="hdr-solved">0 / 175</span>
+        </span>
+        <span class="cat-shadow-sm bg-lavender text-on-lavender border-2 border-outline rounded-sm px-gutter-sm py-gutter-xs font-label text-label-sm">
+          <span id="hdr-rank">Sleepy Kitten</span>
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-4xl w-full mx-auto px-gutter-md lg:px-gutter-lg py-gutter-xl flex flex-col gap-gutter-lg">
+
+    <!-- Topic Filter Bar -->
+    <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+      <div id="topic-pills" class="flex flex-wrap items-center gap-gutter-xs"></div>
+      <span id="mcq-score" class="cat-shadow-sm bg-pastel-mint border-2 border-outline rounded-sm px-gutter-sm py-gutter-xs font-label text-label-sm tabular-nums">0 / 50 MASTERED</span>
+    </div>
+
+    <!-- Top Status & 60s Countdown Bar -->
+    <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+      <div class="flex flex-wrap items-center gap-gutter-sm">
+        <span class="cat-shadow-sm bg-lavender text-on-lavender border-2 border-outline rounded-sm px-gutter-sm py-gutter-xs font-label text-label-sm tabular-nums" id="q-counter">QUESTION 1 OF 50</span>
+        <span class="cat-shadow-sm bg-peach text-on-peach border-2 border-outline rounded-sm px-gutter-sm py-gutter-xs font-label text-label-sm" id="q-topic">C BASICS · 20% WEIGHT</span>
+      </div>
+
+      <div class="flex items-center gap-gutter-sm">
+        <div class="cat-shadow-sm bg-butter-yellow text-on-butter-yellow border-2 border-outline rounded-sm px-gutter-md py-gutter-xs font-label text-label-lg tabular-nums inline-flex items-center gap-gutter-xs">
+          <span class="material-symbols-outlined text-body-lg" aria-hidden="true">timer</span>
+          <span id="mcq-timer">01:00</span>
+        </div>
+        <button type="button" onclick="toggleTimer()" id="timer-toggle-btn" class="cat-btn bg-surface-container text-on-surface-container border-2 border-outline rounded-sm px-gutter-sm py-gutter-xs font-label text-label-sm cursor-pointer">Pause</button>
+      </div>
+    </div>
+
+    <!-- Question Card -->
+    <article class="cat-shadow bg-surface-container border-2 border-outline rounded-md p-gutter-lg flex flex-col gap-gutter-lg">
+      <h1 id="q-prompt" class="font-title text-title-md text-on-surface-container text-balance">Loading question...</h1>
+
+      <div id="q-code-wrap" class="bg-editor-bg text-on-editor-bg border-2 border-outline rounded overflow-hidden flex font-mono text-mono-md">
+        <div id="q-code-lines" class="bg-editor-gutter text-on-editor-gutter px-gutter-sm py-gutter-md text-right select-none tabular-nums border-r-2 border-outline"></div>
+        <pre id="q-code" class="p-gutter-md flex-1 overflow-x-auto"></pre>
+      </div>
+
+      <div id="options-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+        <button type="button" onclick="chooseOption(0)" class="mcq-opt cat-btn bg-surface text-on-surface border-2 border-outline rounded-md p-gutter-md text-left flex items-center gap-gutter-md cursor-pointer">
+          <span class="w-8 h-8 bg-butter-yellow border-2 border-outline rounded-sm font-label text-label-lg flex items-center justify-center shrink-0">A</span>
+          <span class="font-mono text-mono-md opt-text"></span>
+        </button>
+        <button type="button" onclick="chooseOption(1)" class="mcq-opt cat-btn bg-surface text-on-surface border-2 border-outline rounded-md p-gutter-md text-left flex items-center gap-gutter-md cursor-pointer">
+          <span class="w-8 h-8 bg-butter-yellow border-2 border-outline rounded-sm font-label text-label-lg flex items-center justify-center shrink-0">B</span>
+          <span class="font-mono text-mono-md opt-text"></span>
+        </button>
+        <button type="button" onclick="chooseOption(2)" class="mcq-opt cat-btn bg-surface text-on-surface border-2 border-outline rounded-md p-gutter-md text-left flex items-center gap-gutter-md cursor-pointer">
+          <span class="w-8 h-8 bg-butter-yellow border-2 border-outline rounded-sm font-label text-label-lg flex items-center justify-center shrink-0">C</span>
+          <span class="font-mono text-mono-md opt-text"></span>
+        </button>
+        <button type="button" onclick="chooseOption(3)" class="mcq-opt cat-btn bg-surface text-on-surface border-2 border-outline rounded-md p-gutter-md text-left flex items-center gap-gutter-md cursor-pointer">
+          <span class="w-8 h-8 bg-butter-yellow border-2 border-outline rounded-sm font-label text-label-lg flex items-center justify-center shrink-0">D</span>
+          <span class="font-mono text-mono-md opt-text"></span>
+        </button>
+      </div>
+
+      <div id="explanation-box" hidden class="bg-pastel-mint border-2 border-outline rounded-md p-gutter-md flex flex-col gap-gutter-xs">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-title-md" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">verified</span>
+          <h2 id="exp-title" class="font-headline text-headline-md text-on-pastel-mint">Correct! AMCAT Exam Explanation</h2>
+        </div>
+        <p id="exp-text" class="font-body text-body-md text-on-pastel-mint"></p>
+      </div>
+    </article>
+
+    <div class="flex items-center justify-between gap-gutter-md">
+      <button type="button" onclick="prevQuestion()" class="cat-btn bg-surface-container text-on-surface-container border-2 border-outline rounded px-gutter-lg py-gutter-sm font-label text-label-lg inline-flex items-center gap-gutter-xs cursor-pointer">
+        <span class="material-symbols-outlined text-body-lg" aria-hidden="true">arrow_back</span>
+        <span>Previous</span>
+      </button>
+      <button type="button" onclick="nextQuestion()" class="cat-btn bg-pastel-mint text-on-pastel-mint border-2 border-outline rounded px-gutter-lg py-gutter-sm font-label text-label-lg inline-flex items-center gap-gutter-xs cursor-pointer">
+        <span>Next Question</span>
+        <span class="material-symbols-outlined text-body-lg" aria-hidden="true">arrow_forward</span>
+      </button>
+    </div>
+
+  </main>
+
+  <script src="/js/store.js"></script>
+  <script>
+    let allMcqs = [];
+    let filteredMcqs = [];
+    let activeTopic = 'All';
+    let currentIdx = 0;
+    let timerSeconds = 60;
+    let timerPaused = false;
+
+    setInterval(() => {
+      if (!timerPaused && timerSeconds > 0) {
+        timerSeconds--;
+        const m = String(Math.floor(timerSeconds / 60)).padStart(2, '0');
+        const s = String(timerSeconds % 60).padStart(2, '0');
+        document.getElementById('mcq-timer').textContent = `${m}:${s}`;
+      }
+    }, 1000);
+
+    function toggleTimer() {
+      timerPaused = !timerPaused;
+      document.getElementById('timer-toggle-btn').textContent = timerPaused ? 'Resume' : 'Pause';
+    }
+
+    function updateMcqScore() {
+      const done = CatStore.load().solvedMcqs.length;
+      document.getElementById('mcq-score').textContent = `${done} / ${allMcqs.length} MASTERED`;
+    }
+
+    function chooseOption(idx) {
+      const q = filteredMcqs[currentIdx];
+      const opts = document.querySelectorAll('.mcq-opt');
+      opts.forEach((o, i) => {
+        o.classList.remove('bg-pastel-mint', 'bg-pastel-coral', 'bg-surface');
+        if (i === q.correct) o.classList.add('bg-pastel-mint');
+        else if (i === idx && idx !== q.correct) o.classList.add('bg-pastel-coral');
+        else o.classList.add('bg-surface');
+      });
+
+      if (idx === q.correct) {
+        CatStore.markMcqSolved(q.id);
+        updateMcqScore();
+      }
+
+      const box = document.getElementById('explanation-box');
+      box.hidden = false;
+      box.className = idx === q.correct
+        ? 'bg-pastel-mint border-2 border-outline rounded-md p-gutter-md flex flex-col gap-gutter-xs'
+        : 'bg-pastel-coral border-2 border-outline rounded-md p-gutter-md flex flex-col gap-gutter-xs';
+      document.getElementById('exp-title').textContent = idx === q.correct ? 'Correct! AMCAT Exam Explanation' : 'Not quite — Review AMCAT Explanation';
+      document.getElementById('exp-text').textContent = q.explanation;
+    }
+
+    function renderQuestion() {
+      const q = filteredMcqs[currentIdx];
+      if (!q) return;
+      document.getElementById('q-counter').textContent = `QUESTION ${currentIdx + 1} OF ${filteredMcqs.length} (HANDBOOK #${q.id})`;
+      document.getElementById('q-topic').textContent = `${q.topic.toUpperCase()} · ${q.weight}`;
+      document.getElementById('q-prompt').textContent = q.prompt;
+
+      const codeWrap = document.getElementById('q-code-wrap');
+      if (q.code && q.code.trim()) {
+        codeWrap.hidden = false;
+        const lines = q.code.split('\n');
+        document.getElementById('q-code-lines').innerHTML = lines.map((_, i) => `<div>${i + 1}</div>`).join('');
+        document.getElementById('q-code').textContent = q.code;
+      } else {
+        codeWrap.hidden = true;
+      }
+
+      const opts = document.querySelectorAll('.mcq-opt');
+      opts.forEach((o, i) => {
+        o.classList.remove('bg-pastel-mint', 'bg-pastel-coral');
+        o.classList.add('bg-surface');
+        o.querySelector('.opt-text').textContent = q.options[i];
+      });
+      document.getElementById('explanation-box').hidden = true;
+      timerSeconds = 60;
+      document.getElementById('mcq-timer').textContent = '01:00';
+    }
+
+    function setTopic(topic) {
+      activeTopic = topic;
+      filteredMcqs = topic === 'All' ? allMcqs : allMcqs.filter(m => m.topic === topic);
+      currentIdx = 0;
+      renderTopicPills();
+      renderQuestion();
+    }
+
+    function renderTopicPills() {
+      const topics = ['All', ...new Set(allMcqs.map(m => m.topic))];
+      document.getElementById('topic-pills').innerHTML = topics.map(t => `
+        <button type="button" onclick="setTopic('${t}')" class="cat-shadow-sm ${t === activeTopic ? 'bg-lavender' : 'bg-surface-container'} border-2 border-outline rounded-sm px-gutter-sm py-gutter-xs font-label text-label-sm cursor-pointer">
+          ${t}
+        </button>`).join('');
+    }
+
+    function nextQuestion() {
+      currentIdx = (currentIdx + 1) % filteredMcqs.length;
+      renderQuestion();
+    }
+
+    function prevQuestion() {
+      currentIdx = (currentIdx - 1 + filteredMcqs.length) % filteredMcqs.length;
+      renderQuestion();
+    }
+
+    async function init() {
+      const res = await fetch('/data/mcqs.json');
+      allMcqs = await res.json();
+      filteredMcqs = allMcqs;
+      CatStore.updateHeaderBadges(175);
+      updateMcqScore();
+      renderTopicPills();
+      renderQuestion();
+    }
+    init();
+  </script>
+</body>
+</html>

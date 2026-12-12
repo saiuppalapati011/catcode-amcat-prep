@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CatCode — AMCAT &amp; SHL Automata Prep</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="/js/tailwind-config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=JetBrains+Mono:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    .cat-shadow { box-shadow: 4px 4px 0px #2B2D42; }
+    .cat-shadow-sm { box-shadow: 2px 2px 0px #2B2D42; }
+    .cat-btn {
+      box-shadow: 4px 4px 0px #2B2D42;
+      transition: transform 100ms ease-out, box-shadow 100ms ease-out;
+    }
+    .cat-btn:hover:not(:disabled) { transform: translate(2px, 2px); box-shadow: 2px 2px 0px #2B2D42; }
+    .cat-btn:active:not(:disabled) { transform: translate(4px, 4px); box-shadow: 0px 0px 0px #2B2D42; }
+    @keyframes catBlink { 0%, 90%, 100% { transform: scaleY(1); } 95% { transform: scaleY(0.1); } }
+    @keyframes catTail { 0%, 100% { transform: rotate(-6deg); } 50% { transform: rotate(10deg); } }
+    @keyframes floatPixel { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-6px); } }
+    .anim-blink { animation: catBlink 3.4s infinite; }
+    .anim-tail { animation: catTail 1.6s ease-in-out infinite; }
+    .anim-float { animation: floatPixel 2.6s ease-in-out infinite; }
+    .anim-float-delay { animation: floatPixel 3.1s ease-in-out 0.6s infinite; }
+    @media (prefers-reduced-motion: reduce) {
+      .anim-blink, .anim-tail, .anim-float, .anim-float-delay { animation: none; }
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body min-h-screen flex flex-col">
+
+  <!-- Top Navigation Bar -->
+  <header class="sticky top-0 z-30 bg-surface-container border-b-2 border-outline">
+    <div class="max-w-7xl mx-auto px-gutter-md lg:px-gutter-lg py-gutter-sm flex flex-wrap items-center justify-between gap-gutter-md">
+      <div class="flex flex-wrap items-center gap-gutter-md">
+        <a href="/index.html" class="flex items-center gap-gutter-sm group">
+          <div class="w-10 h-10 bg-butter-yellow border-2 border-outline rounded cat-shadow-sm flex items-center justify-center shrink-0">
+            <svg width="28" height="28" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+              <rect x="6" y="8" width="4" height="6" fill="#2B2D42"></rect>
+              <rect x="22" y="8" width="4" height="6" fill="#2B2D42"></rect>
+              <rect x="6" y="12" width="20" height="14" fill="#FFD6BA" stroke="#2B2D42" stroke-width="2"></rect>
+              <rect x="10" y="16" width="3" height="4" fill="#2B2D42" class="anim-blink" style="transform-box: fill-box; transform-origin: center;"></rect>
+              <rect x="19" y="16" width="3" height="4" fill="#2B2D42" class="anim-blink" style="transform-box: fill-box; transform-origin: center;"></rect>
+              <rect x="14" y="20" width="4" height="2" fill="#FFC8DD"></rect>
+            </svg>
+          </div>
+          <span class="font-headline text-headline-md text-on-surface-container">CatCode</span>
+        </a>
+
+        <div role="group" aria-label="Prep Mode" class="inline-flex bg-surface-muted border-2 border-outline rounded p-gutter-xs gap-gutter-xs cat-shadow-sm">
+          <button id="btn-mode-beginner" type="button" onclick="setMode('beginner')" class="px-gutter-sm py-gutter-xs rounded-sm border-2 border-outline bg-peach text-on-peach font-label text-label-sm cursor-pointer">
+            Kitten Trail
+          </button>
+          <button id="btn-mode-advanced" type="button" onclick="setMode('advanced')" class="px-gutter-sm py-gutter-xs rounded-sm border-2 border-transparent bg-transparent text-on-surface-muted font-label text-label-sm cursor-pointer">
+            Boss Cat
+          </button>
+        </div>
+      </div>
+
+      <nav aria-label="Primary Navigation" class="flex items-center gap-gutter-md">
+        <a href="/workspace.html?id=adv-4" class="font-body text-body-md text-on-surface-muted hover:text-on-surface font-semibold">Problems</a>
+        <a href="/mcq.html" class="font-body text-body-md text-on-surface-muted hover:text-on-surface font-semibold">AMCAT MCQs</a>
+        <a href="#syllabus-tracker" class="font-body text-body-md text-on-surface font-bold underline decoration-2 underline-offset-4">Syllabus &amp; Progress</a>
+      </nav>
+
+      <div class="flex flex-wrap items-center gap-gutter-sm">
+        <span role="status" class="cat-shadow-sm bg-butter-yellow text-on-butter-yellow border-2 border-outline rounded-sm px-gutter-sm py-gutter-xs font-label text-label-sm tabular-nums inline-flex items-center gap-gutter-xs">
+          <span class="material-symbols-outlined text-body-md" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">local_fire_department</span>
+          <span id="hdr-streak">1D</span>
+          <span class="material-symbols-outlined text-body-md" aria-hidden="true">pets</span>
+        </span>
+        <span role="status" class="cat-shadow-sm bg-pastel-mint text-on-pastel-mint border-2 border-outline rounded-sm px-gutter-sm py-gutter-xs font-label text-label-sm tabular-nums inline-flex items-center">
+          <span id="hdr-solved">0 / 175</span>
+        </span>
+        <span role="status" class="cat-shadow-sm bg-lavender text-on-lavender border-2 border-outline rounded-sm px-gutter-sm py-gutter-xs font-label text-label-sm inline-flex items-center">
+          <span id="hdr-rank">Sleepy Kitten</span>
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-7xl w-full mx-auto px-gutter-md lg:px-gutter-lg py-gutter-lg flex flex-col gap-gutter-xl">
+
+    <!-- Hero Banner + AMCAT Syllabus Weightage Tracker -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch">
+      <div class="lg:col-span-7 cat-shadow bg-peach border-2 border-outline rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-lg relative overflow-hidden">
+        <span class="anim-float material-symbols-outlined text-headline-lg text-on-peach opacity-30 absolute top-4 right-6 select-none" aria-hidden="true">pets</span>
+        <span class="anim-float-delay material-symbols-outlined text-headline-md text-on-peach opacity-40 absolute bottom-6 right-16 select-none" aria-hidden="true">star</span>
+
+        <div class="flex flex-col sm:flex-row items-start sm:items-center gap-gutter-lg">
+          <div class="w-28 h-28 bg-surface-container border-2 border-outline rounded-md cat-shadow-sm flex items-center justify-center shrink-0">
+            <svg width="92" height="92" viewBox="0 0 64 64" fill="none" aria-label="CatCode Pixel Mascot">
+              <path d="M44 46 C55 46, 56 32, 51 28" stroke="#2B2D42" stroke-width="4" stroke-linecap="round" fill="none" class="anim-tail" style="transform-box: fill-box; transform-origin: 0% 100%;"></path>
+              <rect x="18" y="34" width="28" height="20" fill="#FFE699" stroke="#2B2D42" stroke-width="3"></rect>
+              <polygon points="16,22 16,10 26,18" fill="#FFE699" stroke="#2B2D42" stroke-width="3"></polygon>
+              <polygon points="48,22 48,10 38,18" fill="#FFE699" stroke="#2B2D42" stroke-width="3"></polygon>
+              <rect x="14" y="16" width="36" height="22" rx="2" fill="#FFE699" stroke="#2B2D42" stroke-width="3"></rect>
+              <rect x="22" y="24" width="5" height="6" fill="#2B2D42" class="anim-blink" style="transform-box: fill-box; transform-origin: center;"></rect>
+              <rect x="37" y="24" width="5" height="6" fill="#2B2D42" class="anim-blink" style="transform-box: fill-box; transform-origin: center;"></rect>
+              <rect x="18" y="30" width="4" height="3" fill="#FFC8DD"></rect>
+              <rect x="42" y="30" width="4" height="3" fill="#FFC8DD"></rect>
+              <rect x="30" y="29" width="4" height="3" fill="#FFC8DD"></rect>
+              <rect x="20" y="50" width="8" height="6" fill="#FFF8EB" stroke="#2B2D42" stroke-width="2"></rect>
+              <rect x="36" y="50" width="8" height="6" fill="#FFF8EB" stroke="#2B2D42" stroke-width="2"></rect>
+            </svg>
+          </div>
+
+          <div class="flex flex-col gap-gutter-sm">
+            <span id="hero-mode-pill" class="self-start cat-shadow-sm bg-surface-container text-on-surface-container border-2 border-outline rounded-sm px-gutter-sm py-gutter-xs font-label text-label-sm">
+              BEGINNER MODE · KITTEN TRAIL
+            </span>
+            <h1 class="font-display text-display-lg-mobile lg:text-display-lg text-on-peach text-balance">
+              Ace AMCAT &amp; SHL Automata
+            </h1>
+            <p class="font-body text-body-lg text-on-peach max-w-prose text-pretty">
+              Master C, C++, Java &amp; Python fundamentals, trace output traps, and solve real Automata coding tasks step by step.
+            </p>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-gutter-md">
+          <a id="hero-cta-primary" href="/workspace.html?id=beg-1" class="cat-btn bg-pastel-mint text-on-pastel-mint border-2 border-outline rounded px-gutter-lg py-gutter-sm font-label text-label-lg inline-flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-body-lg" aria-hidden="true">play_arrow</span>
+            <span>Continue Trail</span>
+          </a>
+          <a href="/mcq.html" class="cat-btn bg-butter-yellow text-on-butter-yellow border-2 border-outline rounded px-gutter-lg py-gutter-sm font-label text-label-lg inline-flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-body-lg" aria-hidden="true">bolt</span>
+            <span>50 AMCAT MCQs</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- AMCAT Syllabus Weightage Tracker -->
+      <aside id="syllabus-tracker" class="lg:col-span-5 cat-shadow bg-surface-container border-2 border-outline rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-sm border-b-2 border-outline pb-gutter-sm">
+          <h2 class="font-headline text-headline-md text-on-surface-container">AMCAT Syllabus Weightage</h2>
+          <span class="bg-butter-yellow text-on-butter-yellow border-2 border-outline rounded-sm px-gutter-sm py-gutter-xs font-label text-label-sm tabular-nums">100% MAP</span>
+        </div>
+        <div id="syllabus-bars" class="grid grid-cols-1 sm:grid-cols-2 gap-x-gutter-md gap-y-gutter-sm"></div>
+      </aside>
+    </section>
+
+    <!-- BEGINNER MODE VIEW: Kitten Trail Guided Path (11 Stages, 150 Qs) -->
+    <section id="view-beginner" class="flex flex-col gap-gutter-lg">
+      <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+        <div>
+          <h2 class="font-headline text-headline-lg text-on-surface">Kitten Trail Roadmap (150 Problems)</h2>
+          <p class="font-body text-body-md text-on-surface-muted">11 progressive stages from C syntax basics to sliding-window &amp; Automata readiness.</p>
+        </div>
+        <button type="button" onclick="setMode('advanced')" class="cat-btn bg-lavender text-on-lavender border-2 border-outline rounded px-gutter-md py-gutter-xs font-label text-label-lg cursor-pointer">
+          Switch to Boss Cat
+        </button>
+      </div>
+
+      <div id="beginner-stages-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-lg items-stretch"></div>
+
+      <!-- Expanded Stage Problem List Drawer -->
+      <div id="stage-drawer" hidden class="cat-shadow bg-surface-container border-2 border-outline rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between border-b-2 border-outline pb-gutter-sm">
+          <h3 id="stage-drawer-title" class="font-headline text-headline-md text-on-surface-container">Stage Problems</h3>
+          <button type="button" onclick="document.getElementById('stage-drawer').hidden = true" class="cat-btn bg-pastel-coral text-on-pastel-coral border-2 border-outline rounded-sm px-gutter-sm py-gutter-xs font-label text-label-sm cursor-pointer">Close</button>
+        </div>
+        <div id="stage-drawer-list" class="grid grid-cols-1 md:grid-cols-2 gap-gutter-sm"></div>
+      </div>
+    </section>
+
+    <!-- ADVANCED MODE VIEW: Boss Cat Exact Exam Prep -->
+    <section id="view-advanced" hidden class="flex flex-col gap-gutter-lg">
+      <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+        <div>
+          <h2 class="font-headline text-headline-lg text-on-surface">Boss Cat — Exact AMCAT &amp; SHL Prep</h2>
+          <p class="font-body text-body-md text-on-surface-muted">Real Automata coding tasks, Automata Fix debugging drills, and 50 timed MCQs.</p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-gutter-sm">
+          <input id="adv-search" type="search" oninput="renderAdvancedTable()" placeholder="Search Automata..." class="bg-surface-container border-2 border-outline rounded-sm px-gutter-sm py-gutter-xs font-body text-body-md">
+          <button type="button" onclick="setAdvFilter('all')" id="flt-all" class="cat-shadow-sm bg-lavender text-on-lavender border-2 border-outline rounded-sm px-gutter-sm py-gutter-xs font-label text-label-sm cursor-pointer">All</button>
+          <button type="button" onclick="setAdvFilter('Automata Code')" id="flt-code" class="cat-shadow-sm bg-surface-container text-on-surface-container border-2 border-outline rounded-sm px-gutter-sm py-gutter-xs font-label text-label-sm cursor-pointer">Automata Code</button>
+          <button type="button" onclick="setAdvFilter('Automata Fix')" id="flt-fix" class="cat-shadow-sm bg-surface-container text-on-surface-container border-2 border-outline rounded-sm px-gutter-sm py-gutter-xs font-label text-label-sm cursor-pointer">Automata Fix</button>
+          <a href="/mcq.html" class="cat-shadow-sm bg-butter-yellow text-on-butter-yellow border-2 border-outline rounded-sm px-gutter-sm py-gutter-xs font-label text-label-sm">50 Timed MCQs</a>
+        </div>
+      </div>
+
+      <div class="cat-shadow border-2 border-outline rounded-md bg-surface-container overflow-x-auto">
+        <table class="w-full text-left border-collapse">
+          <thead class="bg-lavender border-b-2 border-outline">
+            <tr>
+              <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-lg text-on-lavender">Problem</th>
+              <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-lg text-on-lavender">Type</th>
+              <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-lg text-on-lavender">Topic</th>
+              <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-lg text-on-lavender">Difficulty</th>
+              <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-lg text-on-lavender">Frequency</th>
+              <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-lg text-on-lavender">Action</th>
+            </tr>
+          </thead>
+          <tbody id="exam-table-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="/js/store.js"></script>
+  <script>
+    let allQuestions = [];
+    let advFilter = 'all';
+
+    const syllabusTopics = [
+      { label: 'C Basics', weight: '20%', color: 'bg-pastel-mint', key: 'C Basics' },
+      { label: 'Output-Based', weight: '20%', color: 'bg-butter-yellow', key: 'Output-Based' },
+      { label: 'Control Flow', weight: '15%', color: 'bg-pastel-mint', key: 'Control Flow' },
+      { label: 'Arrays & Strings', weight: '15%', color: 'bg-peach', key: 'Arrays & Strings' },
+      { label: 'Functions', weight: '10%', color: 'bg-lavender', key: 'Functions' },
+      { label: 'Pointers', weight: '10%', color: 'bg-pastel-coral', key: 'Pointers' },
+      { label: 'Structs', weight: '5%', color: 'bg-butter-yellow', key: 'Structs' },
+      { label: 'File Handling', weight: '5%', color: 'bg-lavender', key: 'File Handling' },
+    ];
+
+    function setMode(mode) {
+      CatStore.setMode(mode);
+      const btnBeg = document.getElementById('btn-mode-beginner');
+      const btnAdv = document.getElementById('btn-mode-advanced');
+      const viewBeg = document.getElementById('view-beginner');
+      const viewAdv = document.getElementById('view-advanced');
+      const heroPill = document.getElementById('hero-mode-pill');
+      const heroCta = document.getElementById('hero-cta-primary');
+
+      if (mode === 'beginner') {
+        btnBeg.className = 'px-gutter-sm py-gutter-xs rounded-sm border-2 border-outline bg-peach text-on-peach font-label text-label-sm cursor-pointer';
+        btnAdv.className = 'px-gutter-sm py-gutter-xs rounded-sm border-2 border-transparent bg-transparent text-on-surface-muted font-label text-label-sm cursor-pointer';
+        viewBeg.hidden = false;
+        viewAdv.hidden = true;
+        heroPill.textContent = 'BEGINNER MODE · KITTEN TRAIL';
+        const nextBeg = findNextUnsolved('beginner') || 'beg-1';
+        heroCta.href = '/workspace.html?id=' + nextBeg;
+        heroCta.querySelector('span:last-child').textContent = 'Continue Trail';
+      } else {
+        btnAdv.className = 'px-gutter-sm py-gutter-xs rounded-sm border-2 border-outline bg-lavender text-on-lavender font-label text-label-sm cursor-pointer';
+        btnBeg.className = 'px-gutter-sm py-gutter-xs rounded-sm border-2 border-transparent bg-transparent text-on-surface-muted font-label text-label-sm cursor-pointer';
+        viewBeg.hidden = true;
+        viewAdv.hidden = false;
+        heroPill.textContent = 'ADVANCED MODE · BOSS CAT EXAM';
+        const nextAdv = findNextUnsolved('advanced') || 'adv-4';
+        heroCta.href = '/workspace.html?id=' + nextAdv;
+        heroCta.querySelector('span:last-child').textContent = 'Start Automata';
+      }
+    }
+
+    function findNextUnsolved(mode) {
+      const solved = CatStore.load().solvedIds;
+      const match = allQuestions.find(q => q.mode === mode && !solved.includes(q.id));
+      return match ? match.id : null;
+    }
+
+    function renderSyllabusBars() {
+      const solved = CatStore.load().solvedIds;
+      const container = document.getElementById('syllabus-bars');
+      container.innerHTML = syllabusTopics.map(t => {
+        const total = allQuestions.filter(q => q.topic === t.key).length || 1;
+        const done = allQuestions.filter(q => q.topic === t.key && solved.includes(q.id)).length;
+        const pct = Math.max(8, Math.round((done / total) * 100));
+        return `
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="flex justify-between font-body text-body-md">
+              <span class="font-semibold text-on-surface-container">${t.label}</span>
+              <span class="font-label text-label-sm tabular-nums text-on-surface-muted">${t.weight}</span>
+            </div>
+            <div class="h-3 bg-surface-muted border-2 border-outline rounded-sm overflow-hidden" title="${done}/${total} solved">
+              <div class="h-full ${t.color}" style="width: ${pct}%"></div>
+            </div>
+          </div>`;
+      }).join('');
+    }
+
+    function renderBeginnerStages() {
+      const solved = CatStore.load().solvedIds;
+      const grid = document.getElementById('beginner-stages-grid');
+      const stages = {};
+      allQuestions.filter(q => q.mode === 'beginner').forEach(q => {
+        if (!stages[q.stage]) stages[q.stage] = { stage: q.stage, title: q.stageTitle, topic: q.topic, items: [] };
+        stages[q.stage].items.push(q);
+      });
+
+      grid.innerHTML = Object.values(stages).map(st => {
+        const done = st.items.filter(i => solved.includes(i.id)).length;
+        const total = st.items.length;
+        const isDone = done === total;
+        const cardBg = isDone ? 'bg-pastel-mint' : done > 0 ? 'bg-butter-yellow' : 'bg-peach';
+        const statusLabel = isDone ? `STAGE ${st.stage} · COMPLETED` : done > 0 ? `STAGE ${st.stage} · IN PROGRESS` : `STAGE ${st.stage} · READY`;
+        const firstUnsolved = st.items.find(i => !solved.includes(i.id)) || st.items[0];
+        return `
+          <article class="cat-shadow ${cardBg} border-2 border-outline rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md h-full">
+            <header class="flex items-start justify-between gap-gutter-sm">
+              <div>
+                <span class="font-label text-label-sm">${statusLabel}</span>
+                <h3 class="font-headline text-headline-md">${st.title}</h3>
+              </div>
+              <span class="bg-surface-container border-2 border-outline rounded-sm px-gutter-xs py-gutter-xs font-label text-label-sm tabular-nums">${done} / ${total}</span>
+            </header>
+            <p class="font-body text-body-md">${st.topic} · ${total} progressive coding drills with sample &amp; hidden test cases.</p>
+            <footer class="flex flex-wrap gap-gutter-sm">
+              <a href="/workspace.html?id=${firstUnsolved.id}" class="cat-btn bg-surface-container text-on-surface-container border-2 border-outline rounded px-gutter-md py-gutter-xs font-label text-label-sm inline-flex items-center gap-gutter-xs">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">play_arrow</span>
+                <span>${done > 0 ? 'Resume' : 'Start'}</span>
+              </a>
+              <button type="button" onclick="openStageDrawer(${st.stage})" class="cat-btn bg-surface-muted text-on-surface border-2 border-outline rounded px-gutter-sm py-gutter-xs font-label text-label-sm cursor-pointer">
+                View All (${total})
+              </button>
+            </footer>
+          </article>`;
+      }).join('');
+    }
+
+    function openStageDrawer(stageNum) {
+      const solved = CatStore.load().solvedIds;
+      const items = allQuestions.filter(q => q.mode === 'beginner' && q.stage === stageNum);
+      if (!items.length) return;
+      document.getElementById('stage-drawer-title').textContent = `Stage ${stageNum}: ${items[0].stageTitle} (${items.length} Questions)`;
+      document.getElementById('stage-drawer-list').innerHTML = items.map(q => {
+        const isDone = solved.includes(q.id);
+        return `
+          <a href="/workspace.html?id=${q.id}" class="cat-btn bg-surface border-2 border-outline rounded p-gutter-sm flex items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm min-w-0">
+              <span class="font-label text-label-sm bg-butter-yellow border border-outline px-gutter-xs rounded-sm shrink-0">#${q.num}</span>
+              <span class="font-body text-body-md font-semibold truncate">${q.title}</span>
+            </div>
+            <span class="font-label text-label-sm shrink-0 ${isDone ? 'bg-pastel-mint' : 'bg-surface-muted'} border border-outline px-gutter-xs rounded-sm">${isDone ? 'SOLVED' : q.difficulty}</span>
+          </a>`;
+      }).join('');
+      const drawer = document.getElementById('stage-drawer');
+      drawer.hidden = false;
+      drawer.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    function setAdvFilter(f) {
+      advFilter = f;
+      ['all', 'Automata Code', 'Automata Fix'].forEach(key => {
+        const btn = document.getElementById(key === 'all' ? 'flt-all' : key === 'Automata Code' ? 'flt-code' : 'flt-fix');
+        btn.className = key === f
+          ? 'cat-shadow-sm bg-lavender text-on-lavender border-2 border-outline rounded-sm px-gutter-sm py-gutter-xs font-label text-label-sm cursor-pointer'
+          : 'cat-shadow-sm bg-surface-container text-on-surface-container border-2 border-outline rounded-sm px-gutter-sm py-gutter-xs font-label text-label-sm cursor-pointer';
+      });
+      renderAdvancedTable();
+    }
+
+    function renderAdvancedTable() {
+      const solved = CatStore.load().solvedIds;
+      const query = (document.getElementById('adv-search').value || '').toLowerCase();
+      const rows = allQuestions.filter(q => {
+        if (q.mode !== 'advanced') return false;
+        if (advFilter !== 'all' && q.type !== advFilter) return false;
+        if (query && !q.title.toLowerCase().includes(query) && !q.topic.toLowerCase().includes(query)) return false;
+        return true;
+      });
+
+      document.getElementById('exam-table-body').innerHTML = rows.map(q => {
+        const isDone = solved.includes(q.id);
+        const diffCls = q.difficulty === 'Easy' ? 'bg-pastel-mint' : q.difficulty === 'Medium' ? 'bg-butter-yellow' : 'bg-pastel-coral';
+        return `
+          <tr class="border-b border-outline-subtle">
+            <td class="px-gutter-md py-gutter-sm font-title text-body-lg font-bold text-on-surface-container">
+              ${isDone ? '<span class="inline-block w-2.5 h-2.5 bg-pastel-mint border border-outline rounded-full mr-2" title="Solved"></span>' : ''}${q.title}
+            </td>
+            <td class="px-gutter-md py-gutter-sm font-body text-body-md text-on-surface-muted">${q.type}</td>
+            <td class="px-gutter-md py-gutter-sm font-body text-body-md text-on-surface-container">${q.topic}</td>
+            <td class="px-gutter-md py-gutter-sm"><span class="${diffCls} border-2 border-outline rounded-sm px-gutter-sm py-gutter-xs font-label text-label-sm">${q.difficulty}</span></td>
+            <td class="px-gutter-md py-gutter-sm font-label text-label-sm tabular-nums">${q.frequency}</td>
+            <td class="px-gutter-md py-gutter-sm">
+              <a href="/workspace.html?id=${q.id}" class="cat-btn ${q.type === 'Automata Fix' ? 'bg-butter-yellow' : 'bg-pastel-mint'} border-2 border-outline rounded px-gutter-sm py-gutter-xs font-label text-label-sm inline-block">
+                ${q.type === 'Automata Fix' ? 'Debug' : 'Solve'}
+              </a>
+            </td>
+          </tr>`;
+      }).join('');
+    }
+
+    async function init() {
+      const res = await fetch('/data/questions.json');
+      allQuestions = await res.json();
+      CatStore.updateHeaderBadges(allQuestions.length);
+      renderSyllabusBars();
+      renderBeginnerStages();
+      renderAdvancedTable();
+
+      const params = new URLSearchParams(window.location.search);
+      const initialMode = params.get('mode') || CatStore.load().mode || 'beginner';
+      setMode(initialMode);
+    }
+    init();
+  </script>
+</body>
+</html>
