@@ -532,7 +532,9 @@
       const isSolved = CatStore.load().solvedIds.includes(prob.id);
       document.getElementById('prob-solved-badge').classList.toggle('hidden', !isSolved);
 
-      const visibleCases = (prob.testCases || []).filter(t => !t.hidden);
+      const allCases = prob.testCases || [];
+      const visibleCases = allCases.filter(t => !t.hidden);
+      const hiddenCount = allCases.length - visibleCases.length;
       document.getElementById('prob-samples').innerHTML = visibleCases.map((tc, idx) => `
         <div class="flex flex-col gap-gutter-xs">
           <h2 class="font-label text-label-lg">Visible Sample Test Case ${idx + 1}</h2>
@@ -541,7 +543,7 @@
             <div class="font-mono text-mono-sm"><strong>Expected Output:</strong><pre class="whitespace-pre-wrap">${escapeHtml(tc.output)}</pre></div>
             ${tc.explanation ? `<div class="font-body text-body-md"><strong>Explanation:</strong> ${escapeHtml(tc.explanation)}</div>` : ''}
           </div>
-        </div>`).join('');
+        </div>`).join('') + (hiddenCount > 0 ? `<p class="font-label text-label-sm text-on-surface-muted">+ ${hiddenCount} hidden AMCAT edge &amp; stress test cases evaluated on Submit (${allCases.length} total cases).</p>` : '');
 
       document.getElementById('console-panel-samples').innerHTML = visibleCases.map((tc, idx) => `
         <div class="font-mono text-mono-sm bg-surface-muted border-2 border-outline rounded p-gutter-sm">
@@ -578,12 +580,13 @@
       document.getElementById('drawer-body').hidden = false;
       document.getElementById('drawer-chevron').textContent = 'expand_more';
       selectConsoleTab('results', document.querySelector('.console-tab'));
-      const cases = isSubmit
-        ? currentProb.testCases
-        : (currentProb.testCases || []).filter(t => !t.hidden);
-      const driverCode = currentProb.driverCode ? currentProb.driverCode[currentLang] : null;
 
-      await callExecute({ language: currentLang, code: getCode(), driverCode, testCases: cases }, isSubmit);
+      await callExecute({
+        questionId: currentProb.id,
+        isSubmit: Boolean(isSubmit),
+        language: currentLang,
+        code: getCode(),
+      }, isSubmit);
     }
 
     async function runCustomInput() {
@@ -591,8 +594,12 @@
       document.getElementById('drawer-body').hidden = false;
       document.getElementById('drawer-chevron').textContent = 'expand_more';
       selectConsoleTab('results', document.querySelector('.console-tab'));
-      const driverCode = currentProb && currentProb.driverCode ? currentProb.driverCode[currentLang] : null;
-      await callExecute({ language: currentLang, code: getCode(), driverCode, customInput }, false, true);
+      await callExecute({
+        questionId: currentProb ? currentProb.id : null,
+        language: currentLang,
+        code: getCode(),
+        customInput,
+      }, false, true);
     }
 
     async function callExecute(payload, isSubmit, isCustom = false) {
@@ -634,7 +641,7 @@
 
         badgesEl.innerHTML = results.map(r => `
           <span class="${r.passed ? 'bg-pastel-mint' : 'bg-pastel-coral'} border-2 border-outline rounded-sm px-gutter-sm py-gutter-xs font-label text-label-sm">
-            ${r.hidden ? 'Hidden' : 'Case ' + r.caseNumber}: ${r.isCustom ? 'DONE' : r.passed ? 'PASS' : 'FAIL'}
+            Case ${r.caseNumber}${r.hidden ? ' (Hidden)' : ''}: ${r.isCustom ? 'DONE' : r.passed ? 'PASS' : 'FAIL'}
           </span>`).join('');
 
         if (isCustom) {

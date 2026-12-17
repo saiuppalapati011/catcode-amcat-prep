@@ -8,6 +8,7 @@ const { spawnSync } = require('child_process');
 const PORT = process.env.PORT || 3456;
 const PUBLIC_DIR = path.join(__dirname, 'public');
 const DATA_DIR = path.join(__dirname, 'data');
+const QUESTIONS_FILE = path.join(PUBLIC_DIR, 'data', 'questions.json');
 const USERS_FILE = path.join(DATA_DIR, 'users.json');
 const SESSIONS_FILE = path.join(DATA_DIR, 'sessions.json');
 const IS_WIN = process.platform === 'win32';
@@ -72,7 +73,7 @@ function normalizeOutput(str) {
     .split('\n')
     .map((line) => line.trimEnd())
     .join('\n')
-    .trim();
+    .replace(/^\n+|\n+$/g, '');
 }
 
 function missingToolError(name, installHint) {
@@ -103,9 +104,31 @@ function wrapWithDriver(language, code, driverCode) {
   return driverCode.replace('{{USER_CODE}}', code);
 }
 
-function executeCode({ language, code, driverCode, testCases, customInput }) {
-  const finalCode = wrapWithDriver(language, code || '', driverCode);
+function loadQuestionMap() {
+  try {
+    if (fs.existsSync(QUESTIONS_FILE)) {
+      const list = JSON.parse(fs.readFileSync(QUESTIONS_FILE, 'utf8'));
+      const map = new Map();
+      for (const q of list) map.set(q.id, q);
+      return map;
+    }
+  } catch (err) {
+    console.error('Failed to load questions.json:', err.message);
+  }
+  return new Map();
+}
+
+const QUESTION_MAP = loadQuestionMap();
+
+function executeCode({ questionId, isSubmit, language, code, driverCode, testCases, customInput }) {
+  const q = questionId ? QUESTION_MAP.get(questionId) : null;
+  const resolvedDriver = driverCode ?? (q && q.driverCode ? q.driverCode[language] : null);
+  const resolvedCases = testCases ?? (q && Array.isArray(q.testCases)
+    ? (isSubmit ? q.testCases : q.testCases.filter((t) => !t.hidden))
+    : []);
+  const finalCode = wrapWithDriver(language, code || '', resolvedDriver);
   const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'catcode-'));
+  const caseTimeoutMs = language === 'java' ? 8000 : 6000;
   try {
     let runCmd = '';
     let runArgs = [];
@@ -120,7 +143,7 @@ function executeCode({ language, code, driverCode, testCases, customInput }) {
       const comp = spawnSync(TOOLS.gcc, [src, '-O1', '-lm', '-o', bin], {
         cwd: tmpDir,
         encoding: 'utf8',
-        timeout: 20000,
+        timeout: 25000,
       });
       if (comp.status !== 0) {
         return {
@@ -140,7 +163,7 @@ function executeCode({ language, code, driverCode, testCases, customInput }) {
       const comp = spawnSync(TOOLS.gpp, ['-std=c++17', src, '-O1', '-o', bin], {
         cwd: tmpDir,
         encoding: 'utf8',
-        timeout: 20000,
+        timeout: 25000,
       });
       if (comp.status !== 0) {
         return {
@@ -161,7 +184,7 @@ function executeCode({ language, code, driverCode, testCases, customInput }) {
       const comp = spawnSync(TOOLS.javac, ['-J-Xmx128m', src], {
         cwd: tmpDir,
         encoding: 'utf8',
-        timeout: 20000,
+        timeout: 25000,
       });
       if (comp.status !== 0) {
         return {
@@ -191,7 +214,7 @@ function executeCode({ language, code, driverCode, testCases, customInput }) {
     const casesToRun =
       typeof customInput === 'string'
         ? [{ input: customInput, expected: null, isCustom: true, hidden: false }]
-        : (testCases || []).map((tc) => ({
+        : resolvedCases.map((tc) => ({
             input: tc.input ?? '',
             expected: tc.output ?? '',
             hidden: Boolean(tc.hidden),
@@ -204,12 +227,14 @@ function executeCode({ language, code, driverCode, testCases, customInput }) {
 
     for (let i = 0; i < casesToRun.length; i++) {
       const tc = casesToRun[i];
+      const caseDir = path.join(tmpDir, `case_${i}`);
+      fs.mkdirSync(caseDir, { recursive: true });
       const start = process.hrtime.bigint();
       const proc = spawnSync(runCmd, runArgs, {
-        cwd: tmpDir,
+        cwd: caseDir,
         input: tc.input,
         encoding: 'utf8',
-        timeout: 6000,
+        timeout: caseTimeoutMs,
         maxBuffer: 1024 * 1024,
       });
       const elapsedMs = Math.max(
@@ -230,7 +255,7 @@ function executeCode({ language, code, driverCode, testCases, customInput }) {
           input: tc.hidden ? '[Hidden]' : tc.input,
           expected: tc.hidden ? '[Hidden]' : tc.expected,
           actual: '',
-          stderr: 'Execution timed out (> 3000 ms)',
+          stderr: `Execution timed out (> ${caseTimeoutMs} ms)`,
         });
         continue;
       }
@@ -345,7 +370,7 @@ function readJsonBody(req) {
     let body = '';
     req.on('data', (chunk) => {
       body += chunk;
-      if (body.length > 512 * 1024) req.destroy();
+      if (body.length > 4 * 1024 * 1024) req.destroy();
     });
     req.on('end', () => {
       try {
